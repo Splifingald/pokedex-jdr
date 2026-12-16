@@ -6,7 +6,7 @@ async function seriousAxe(page: Page) {
   const axe = await new AxeBuilder({ page }).analyze()
   return axe.violations
     .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-    .map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)
+    .map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target} ${n.html.slice(0, 90)} ${n.any[0]?.message ?? ''}`).join(' | ')}`)
 }
 
 test.describe('coquille du joueur', () => {
@@ -82,4 +82,19 @@ test.describe('Sac et Carte', () => {
     await expect(page.getByText('Pas encore de carte')).toBeVisible()
     expect(await seriousAxe(page)).toEqual([])
   })
+})
+
+test.describe('activités en pages', () => {
+  for (const id of ['casino', 'fouille', 'pension', 'safari', 'combat', 'pvp']) {
+    test(`/activites/${id} est une page, avec retour et navigation`, async ({ page }, info) => {
+      await openAs(page, `/activites/${id}`)
+      await expect(page.getByRole('link', { name: 'Retour' })).toBeVisible()
+      await expect(page.getByRole('navigation', { name: /principale/i })).toBeVisible()
+      await page.waitForTimeout(600)
+      await page.screenshot({ path: `e2e/.shots/act-${id}-${info.project.name}.png` })
+      expect(await seriousAxe(page)).toEqual([])
+      await page.getByRole('link', { name: 'Retour' }).click()
+      await expect(page).toHaveURL(/\/$/)
+    })
+  }
 })

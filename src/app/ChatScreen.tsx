@@ -1,6 +1,6 @@
 import { useEffect, type ComponentProps } from 'react'
 import { ChatPopup } from '@/components/chat/ChatPopup'
-import { navigate } from './router'
+import { goBack } from './router'
 
 /** Le chat de la campagne, sur sa propre page (`/chat`). L'ouvrir marque les messages comme lus. */
 export function ChatScreen({ onSeen, ...props }: Omit<ComponentProps<typeof ChatPopup>, 'onClose'> & { onSeen: () => void }) {
@@ -8,5 +8,5 @@ export function ChatScreen({ onSeen, ...props }: Omit<ComponentProps<typeof Chat
   useEffect(() => {
     onSeen()
   }, [count, onSeen])
-  return <ChatPopup {...props} onClose={() => navigate('/')} />
+  return <ChatPopup {...props} onClose={() => goBack('/')} />
 }

@@ -15,7 +15,6 @@ import { MiningGridExhaustedPopup } from './MiningGridExhaustedPopup'
 import { BUTTON_STYLE } from '../lib/buttonStyles'
 import { MINING_ICON, MINING_TICKET_ICON } from '../lib/icons'
 import { PixelIcon } from './icons/PixelIcon'
-import { CloseIcon } from './icons/CloseIcon'
 import { PokedollarIcon } from './PokedollarIcon'
 import { logHistoryEvent } from '../lib/historyLog'
 
@@ -24,10 +23,9 @@ interface Props {
   playerItems: ReturnType<typeof usePlayerItems>
   itemsByName: Map<string, Item>
   pokedollarImageUrl?: string | null
-  onClose: () => void
 }
 
-export function MiningPopup({ player, playerItems, itemsByName, pokedollarImageUrl, onClose }: Props) {
+export function MiningPopup({ player, playerItems, itemsByName, pokedollarImageUrl }: Props) {
   const { config, loading: configLoading } = useMiningConfig()
   const { state, updateState } = useMiningPlayerState(player.id)
   const { itemDefs, loading: itemDefsLoading } = useMiningItemDefs()
@@ -135,27 +133,16 @@ export function MiningPopup({ player, playerItems, itemsByName, pokedollarImageU
   const ticketCapped = ticketCount >= config.ticket_max || countdownMs === null
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 sm:p-4 safe-overlay"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
+    <div className="flex-1 min-h-0 flex justify-center overflow-hidden sm:p-4">
       <div
-        className="relative bg-cream w-full h-full overflow-hidden flex flex-col
-          sm:h-auto sm:max-w-2xl sm:max-h-[85vh] sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
+        className="relative bg-cream w-full h-full overflow-hidden flex flex-col sm:max-w-2xl sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
       >
-        <button
-          onClick={onClose}
-          className="absolute right-3 top-3 z-10 w-8 h-8 rounded-full border-2 border-ink bg-cream shadow-[var(--shadow-pixel)] flex items-center justify-center text-ink hover:bg-black/10 active:shadow-none active:translate-x-[1px] active:translate-y-[1px] transition-all"
-        >
-          <CloseIcon className="w-4 h-4" />
-        </button>
-
         <GameBanner bannerUrl={config.banner_url} fallbackEmoji="⛏️" className="aspect-[21/4.5] shrink-0" />
 
         <div className="flex items-start justify-between gap-3 px-4 pt-3 sm:px-5">
           <div className="flex items-center gap-2 min-w-0">
             <PixelIcon src={MINING_ICON} size={24} colored className="text-ink shrink-0" />
-            <h3 className="text-ink text-lg font-bold truncate">{config.nom}</h3>
+            <h2 className="text-ink text-lg font-bold truncate">{config.nom}</h2>
           </div>
           <div className="text-right shrink-0">
             <div className="flex items-center justify-end gap-2">

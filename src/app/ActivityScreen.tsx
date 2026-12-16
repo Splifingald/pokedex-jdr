@@ -43,12 +43,11 @@ export function ActivityScreen({
   evolutionsByPokemonNom: Map<string, PokemonEvolution[]>
 }) {
   const { updateXp, markEggRevealSeen } = usePlayerPokemon(player.id)
-  const close = () => navigate('/')
   const openPokemon = (pid: number) => navigate(`/pokemon/${pid}`)
   const pokedollarImageUrl = itemsByName.get(POKEDOLLAR_ITEM_NAME)?.image_url
   switch (id) {
     case 'casino':
-      return <CasinoPopup player={player} playerItems={playerItems} pokedollarImageUrl={pokedollarImageUrl} onClose={close} />
+      return <CasinoPopup player={player} playerItems={playerItems} pokedollarImageUrl={pokedollarImageUrl} />
     case 'mini-jeux':
       return (
         <MiniGamesPopup
@@ -61,7 +60,6 @@ export function ActivityScreen({
           itemsByName={itemsByName}
           pokedollarImageUrl={pokedollarImageUrl}
           onRequestPokemonDetail={openPokemon}
-          onClose={close}
         />
       )
     case 'fouille':
@@ -71,7 +69,6 @@ export function ActivityScreen({
           playerItems={playerItems}
           itemsByName={itemsByName}
           pokedollarImageUrl={pokedollarImageUrl}
-          onClose={close}
         />
       )
     case 'pension':
@@ -84,7 +81,6 @@ export function ActivityScreen({
           evolutionsByPokemonNom={evolutionsByPokemonNom}
           onRequestPokemonDetail={openPokemon}
           onMarkEggSeen={markEggRevealSeen}
-          onClose={close}
         />
       )
     case 'safari':
@@ -95,7 +91,6 @@ export function ActivityScreen({
           itemsByName={itemsByName}
           pokedollarImageUrl={pokedollarImageUrl}
           onRequestPokemonDetail={openPokemon}
-          onClose={close}
         />
       )
     case 'combat':
@@ -112,7 +107,6 @@ export function ActivityScreen({
           evolutionsByPokemonNom={evolutionsByPokemonNom}
           pokedollarImageUrl={pokedollarImageUrl}
           onRequestPokemonDetail={openPokemon}
-          onClose={close}
           isAdmin={isAdmin}
         />
       )
@@ -125,7 +119,6 @@ export function ActivityScreen({
           pokemonByName={pokemonByName}
           attacksByName={attacksByName}
           isAdmin={isAdmin}
-          onClose={close}
         />
       )
   }

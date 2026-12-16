@@ -68,7 +68,7 @@ export function TopBar({
           className="w-[44px] h-[44px] shrink-0 flex items-center justify-center rounded-[var(--radius-pixel)] text-cream hover:bg-black/15"
         >
           <svg viewBox="0 0 16 16" className="w-6 h-6" fill="currentColor" aria-hidden>
-            <path d="M7 3h2v2H7v2h7v2H7v2h2v2H7v-2H5V9H3V7h2V5h2V3Z" />
+            <path d="M6 3h2v2H6v2h8v2H6v2h2v2H6v-2H4V9H2V7h2V5h2V3Z" />
           </svg>
         </a>
       ) : (

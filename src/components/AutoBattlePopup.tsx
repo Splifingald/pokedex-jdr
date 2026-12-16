@@ -28,7 +28,6 @@ import { BUTTON_STYLE } from '../lib/buttonStyles'
 import { PIXEL_BORDER_SM } from '../lib/panelStyles'
 import { AUTOBATTLE_ICON, AUTOBATTLE_TICKET_ICON, AUTOBATTLE_MODE_ICON } from '../lib/icons'
 import { PixelIcon } from './icons/PixelIcon'
-import { CloseIcon } from './icons/CloseIcon'
 import { PokedollarIcon } from './PokedollarIcon'
 import { logHistoryEvent } from '../lib/historyLog'
 
@@ -67,13 +66,12 @@ interface Props {
   evolutionsByPokemonNom: Map<string, PokemonEvolution[]>
   pokedollarImageUrl?: string | null
   onRequestPokemonDetail: (id: number) => void
-  onClose: () => void
   isAdmin?: boolean
 }
 
 export function AutoBattlePopup({
   player, players, playerItems, roster, pokemonByName, discoveredPokemon, attacksByName, itemsByName, evolutionsByPokemonNom,
-  pokedollarImageUrl, onRequestPokemonDetail, onClose, isAdmin,
+  pokedollarImageUrl, onRequestPokemonDetail, isAdmin,
 }: Props) {
   const { config } = useAutoBattleConfig()
   const { state, updateState } = useAutoBattlePlayerState(player.id)
@@ -599,22 +597,10 @@ export function AutoBattlePopup({
   })
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 sm:p-4 safe-overlay"
-      onClick={(e) => { if (e.target === e.currentTarget && view === 'list') onClose() }}
-    >
+    <div className="flex-1 min-h-0 flex justify-center overflow-hidden sm:p-4">
       <div
-        className="relative bg-cream w-full h-full overflow-hidden flex flex-col
-          sm:h-auto sm:max-w-md sm:max-h-[85vh] sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
+        className="relative bg-cream w-full h-full overflow-hidden flex flex-col sm:max-w-md sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
       >
-        {view !== 'coin-toss' && view !== 'battle' && view !== 'manual-coin-toss' && view !== 'manual-battle' && (
-          <button
-            onClick={onClose}
-            className="absolute right-3 top-3 z-20 w-8 h-8 rounded-full border-2 border-ink bg-cream shadow-[var(--shadow-pixel)] flex items-center justify-center text-ink hover:bg-black/10 active:shadow-none active:translate-x-[1px] active:translate-y-[1px] transition-all"
-          >
-            <CloseIcon className="w-4 h-4" />
-          </button>
-        )}
 
         {(view === 'battle' || view === 'manual-battle') && activeLevel && (
           <div
@@ -647,7 +633,7 @@ export function AutoBattlePopup({
             <>
               <div className="flex items-center gap-2 mb-4">
                 <PixelIcon src={AUTOBATTLE_ICON} size={28} colored className="text-ink" />
-                <h3 className="text-ink text-lg font-bold">{config.nom}</h3>
+                <h2 className="text-ink text-lg font-bold">{config.nom}</h2>
               </div>
 
               <div className={`flex items-center gap-3 p-3 rounded mb-4 ${PIXEL_BORDER_SM} bg-cream-secondary`}>

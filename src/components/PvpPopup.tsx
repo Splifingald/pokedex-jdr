@@ -21,7 +21,6 @@ import { PvpTrialBattleScreen } from './PvpTrialBattleScreen'
 import { GameBanner } from './CasinoGameCard'
 import { BUTTON_STYLE } from '../lib/buttonStyles'
 import { PixelIcon } from './icons/PixelIcon'
-import { CloseIcon } from './icons/CloseIcon'
 import { PVP_ICON } from '../lib/icons'
 import { logHistoryEvent } from '../lib/historyLog'
 
@@ -56,7 +55,6 @@ interface Props {
   pokemonByName: Map<string, Pokemon>
   attacksByName: Map<string, Attack>
   isAdmin?: boolean
-  onClose: () => void
 }
 
 // Popup "Défi PvP" — structurellement modelé sur AutoBattlePopup mais bien
@@ -67,7 +65,7 @@ interface Props {
 // AutoBattleScreen) — voir pvp_resolve_round côté serveur, dont le JSON
 // reprend volontairement le vocabulaire 'player'/'opponent' de Combat Auto
 // pour permettre cette réutilisation sans aucune modification.
-export function PvpPopup({ player, players, roster, pokemonByName, attacksByName, isAdmin, onClose }: Props) {
+export function PvpPopup({ player, players, roster, pokemonByName, attacksByName, isAdmin }: Props) {
   const { config } = usePvpConfig()
   const { challenges, loading: challengesLoading, postChallenge, withdrawChallenge } = usePvpChallenges()
   const { attemptsByChallenge } = usePvpChallengeAttempts()
@@ -282,29 +280,17 @@ export function PvpPopup({ player, players, roster, pokemonByName, attacksByName
         : null
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 sm:p-4 safe-overlay"
-      onClick={(e) => { if (e.target === e.currentTarget && view === 'list') onClose() }}
-    >
+    <div className="flex-1 min-h-0 flex justify-center overflow-hidden sm:p-4">
       <div
-        className="relative bg-cream w-full h-full overflow-hidden flex flex-col
-          sm:h-auto sm:max-w-md sm:max-h-[85vh] sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
+        className="relative bg-cream w-full h-full overflow-hidden flex flex-col sm:max-w-md sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
       >
-        {view !== 'attack-coin-toss' && view !== 'attack-battle' && (
-          <button
-            onClick={onClose}
-            className="absolute right-3 top-3 z-20 w-8 h-8 rounded-full border-2 border-ink bg-cream shadow-[var(--shadow-pixel)] flex items-center justify-center text-ink hover:bg-black/10 active:shadow-none active:translate-x-[1px] active:translate-y-[1px] transition-all"
-          >
-            <CloseIcon className="w-4 h-4" />
-          </button>
-        )}
 
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
           {view === 'list' && (
             <>
               <div className="flex items-center gap-2 mb-4">
                 <PixelIcon src={PVP_ICON} size={28} colored className="text-ink" />
-                <h3 className="text-ink text-lg font-bold flex-1">{config.nom}</h3>
+                <h2 className="text-ink text-lg font-bold flex-1">{config.nom}</h2>
               </div>
 
               <div className="flex flex-col gap-5">
@@ -390,7 +376,7 @@ export function PvpPopup({ player, players, roster, pokemonByName, attacksByName
             <>
               <div className="flex items-center gap-2 mb-4">
                 <button onClick={() => setView('list')} className={`text-xs px-2 py-1 rounded font-bold ${BUTTON_STYLE.gray}`}>← Retour</button>
-                <h3 className="text-ink text-lg font-bold">Défis passés</h3>
+                <h2 className="text-ink text-lg font-bold">Défis passés</h2>
               </div>
               <div className="flex flex-col gap-4">
                 {pastLoading ? (

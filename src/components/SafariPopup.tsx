@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
+import { InfoButton } from '@/ui'
 import type { Player, Item } from '../types'
 import { BERRY_SAFARI_ITEM_NAME, BALL_SAFARI_ITEM_NAME, POKEDOLLAR_ITEM_NAME } from '../types'
 import { usePlayerItems } from '../hooks/usePlayerItems'
@@ -17,7 +18,6 @@ import { SafariMoveFeed } from './SafariMoveFeed'
 import { SafariCaughtPopup } from './SafariCaughtPopup'
 import { SafariInfoPopup } from './SafariInfoPopup'
 import { PixelIcon } from './icons/PixelIcon'
-import { CloseIcon } from './icons/CloseIcon'
 import { SAFARI_ICON } from '../lib/icons'
 import { logHistoryEvent } from '../lib/historyLog'
 
@@ -27,10 +27,9 @@ interface Props {
   itemsByName: Map<string, Item>
   pokedollarImageUrl?: string | null
   onRequestPokemonDetail: (id: number) => void
-  onClose: () => void
 }
 
-export function SafariPopup({ player, playerItems, itemsByName, pokedollarImageUrl, onRequestPokemonDetail, onClose }: Props) {
+export function SafariPopup({ player, playerItems, itemsByName, pokedollarImageUrl, onRequestPokemonDetail }: Props) {
   const { config, loading: configLoading } = useSafariConfig()
   const { state } = useSafariPlayerState(player.id)
   const { areasByGroup, loading: groupsLoading } = useSafariGroups()
@@ -145,34 +144,16 @@ export function SafariPopup({ player, playerItems, itemsByName, pokedollarImageU
   const loading = configLoading || groupsLoading || sessionLoading
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 sm:p-4 safe-overlay"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
+    <div className="flex-1 min-h-0 flex justify-center overflow-hidden sm:p-4">
       <div
-        className="relative bg-cream w-full h-full overflow-hidden flex flex-col
-          sm:h-auto sm:max-w-2xl sm:max-h-[85vh] sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
+        className="relative bg-cream w-full h-full overflow-hidden flex flex-col sm:max-w-2xl sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
       >
-        <button
-          onClick={onClose}
-          className="absolute right-3 top-3 z-10 w-8 h-8 rounded-full border-2 border-ink bg-cream shadow-[var(--shadow-pixel)] flex items-center justify-center text-ink hover:bg-black/10 active:shadow-none active:translate-x-[1px] active:translate-y-[1px] transition-all"
-        >
-          <CloseIcon className="w-4 h-4" />
-        </button>
-
         <GameBanner bannerUrl={config.banner_url} fallbackEmoji="🦁" className="aspect-[21/4.5] shrink-0" />
 
         <div className="flex items-start justify-between gap-3 px-4 pt-3 sm:px-5">
           <div className="flex items-center gap-2 min-w-0">
             <PixelIcon src={SAFARI_ICON} size={24} colored className="text-ink shrink-0" />
-            <h3 className="text-ink text-lg font-bold truncate">{config.nom}</h3>
-            <button
-              onClick={() => setShowInfo(true)}
-              title="Comment ça marche ?"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-ink hover:bg-black/10 shrink-0 text-lg"
-            >
-              ℹ️
-            </button>
+            <h2 className="text-ink text-lg font-bold truncate">{config.nom}</h2>
           </div>
           <div className="text-right shrink-0 text-xs">
             {session && !sessionExpired && sessionCountdownMs !== null && (
@@ -225,6 +206,7 @@ export function SafariPopup({ player, playerItems, itemsByName, pokedollarImageU
               </div>
             </div>
           )}
+          <InfoButton className="mt-6" onClick={() => setShowInfo(true)} />
         </div>
       </div>
 

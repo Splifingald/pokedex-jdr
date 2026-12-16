@@ -12,7 +12,6 @@ import { BUTTON_STYLE } from '../lib/buttonStyles'
 import { PIXEL_BORDER_SM } from '../lib/panelStyles'
 import { CASINO_ICON, CASINO_MASCOT_ICON } from '../lib/icons'
 import { PixelIcon } from './icons/PixelIcon'
-import { CloseIcon } from './icons/CloseIcon'
 import { PokedollarIcon } from './PokedollarIcon'
 import { logHistoryEvent } from '../lib/historyLog'
 
@@ -22,10 +21,9 @@ interface Props {
   player: Player
   playerItems: ReturnType<typeof usePlayerItems>
   pokedollarImageUrl?: string | null
-  onClose: () => void
 }
 
-export function CasinoPopup({ player, playerItems, pokedollarImageUrl, onClose }: Props) {
+export function CasinoPopup({ player, playerItems, pokedollarImageUrl }: Props) {
   const { config } = useCasinoConfig()
   const { state, updateState } = useCasinoPlayerState(player.id)
   const [view, setView] = useState<View>('list')
@@ -109,23 +107,10 @@ export function CasinoPopup({ player, playerItems, pokedollarImageUrl, onClose }
   const countdownMs = state?.next_ticket_at ? new Date(state.next_ticket_at).getTime() - now : null
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 sm:p-4 safe-overlay"
-      onClick={(e) => { if (e.target === e.currentTarget && view === 'list') onClose() }}
-    >
+    <div className="flex-1 min-h-0 flex justify-center overflow-hidden sm:p-4">
       <div
-        className="relative bg-cream w-full h-full overflow-hidden flex flex-col
-          sm:h-auto sm:max-w-md sm:max-h-[85vh] sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
+        className="relative bg-cream w-full h-full overflow-hidden flex flex-col sm:max-w-md sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
       >
-        {view === 'list' && (
-          <button
-            onClick={onClose}
-            className="absolute right-3 top-3 z-10 w-8 h-8 rounded-full border-2 border-ink bg-cream shadow-[var(--shadow-pixel)] flex items-center justify-center text-ink hover:bg-black/10 active:shadow-none active:translate-x-[1px] active:translate-y-[1px] transition-all"
-          >
-            <CloseIcon className="w-4 h-4" />
-          </button>
-        )}
-
         {view === 'slots' && (
           <GameBanner bannerUrl={config.slots_banner_url} fallbackEmoji="🎰" className="aspect-[21/9] shrink-0" />
         )}
@@ -138,7 +123,7 @@ export function CasinoPopup({ player, playerItems, pokedollarImageUrl, onClose }
             <>
               <div className="flex items-center gap-2 mb-4">
                 <PixelIcon src={CASINO_MASCOT_ICON} size={28} colored className="text-ink" />
-                <h3 className="text-ink text-lg font-bold">Casino</h3>
+                <h2 className="text-ink text-lg font-bold">Casino</h2>
               </div>
 
               <div className={`flex items-center gap-3 p-3 rounded mb-4 ${PIXEL_BORDER_SM} bg-cream-secondary`}>
@@ -190,14 +175,14 @@ export function CasinoPopup({ player, playerItems, pokedollarImageUrl, onClose }
 
           {view === 'slots' && (
             <>
-              <h3 className="text-ink text-lg font-bold text-center mb-4">{config.slots_nom}</h3>
+              <h2 className="text-ink text-lg font-bold text-center mb-4">{config.slots_nom}</h2>
               <CasinoSlotGame config={config} pokedollarImageUrl={pokedollarImageUrl} onWin={handleFinish} />
             </>
           )}
 
           {view === 'dice' && (
             <>
-              <h3 className="text-ink text-lg font-bold text-center mb-4">{config.dice_nom}</h3>
+              <h2 className="text-ink text-lg font-bold text-center mb-4">{config.dice_nom}</h2>
               <CasinoDiceGame config={config} player={player} pokedollarImageUrl={pokedollarImageUrl} onWin={handleFinish} />
             </>
           )}

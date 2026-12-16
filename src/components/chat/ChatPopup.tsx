@@ -231,7 +231,7 @@ export function ChatPopup({ player, players, chat, inventory, roster, pokemonByN
         <div className="flex items-center gap-2 p-3 border-b-2 border-rule shrink-0">
           <PixelIcon src={CHAT_ICON} size={24} colored className="text-ink" />
           <h3 className="text-ink font-bold flex-1">Chat</h3>
-          <button onClick={onClose} className={`w-8 h-8 rounded-md text-sm font-bold ${BUTTON_STYLE.gray}`}>
+          <button onClick={onClose} aria-label="Fermer le chat" className={`w-11 h-11 rounded-md text-sm font-bold ${BUTTON_STYLE.gray}`}>
             <CloseIcon className="w-4 h-4 mx-auto" />
           </button>
         </div>

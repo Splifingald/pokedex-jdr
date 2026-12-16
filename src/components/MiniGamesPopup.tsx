@@ -12,7 +12,6 @@ import { BUTTON_STYLE } from '../lib/buttonStyles'
 import { PIXEL_BORDER_SM } from '../lib/panelStyles'
 import { MINIGAMES_ICON, MINIGAMES_TICKET_ICON } from '../lib/icons'
 import { PixelIcon } from './icons/PixelIcon'
-import { CloseIcon } from './icons/CloseIcon'
 import { PokedollarIcon } from './PokedollarIcon'
 import { logHistoryEvent } from '../lib/historyLog'
 
@@ -28,12 +27,11 @@ interface Props {
   itemsByName: Map<string, Item>
   pokedollarImageUrl?: string | null
   onRequestPokemonDetail: (id: number) => void
-  onClose: () => void
 }
 
 export function MiniGamesPopup({
   player, playerItems, roster, updateXp, pokemonByName, evolutionsByPokemonNom, itemsByName,
-  pokedollarImageUrl, onRequestPokemonDetail, onClose,
+  pokedollarImageUrl, onRequestPokemonDetail,
 }: Props) {
   const { config } = useMinigamesConfig()
   const { state, updateState } = useMinigamesPlayerState(player.id)
@@ -100,23 +98,10 @@ export function MiniGamesPopup({
   const magikarpSpecies = magikarp ? pokemonByName.get(magikarp.pokemon_nom) : undefined
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 sm:p-4 safe-overlay"
-      onClick={(e) => { if (e.target === e.currentTarget && view === 'list') onClose() }}
-    >
+    <div className="flex-1 min-h-0 flex justify-center overflow-hidden sm:p-4">
       <div
-        className="relative bg-cream w-full h-full overflow-hidden flex flex-col
-          sm:h-auto sm:max-w-md sm:max-h-[85vh] sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
+        className="relative bg-cream w-full h-full overflow-hidden flex flex-col sm:max-w-md sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
       >
-        {view === 'list' && (
-          <button
-            onClick={onClose}
-            className="absolute right-3 top-3 z-10 w-8 h-8 rounded-full border-2 border-ink bg-cream shadow-[var(--shadow-pixel)] flex items-center justify-center text-ink hover:bg-black/10 active:shadow-none active:translate-x-[1px] active:translate-y-[1px] transition-all"
-          >
-            <CloseIcon className="w-4 h-4" />
-          </button>
-        )}
-
         {view === 'magikarp' && (
           <GameBanner bannerUrl={config.magikarp_banner_url} fallbackEmoji="🐟" className="aspect-[10/3] shrink-0" />
         )}
@@ -126,7 +111,7 @@ export function MiniGamesPopup({
             <>
               <div className="flex items-center gap-2 mb-4">
                 <PixelIcon src={MINIGAMES_ICON} size={28} colored className="text-ink" />
-                <h3 className="text-ink text-lg font-bold">Mini-Jeux</h3>
+                <h2 className="text-ink text-lg font-bold">Mini-Jeux</h2>
               </div>
 
               <div className={`flex items-center gap-3 p-3 rounded mb-4 ${PIXEL_BORDER_SM} bg-cream-secondary`}>

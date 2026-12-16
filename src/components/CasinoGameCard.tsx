@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { BUTTON_STYLE } from '../lib/buttonStyles'
+import { Button } from '@/ui'
 import { PIXEL_BORDER_SM } from '../lib/panelStyles'
 import { CASINO_ICON } from '../lib/icons'
 
@@ -17,6 +17,7 @@ export function GameBanner({ bannerUrl, fallbackEmoji, className }: { bannerUrl:
 
 export function GameCard({
   nom, iconUrl, bannerUrl, fallbackEmoji, disabled, onPlay, extraBadge, ticketIconUrl = CASINO_ICON.ticket,
+  disabledReason = 'Il te faut un ticket',
 }: {
   nom: string
   iconUrl: string
@@ -26,6 +27,8 @@ export function GameCard({
   onPlay: () => void
   extraBadge?: ReactNode
   ticketIconUrl?: string
+  /** Dit pourquoi « Jouer » est grisé (règle : un bouton désactivé dit toujours pourquoi). */
+  disabledReason?: string
 }) {
   return (
     <div className={`p-3 rounded ${PIXEL_BORDER_SM} bg-cream-secondary`}>
@@ -42,14 +45,17 @@ export function GameCard({
           <span className="block text-ink text-sm font-bold truncate">{nom}</span>
           {extraBadge}
         </div>
-        <button
+        <Button
+          variant="gold"
+          size="sm"
           onClick={onPlay}
           disabled={disabled}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold shrink-0 disabled:opacity-40 disabled:cursor-not-allowed ${BUTTON_STYLE.yellow}`}
+          reason={disabled ? disabledReason : undefined}
+          icon={<img src={ticketIconUrl} alt="" className="w-4 h-4 object-contain pixelated" />}
+          className="shrink-0"
         >
-          <img src={ticketIconUrl} alt="" className="w-4 h-4 object-contain pixelated" />
           Jouer
-        </button>
+        </Button>
       </div>
     </div>
   )
