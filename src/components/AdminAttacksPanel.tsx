@@ -66,10 +66,10 @@ export function AdminAttacksPanel() {
   }, [attacks, search, typeFilter, sortKey])
 
   return (
-    <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+    <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-2xl">💥</span>
-        <h3 className="text-[#a3841a] text-lg font-bold">Capacités</h3>
+        <h3 className="text-gm text-lg font-bold">Capacités</h3>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-2 mb-5">

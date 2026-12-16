@@ -130,7 +130,7 @@ export function ChapterViewPopup({
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div className={`${PANEL_LG} max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden`}>
-        <div className="shrink-0 flex items-center gap-2 p-4 border-b-2 border-[#cfc7a8]">
+        <div className="shrink-0 flex items-center gap-2 p-4 border-b-2 border-rule">
           <CampaignIcon icon={chapter.icon} size={28} emojiClassName="text-2xl" />
           <h3 className="text-ink font-bold flex-1 truncate">{chapter.title}</h3>
           <DoneToggle done={chapter.done} onToggle={onToggleDone} />

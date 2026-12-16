@@ -81,7 +81,7 @@ function EntrySearchTab({ items, fallbackGlyph, onPick }: { items: PickerItem[];
               key={item.key}
               type="button"
               onClick={() => onPick(item)}
-              className="w-full flex items-center gap-2 px-3 py-2 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+              className="w-full flex items-center gap-2 px-3 py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
             >
               {item.icon ? (
                 <img src={item.icon} alt="" className="w-6 h-6 shrink-0 object-contain" />

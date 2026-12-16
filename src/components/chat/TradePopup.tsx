@@ -72,9 +72,9 @@ function TradeSide({ label, children }: { label: string; children: ReactNode }) 
 function TradeDivider() {
   return (
     <div className="flex items-center gap-2 sm:h-full sm:justify-center sm:pt-8">
-      <div className="h-0.5 flex-1 bg-[#cfc7a8] sm:hidden" />
+      <div className="h-0.5 flex-1 bg-rule sm:hidden" />
       <span className="text-2xl leading-none text-ink-muted-2">🔁</span>
-      <div className="h-0.5 flex-1 bg-[#cfc7a8] sm:hidden" />
+      <div className="h-0.5 flex-1 bg-rule sm:hidden" />
     </div>
   )
 }
@@ -155,7 +155,7 @@ function ItemAddSearch({ candidates, itemsByName, onAdd }: { candidates: { item_
                 <button
                   key={c.item_nom}
                   onClick={() => { onAdd(c.item_nom); setQuery('') }}
-                  className="w-full flex items-center gap-2 px-3 py-2.5 sm:py-2 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+                  className="w-full flex items-center gap-2 px-3 py-2.5 sm:py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
                 >
                   {item?.image_url ? <img src={item.image_url} alt="" className="w-6 h-6 sm:w-5 sm:h-5 object-contain pixelated" /> : <span>🎒</span>}
                   <span className="flex-1 text-ink text-sm truncate">{item?.nom ?? c.item_nom}</span>
@@ -409,7 +409,7 @@ export function TradePopup({ player, players, inventory, roster, itemsByName, po
   return (
     <div className="fixed inset-0 z-[65] flex items-center justify-center bg-black/80 p-2 sm:p-4" onClick={(e) => { if (e.target === e.currentTarget) onClose() }}>
       <div className="bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-lg w-full min-h-[min(30rem,92vh)] max-h-[92vh] flex flex-col overflow-hidden">
-        <div className="flex items-center gap-2 p-3 border-b-2 border-[#cfc7a8] shrink-0">
+        <div className="flex items-center gap-2 p-3 border-b-2 border-rule shrink-0">
           <span className="text-xl">🔄</span>
           <h3 className="text-ink font-bold flex-1">Échange</h3>
           {existingTrade && !editing && <span className="text-xs font-bold text-ink-muted">{tradeStatusLabel(existingTrade.status)}</span>}
@@ -563,7 +563,7 @@ export function TradePopup({ player, players, inventory, roster, itemsByName, po
                                 <button
                                   key={p.nom}
                                   onClick={() => { setWantPokemonNom(p.nom); setPokemonQuery('') }}
-                                  className="w-full flex items-center gap-2 px-3 py-2.5 sm:py-2 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+                                  className="w-full flex items-center gap-2 px-3 py-2.5 sm:py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
                                 >
                                   <img src={p.image_miniature} alt="" className="w-6 h-6 object-contain pixelated" />
                                   <span className="text-ink text-sm truncate">{p.nom}</span>
@@ -591,12 +591,12 @@ export function TradePopup({ player, players, inventory, roster, itemsByName, po
         </div>
 
         {kind !== null && (
-          <div className="p-3 border-t-2 border-[#cfc7a8] shrink-0 flex flex-col gap-2">
+          <div className="p-3 border-t-2 border-rule shrink-0 flex flex-col gap-2">
             {editing && (
               <button
                 onClick={handleSubmit}
                 disabled={!canSubmit || submitting}
-                className={`w-full px-4 py-2.5 rounded-lg text-sm font-bold ${canSubmit && !submitting ? BUTTON_STYLE.green : 'bg-[#3a3c58] text-[#7a7c9a] border-2 border-[#6a6a6a] cursor-not-allowed'}`}
+                className={`w-full px-4 py-2.5 rounded-lg text-sm font-bold ${canSubmit && !submitting ? BUTTON_STYLE.green : 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed'}`}
               >
                 Demander l'échange
               </button>
@@ -620,7 +620,7 @@ export function TradePopup({ player, players, inventory, roster, itemsByName, po
                         onClick={handleAccept}
                         disabled={submitting || (existingTrade.kind === 'pokemon' && effectiveSelfPokemonId == null)}
                         className={`w-full px-4 py-2.5 rounded-lg text-sm font-bold ${
-                          !submitting && (existingTrade.kind === 'item' || effectiveSelfPokemonId != null) ? BUTTON_STYLE.green : 'bg-[#3a3c58] text-[#7a7c9a] border-2 border-[#6a6a6a] cursor-not-allowed'
+                          !submitting && (existingTrade.kind === 'item' || effectiveSelfPokemonId != null) ? BUTTON_STYLE.green : 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed'
                         }`}
                       >
                         Accepter l'échange

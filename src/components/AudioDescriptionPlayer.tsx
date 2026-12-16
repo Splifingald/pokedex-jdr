@@ -51,7 +51,7 @@ export function AudioDescriptionPlayer({ audioUrl }: Props) {
         <span className="text-ink-muted text-xs shrink-0">Description</span>
 
         <div
-          className="flex-1 h-1.5 bg-[#cfc7a8] rounded-full overflow-hidden cursor-pointer"
+          className="flex-1 h-1.5 bg-rule rounded-full overflow-hidden cursor-pointer"
           onClick={(e) => {
             const a = audioRef.current
             if (!a || !a.duration) return

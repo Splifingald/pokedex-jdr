@@ -708,7 +708,7 @@ export function AutoBattlePopup({
                         // doux et bordure verte épaisse.
                         className={`rounded overflow-hidden shadow-[var(--shadow-pixel-sm)] transition-all ${
                           completed
-                            ? 'border-[3px] border-[#4caf6b] bg-[#e2f5e6]'
+                            ? 'border-[3px] border-hp-green bg-[#e2f5e6]'
                             : `${PIXEL_BORDER_SM} bg-cream-secondary cursor-pointer hover:brightness-105 active:shadow-none active:translate-x-[2px] active:translate-y-[2px]`
                         }`}
                       >

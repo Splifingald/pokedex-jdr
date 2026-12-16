@@ -86,7 +86,7 @@ export function EncounterSearchBar({ lieux, pokemonNames, pokemonByName, onFilte
               <button
                 key={`${s.type}-${s.value}`}
                 onClick={() => handleSelect(s)}
-                className="w-full flex items-center gap-2 px-3 py-2 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+                className="w-full flex items-center gap-2 px-3 py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
               >
                 {pokemon?.image_miniature ? (
                   <img src={pokemon.image_miniature} alt={s.value} className="pixelated w-6 h-6 object-contain shrink-0" />

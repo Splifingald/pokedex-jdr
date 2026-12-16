@@ -52,7 +52,7 @@ export function EncounterTableModal({ lieu, rows, pokemonByName, attacksByName, 
         onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
       >
         <div className={`${PANEL_LG} max-w-sm w-full max-h-[80vh] flex flex-col overflow-hidden`}>
-          <div className="flex items-center gap-2 p-4 border-b-2 border-[#cfc7a8] shrink-0">
+          <div className="flex items-center gap-2 p-4 border-b-2 border-rule shrink-0">
             <PixelIcon src={NAV_ICON.rencontres!} size={22} colored className="text-ink" alt="" />
             <h3 className="text-ink font-bold flex-1 truncate">{lieu}</h3>
             <button

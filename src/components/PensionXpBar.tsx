@@ -41,7 +41,7 @@ export function PensionXpBar({ xp, remainingCap, maxXp, milestones = [], compact
         </div>
       )}
 
-      <div className="h-3.5 rounded-full bg-[#cfc7a8] border border-ink overflow-hidden relative">
+      <div className="h-3.5 rounded-full bg-rule border border-ink overflow-hidden relative">
         <div className="absolute inset-y-0 left-0 bg-xp-blue transition-all" style={{ width: `${livePct}%` }} />
         <div
           className="absolute inset-y-0 bg-green-500/70 transition-all"

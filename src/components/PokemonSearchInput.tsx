@@ -40,7 +40,7 @@ export function PokemonSearchInput({ options, onSelect, placeholder = 'Recherche
               <button
                 key={p.id}
                 onClick={() => handleSelect(p)}
-                className="w-full flex items-center gap-2 px-3 py-2 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+                className="w-full flex items-center gap-2 px-3 py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
               >
                 {p.image_miniature && (
                   <img src={p.image_miniature} alt={p.nom} className="pixelated w-6 h-6 object-contain shrink-0" />

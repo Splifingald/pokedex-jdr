@@ -14830,3 +14830,7 @@ BEGIN
     ALTER PUBLICATION supabase_realtime ADD TABLE admin_parameters;
   END IF;
 END $$;
+
+-- ── Refonte UI (2026-12) : interrupteur à trois états (Off / MJ seul / Tous) ──
+-- feature_<clé>_enabled dit on/off ; feature_audience restreint un « on » au MJ : {"casino": "admin"}.
+ALTER TABLE admin_parameters ADD COLUMN IF NOT EXISTS feature_audience jsonb NOT NULL DEFAULT '{}'::jsonb;

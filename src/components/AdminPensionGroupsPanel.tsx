@@ -109,7 +109,7 @@ export function AdminPensionGroupsPanel() {
 
   if (loading) {
     return (
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <p className="text-ink-muted-2 text-sm">Chargement…</p>
       </div>
     )
@@ -122,10 +122,10 @@ export function AdminPensionGroupsPanel() {
 
   return (
     <div className="flex flex-col gap-4 w-full">
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <div className="flex items-center gap-2 mb-2">
           <span className="text-2xl">🥚</span>
-          <h3 className="text-[#a3841a] text-lg font-bold">Réserve d'œufs par défaut</h3>
+          <h3 className="text-gm text-lg font-bold">Réserve d'œufs par défaut</h3>
         </div>
         <p className="text-ink-muted-2 text-xs mb-3">Utilisée par tout groupe laissé en mode « Réserve par défaut » ci-dessous.</p>
         <EggPoolEditor
@@ -138,10 +138,10 @@ export function AdminPensionGroupsPanel() {
       </div>
 
       <div className="flex flex-col md:flex-row gap-4 w-full items-start">
-        <div className={`bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selected ? 'md:w-80 shrink-0' : ''}`}>
+        <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selected ? 'md:w-80 shrink-0' : ''}`}>
           <div className="flex items-center gap-2 mb-5">
             <span className="text-2xl">🧬</span>
-            <h3 className="text-[#a3841a] text-lg font-bold">Groupes d'œufs</h3>
+            <h3 className="text-gm text-lg font-bold">Groupes d'œufs</h3>
           </div>
           {groups.length === 0 ? (
             <p className="text-ink-muted-2 text-sm">Aucun groupe importé pour l'instant (CSV Pokémon / Groupe 1 / Groupe 2 / Groupe 3).</p>
@@ -151,7 +151,7 @@ export function AdminPensionGroupsPanel() {
                 <button
                   key={g}
                   onClick={() => setSelected(selected === g ? null : g)}
-                  className={`text-left px-3 py-2 rounded text-sm font-bold ${PIXEL_BORDER_SM} ${selected === g ? 'bg-yellow-100 ring-2 ring-[#a3841a]' : 'bg-cream-secondary'}`}
+                  className={`text-left px-3 py-2 rounded text-sm font-bold ${PIXEL_BORDER_SM} ${selected === g ? 'bg-yellow-100 ring-2 ring-gm' : 'bg-cream-secondary'}`}
                 >
                   {g}
                 </button>
@@ -161,7 +161,7 @@ export function AdminPensionGroupsPanel() {
         </div>
 
         {selected && (
-          <div className="flex-1 min-w-0 bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+          <div className="flex-1 min-w-0 bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
             <h4 className="text-ink text-base font-bold mb-4">{selected}</h4>
 
             <div className="flex flex-col gap-4">
@@ -197,7 +197,7 @@ export function AdminPensionGroupsPanel() {
                 </div>
               </div>
 
-              <div className="border-t-2 border-[#cfc7a8] pt-3">
+              <div className="border-t-2 border-rule pt-3">
                 <p className="text-ink-muted-2 text-sm mb-2">Œufs possibles</p>
                 <div className="flex gap-2 mb-3">
                   {(Object.keys(EGG_POOL_MODE_LABELS) as PensionEggPoolMode[]).map((mode) => (

@@ -89,7 +89,7 @@ function SessionViewChapterBlock({ chapter, referenceIndex, onReferenceClick, di
 
   return (
     <div className="mb-6 last:mb-0">
-      <div className="flex items-center gap-2 mb-3 pb-2 border-b-2 border-[#cfc7a8]">
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b-2 border-rule">
         <CampaignIcon icon={chapter.icon} size={24} emojiClassName="text-xl" />
         <h4 className="font-bold text-ink flex-1 truncate">{chapter.title}</h4>
         {chapter.done && <span title="Terminé">✅</span>}
@@ -151,7 +151,7 @@ export function SessionViewPopup({
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div className={`${PANEL_LG} max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden`}>
-        <div className="shrink-0 flex items-center gap-2 p-4 border-b-2 border-[#cfc7a8]">
+        <div className="shrink-0 flex items-center gap-2 p-4 border-b-2 border-rule">
           <CampaignIcon icon={session.icon} size={28} emojiClassName="text-2xl" />
           <h3 className="text-ink font-bold flex-1 truncate">{session.title}</h3>
           {session.done && <span title="Terminé">✅</span>}

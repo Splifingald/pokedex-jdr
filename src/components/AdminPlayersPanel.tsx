@@ -59,7 +59,7 @@ export function AdminPlayersPanel() {
       ref={(el) => { if (el) rowRefs.current.set(p.id, el); else rowRefs.current.delete(p.id) }}
       className={`flex items-center gap-2 bg-cream-secondary border-2 rounded px-2 py-1.5 ${
         viewingTeamPlayer?.id === p.id || highlightedId === p.id
-          ? 'border-[#a3841a] ring-2 ring-[#a3841a]'
+          ? 'border-gm ring-2 ring-gm'
           : npc ? 'border-purple-700' : 'border-ink'
       }`}
     >
@@ -107,11 +107,11 @@ export function AdminPlayersPanel() {
 
   return (
     <div className="flex flex-col md:flex-row gap-4 w-full items-start">
-      <div className={`bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${viewingTeamPlayer ? 'md:w-96 shrink-0' : ''}`}>
+      <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${viewingTeamPlayer ? 'md:w-96 shrink-0' : ''}`}>
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🧑‍🤝‍🧑</span>
-            <h3 className="text-[#a3841a] text-lg font-bold">Joueurs</h3>
+            <h3 className="text-gm text-lg font-bold">Joueurs</h3>
           </div>
           <button
             onClick={() => setAddEditTarget('new')}
@@ -150,9 +150,9 @@ export function AdminPlayersPanel() {
       </div>
 
       {viewingTeamPlayer && (
-        <div className="flex-1 min-w-0 bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+        <div className="flex-1 min-w-0 bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-[#a3841a] text-lg font-bold">Équipe de {viewingTeamPlayer.name}</p>
+            <p className="text-gm text-lg font-bold">Équipe de {viewingTeamPlayer.name}</p>
             <button
               onClick={() => setViewingTeamPlayer(null)}
               className={`text-sm rounded px-3 py-1.5 ${BUTTON_STYLE.gray}`}

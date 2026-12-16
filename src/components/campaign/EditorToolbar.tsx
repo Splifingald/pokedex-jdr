@@ -33,7 +33,7 @@ export function EditorToolbar({ editor, referenceIndex, displayAssets }: Props) 
   if (!editor) return null
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 p-2 border-b-2 border-[#cfc7a8] bg-cream-secondary">
+    <div className="flex flex-wrap items-center gap-1.5 p-2 border-b-2 border-rule bg-cream-secondary">
       <ToolbarButton title="Gras" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}>
         <b>G</b>
       </ToolbarButton>
@@ -81,7 +81,7 @@ export function EditorToolbar({ editor, referenceIndex, displayAssets }: Props) 
           type="button"
           title="Couleur par défaut"
           onClick={() => editor.chain().focus().unsetColor().run()}
-          className="w-5 h-5 rounded-full border-2 border-ink bg-white flex items-center justify-center text-[8px] text-ink-muted-2"
+          className="w-5 h-5 rounded-full border-2 border-ink bg-white flex items-center justify-center text-xs text-ink-muted-2"
         >
           <CloseIcon className="w-2.5 h-2.5" />
         </button>

@@ -59,14 +59,14 @@ export function MiningMoveFeed({ moves, gridSize, playersById, itemsById, itemsB
                 <> a découvert la zone {label}</>
               )}
             </span>
-            <span className="text-ink-muted-2 text-[10px] shrink-0">{formatMoveTimestamp(move.created_at, new Date(now))}</span>
+            <span className="text-ink-muted-2 text-xs shrink-0">{formatMoveTimestamp(move.created_at, new Date(now))}</span>
           </div>
         )
       })}
       {!showAll && moves.length > VISIBLE_COUNT && (
         <button
           onClick={() => setShowAll(true)}
-          className={`self-center mt-1 px-3 py-1 rounded text-[11px] font-bold ${BUTTON_STYLE.gray}`}
+          className={`self-center mt-1 px-3 py-1 rounded text-xs font-bold ${BUTTON_STYLE.gray}`}
         >
           Charger plus
         </button>

@@ -281,17 +281,17 @@ export function AdminAutoBattleWeathersPanel() {
 
   if (loading || attacksLoading) {
     return (
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <p className="text-ink-muted-2 text-sm">Chargement…</p>
       </div>
     )
   }
 
   return (
-    <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+    <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-1">
         <span className="text-2xl">🌦️</span>
-        <h3 className="text-[#a3841a] text-lg font-bold">Météo</h3>
+        <h3 className="text-gm text-lg font-bold">Météo</h3>
       </div>
       <p className="text-ink-muted-2 text-xs mb-5">
         Effets de terrain partagés par les deux camps. Une seule météo peut être active à la fois : en déclencher
@@ -334,7 +334,7 @@ export function AdminAutoBattleWeathersPanel() {
                 key={weather.id}
                 ref={setCardRef}
                 data-weather-id={weather.id}
-                className={`flex flex-col gap-2 rounded transition-shadow duration-500 ${justAddedId === weather.id ? 'ring-4 ring-[#f0c419]' : ''}`}
+                className={`flex flex-col gap-2 rounded transition-shadow duration-500 ${justAddedId === weather.id ? 'ring-4 ring-gold' : ''}`}
               >
                 <button
                   type="button"

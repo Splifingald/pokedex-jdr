@@ -42,7 +42,7 @@ export function NotesFab({ notes, onSave, referenceIndex, onReferenceClick, disp
 
       {open && (
         <div className={`fixed bottom-20 right-4 z-[55] w-80 max-w-[calc(100vw-2rem)] max-h-[60vh] flex flex-col overflow-hidden ${PANEL_LG}`}>
-          <div className="shrink-0 flex items-center gap-2 p-3 border-b-2 border-[#cfc7a8]">
+          <div className="shrink-0 flex items-center gap-2 p-3 border-b-2 border-rule">
             <span className="text-lg">📝</span>
             <h4 className="text-ink font-bold flex-1">Notes</h4>
             <button

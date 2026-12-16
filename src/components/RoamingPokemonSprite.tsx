@@ -377,7 +377,7 @@ export function RoamingPokemonSprite({ playerPokemon, pokemon, index, isJumping,
               className={`pixelated w-full h-full object-contain [filter:drop-shadow(2px_4px_2px_rgba(0,0,0,0.3))] ${isKo ? 'grayscale opacity-50' : ''}`}
             />
           ) : (
-            <span className="text-[#14320f] text-4xl">?</span>
+            <span className="text-grass-ink text-4xl">?</span>
           )}
 
           {/* Jauge PV affichée seulement si le Pokémon n'est pas au max — à

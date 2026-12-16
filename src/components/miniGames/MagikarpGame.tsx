@@ -35,7 +35,7 @@ const COUNTDOWN_STEP_MS = 600
 // Couleur du score en fonction des paliers d'étoiles franchis — lisible sur fond crème.
 const SCORE_COLOR: Record<StarCount, string> = {
   0: 'text-ink-muted-2',
-  1: 'text-[#a3841a]',
+  1: 'text-gm',
   2: 'text-hp-orange',
   3: 'text-hp-red',
 }

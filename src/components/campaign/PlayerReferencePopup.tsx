@@ -73,7 +73,7 @@ export function PlayerReferencePopup({ player, pokemonByName, attacksByName, ite
           <div className="flex items-center gap-2">
             <span className="text-ink font-bold truncate">{player.name}</span>
             {player.is_npc && (
-              <span className="text-[10px] bg-purple-200 text-purple-900 border border-purple-700 rounded px-1.5 py-0.5">PNJ</span>
+              <span className="text-xs bg-purple-200 text-purple-900 border border-purple-700 rounded px-1.5 py-0.5">PNJ</span>
             )}
           </div>
           <div className="flex items-center gap-1 text-[#ffd75e] bg-black/70 border-2 border-ink rounded-full px-2.5 py-0.5 text-sm font-bold w-fit mt-1">

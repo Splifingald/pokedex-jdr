@@ -219,9 +219,9 @@ export function TeamTab({ player, pokemonList, discovered, isAdmin, pokemonByNam
       </div>
 
       {loading ? (
-        <p className="text-[#7a7c9a] text-sm">Chargement…</p>
+        <p className="text-tabbar-inactive text-sm">Chargement…</p>
       ) : sortedRoster.length === 0 ? (
-        <p className="text-[#7a7c9a] text-sm">Aucun Pokémon possédé.</p>
+        <p className="text-tabbar-inactive text-sm">Aucun Pokémon possédé.</p>
       ) : (
         <div className="grid gap-2.5" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(max(150px, 11.5%), 1fr))' }}>
           {sortedRoster.map((pp) => (

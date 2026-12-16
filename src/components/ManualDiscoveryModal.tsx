@@ -101,7 +101,7 @@ export function ManualDiscoveryModal({ pokemon, discovered, onDiscover, onClose 
 
         {result === 'already' && foundPokemon && (
           <div className="text-center py-2">
-            <p className="text-[#a3841a] text-sm mb-1">⚠ Déjà dans le Pokédex !</p>
+            <p className="text-gm text-sm mb-1">⚠ Déjà dans le Pokédex !</p>
             <p className="text-ink-muted-2 text-xs">#{foundPokemon.numero} {foundPokemon.nom}</p>
           </div>
         )}

@@ -151,8 +151,8 @@ export function SettingsPopup({ player, isAdmin, notificationsAvailable, onReque
         )}
 
         {/* Mode admin */}
-        <div className="border-t-2 border-[#cfc7a8] pt-3 mb-4">
-          <span className="text-[11px] text-ink-muted-2 tracking-widest">MODE ADMIN</span>
+        <div className="border-t-2 border-rule pt-3 mb-4">
+          <span className="text-xs text-ink-muted-2 tracking-widest">MODE ADMIN</span>
           {isAdmin ? (
             <button
               onClick={() => setShowAdminLogoutConfirm(true)}

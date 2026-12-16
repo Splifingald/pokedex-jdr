@@ -121,7 +121,7 @@ export function PvpChallengeBanner({ challenge, defenderPlayer, pokemonByName, a
                 <span className="shrink-0 self-center"><PvpAvatar player={attackerPlayer} /></span>
                 <div className="flex-1 min-w-0 flex flex-col justify-center">
                   <span className="text-ink font-bold truncate">{attackerPlayer?.name ?? 'Joueur inconnu'}</span>
-                  <span className="text-ink-muted-2 text-[10px]">{formatAttemptTimestamp(a.created_at)}</span>
+                  <span className="text-ink-muted-2 text-xs">{formatAttemptTimestamp(a.created_at)}</span>
                 </div>
                 {attackerSpecies?.image_miniature && (
                   <img src={attackerSpecies.image_miniature} alt="" className="pixelated w-9 h-9 shrink-0 self-center object-contain" />

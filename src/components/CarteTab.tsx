@@ -226,7 +226,7 @@ export function CarteTab({ parameters, isAdmin, pokemonByName, attacksByName }: 
   return (
     <div className="flex-1 flex flex-col overflow-hidden relative bg-app-bg">
       {!parameters.carte_image_url ? (
-        <div className="flex-1 flex items-center justify-center text-[#7a7c9a] text-sm p-6 text-center">
+        <div className="flex-1 flex items-center justify-center text-tabbar-inactive text-sm p-6 text-center">
           Aucune carte configurée. Ajoute un lien d'image dans Admin → Paramètres.
         </div>
       ) : (
@@ -306,8 +306,8 @@ export function CarteTab({ parameters, isAdmin, pokemonByName, attacksByName }: 
             <p className="text-ink-muted text-sm whitespace-pre-wrap">{selected.description}</p>
           )}
           {isAdmin && selected.admin_description && (
-            <div className="mt-3 pt-3 border-t-2 border-[#cfc7a8]">
-              <p className="text-[#a3841a] text-xs font-bold mb-1">🛠 Description admin</p>
+            <div className="mt-3 pt-3 border-t-2 border-rule">
+              <p className="text-gm text-xs font-bold mb-1">🛠 Description admin</p>
               <p className="text-ink-muted text-sm whitespace-pre-wrap">{selected.admin_description}</p>
             </div>
           )}

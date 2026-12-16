@@ -66,7 +66,7 @@ export function EditableHeaderImage({ src, alt, position, onPositionChange, clas
         style={{ objectPosition: `50% ${position}%` }}
       />
       {canDrag && (
-        <span className="pointer-events-none absolute bottom-1 right-1 text-[10px] font-bold text-white bg-black/50 rounded px-1.5 py-0.5">
+        <span className="pointer-events-none absolute bottom-1 right-1 text-xs font-bold text-white bg-black/50 rounded px-1.5 py-0.5">
           ↕ glisser
         </span>
       )}

@@ -19,6 +19,18 @@
   --color-select: #4a7fd6;
   --color-tabbar-bg: #1c1e38;
   --color-tabbar-inactive: #7a7c9a;
+  /* Accent du MJ (titres et cadres des écrans d'admin) — jamais pour un joueur. */
+  --color-gm: #a3841a;
+  /* Filets et séparateurs sur crème. */
+  --color-rule: #cfc7a8;
+  /* L'or : « nouveau », « prêt », une récompense. Au plus une fois par écran. */
+  --color-gold: #f0c419;
+  --color-gold-pale: #f5df9c;
+  /* Fonds nuit (barres, cases vides du Pokédex). */
+  --color-night-2: #2a2c48;
+  --color-night-3: #3a3c58;
+  --color-grass-ink: #14320f;
+  --color-danger: #c0392b;
 
   --shadow-pixel: 3px 3px 0 rgba(0, 0, 0, 0.35);
   --shadow-pixel-sm: 2px 2px 0 rgba(0, 0, 0, 0.3);
@@ -38,6 +50,15 @@
      d'état (voir src/lib/safeArea.ts). */
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Échelle des couches (docs/UI-GUIDELINES.md §4) : toute surface flottante en prend une, jamais un z-[n] inventé.
+     Les dialogues sont portés sur <body> et s'empilent dans l'ordre d'ouverture au sein de leur couche. */
+  --z-scene: 10;
+  --z-dock: 30;
+  --z-sheet: 50;
+  --z-modal: 60;
+  --z-toast: 80;
+  --z-moment: 90;
 }
 
 /* Marge haute/basse pour les overlays plein écran (mobile uniquement : au-delà
@@ -72,7 +93,7 @@ html, body, #root {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #111827;
+  background-color: var(--color-app-bg);
 }
 
 /* Animations partagées */

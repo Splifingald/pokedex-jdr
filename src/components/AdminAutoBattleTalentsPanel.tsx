@@ -197,7 +197,7 @@ function TalentRow({ talent, attackTypes, weathers, weatherNames, highlighted, r
     <div
       ref={rowRef}
       data-talent-id={talent.id}
-      className={`flex flex-col gap-2 p-3 rounded ${PIXEL_BORDER_SM} bg-white transition-shadow duration-500 ${highlighted ? 'ring-4 ring-[#f0c419]' : ''}`}
+      className={`flex flex-col gap-2 p-3 rounded ${PIXEL_BORDER_SM} bg-white transition-shadow duration-500 ${highlighted ? 'ring-4 ring-gold' : ''}`}
     >
       <div className="flex items-center gap-2">
         <input
@@ -577,17 +577,17 @@ export function AdminAutoBattleTalentsPanel() {
 
   if (loading || attacksLoading || pokemonLoading || weathersLoading) {
     return (
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <p className="text-ink-muted-2 text-sm">Chargement…</p>
       </div>
     )
   }
 
   return (
-    <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+    <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-1">
         <span className="text-2xl">🧬</span>
-        <h3 className="text-[#a3841a] text-lg font-bold">Talents des pokémon</h3>
+        <h3 className="text-gm text-lg font-bold">Talents des pokémon</h3>
       </div>
       <p className="text-ink-muted-2 text-xs mb-5">
         Effets passifs propres à une espèce, actifs dans tous les modes de combat et pour les deux camps
@@ -631,7 +631,7 @@ export function AdminAutoBattleTalentsPanel() {
                 key={nom}
                 ref={setSpeciesRef}
                 data-species-nom={nom}
-                className={`flex flex-col gap-2 rounded transition-shadow duration-500 ${justFoundNom === nom ? 'ring-4 ring-[#f0c419]' : ''}`}
+                className={`flex flex-col gap-2 rounded transition-shadow duration-500 ${justFoundNom === nom ? 'ring-4 ring-gold' : ''}`}
               >
                 <button
                   type="button"

@@ -166,7 +166,7 @@ export function MiningPopup({ player, playerItems, itemsByName, pokedollarImageU
                   onClick={handleBuyTicket}
                   disabled={buyDisabled}
                   title={`${purchasesLeft} achat(s) restant(s) aujourd'hui`}
-                  className={`px-2 py-1 rounded text-[11px] font-bold disabled:opacity-40 disabled:cursor-not-allowed ${BUTTON_STYLE.green}`}
+                  className={`px-2 py-1 rounded text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed ${BUTTON_STYLE.green}`}
                 >
                   Acheter <PokedollarIcon imageUrl={pokedollarImageUrl} size={13} className="align-[-2px]" />{config.ticket_buy_cost}
                 </button>

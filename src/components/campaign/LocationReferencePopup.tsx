@@ -63,17 +63,17 @@ export function LocationReferencePopup({ location, encounters, pokemonByName, at
           <p className="text-ink-muted text-sm whitespace-pre-wrap">{location.description}</p>
         )}
         {location.admin_description && (
-          <div className="mt-3 pt-3 border-t-2 border-[#cfc7a8]">
-            <p className="text-[#a3841a] text-xs font-bold mb-1">🛠 Description admin</p>
+          <div className="mt-3 pt-3 border-t-2 border-rule">
+            <p className="text-gm text-xs font-bold mb-1">🛠 Description admin</p>
             <p className="text-ink-muted text-sm whitespace-pre-wrap">{location.admin_description}</p>
           </div>
         )}
 
         {!hideEncounters && sortedEncounters.length > 0 && (
-          <div className="mt-3 pt-3 border-t-2 border-[#cfc7a8]">
+          <div className="mt-3 pt-3 border-t-2 border-rule">
             <div className="flex items-center gap-1.5 mb-1.5">
-              <PixelIcon src={NAV_ICON.rencontres!} size={14} colored className="text-[#7a7c9a]" alt="" />
-              <p className="text-[#7a7c9a] text-xs font-bold">Rencontres possibles</p>
+              <PixelIcon src={NAV_ICON.rencontres!} size={14} colored className="text-tabbar-inactive" alt="" />
+              <p className="text-tabbar-inactive text-xs font-bold">Rencontres possibles</p>
             </div>
             <EncounterQuickPickBar
               pick={quickPick}

@@ -91,10 +91,10 @@ export function AdminMiningCustomGridsPanel() {
 
   return (
     <div className="flex flex-col md:flex-row gap-4 w-full items-start">
-      <div className={`bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selectedGrid ? 'md:w-96 shrink-0' : ''}`}>
+      <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selectedGrid ? 'md:w-96 shrink-0' : ''}`}>
         <div className="flex items-center gap-2 mb-5">
           <span className="text-2xl">🗺️</span>
-          <h3 className="text-[#a3841a] text-lg font-bold">Grilles personnalisées</h3>
+          <h3 className="text-gm text-lg font-bold">Grilles personnalisées</h3>
         </div>
 
         {queuedGrid && (
@@ -152,11 +152,11 @@ export function AdminMiningCustomGridsPanel() {
                 <p className="text-ink-muted-2 text-sm">Aucune grille personnalisée pour l'instant.</p>
               ) : (
                 grids.map((g) => (
-                  <div key={g.id} className={`flex items-center gap-2 px-3 py-2 rounded ${PIXEL_BORDER_SM} ${selectedId === g.id ? 'bg-yellow-100 ring-2 ring-[#a3841a]' : 'bg-cream-secondary'}`}>
+                  <div key={g.id} className={`flex items-center gap-2 px-3 py-2 rounded ${PIXEL_BORDER_SM} ${selectedId === g.id ? 'bg-yellow-100 ring-2 ring-gm' : 'bg-cream-secondary'}`}>
                     <span className="flex-1 text-ink text-sm font-bold truncate">{g.nom}</span>
                     <span className="text-ink-muted-2 text-xs shrink-0">{g.size}×{g.size} · {g.move_budget} coups</span>
                     {config.next_custom_grid_id === g.id ? (
-                      <span className="text-[10px] bg-yellow-200 text-yellow-900 border border-yellow-700 rounded px-1.5 py-0.5 shrink-0">
+                      <span className="text-xs bg-yellow-200 text-yellow-900 border border-yellow-700 rounded px-1.5 py-0.5 shrink-0">
                         ⏳ En file
                       </span>
                     ) : (
@@ -188,7 +188,7 @@ export function AdminMiningCustomGridsPanel() {
       </div>
 
       {selectedGrid && (
-        <div className="flex-1 min-w-0 bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+        <div className="flex-1 min-w-0 bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
           <div className="flex flex-col gap-4">
             <div>
               <label className="text-ink-muted-2 text-sm block mb-1">Nom</label>

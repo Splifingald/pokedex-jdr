@@ -166,7 +166,7 @@ export function AutoBattleVariantBanner({
         )}
       </div>
 
-      <div className={`relative w-full aspect-[4/1] overflow-hidden border-y-2 [container-type:size] ${completed ? 'border-[#4caf6b]' : 'border-ink'}`}>
+      <div className={`relative w-full aspect-[4/1] overflow-hidden border-y-2 [container-type:size] ${completed ? 'border-hp-green' : 'border-ink'}`}>
         {variant.banner_url ? (
           <img src={variant.banner_url} alt="" className="absolute inset-0 w-full h-full object-cover" />
         ) : (

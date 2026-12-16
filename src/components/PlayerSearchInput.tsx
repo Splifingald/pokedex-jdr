@@ -40,7 +40,7 @@ export function PlayerSearchInput({ options, onSelect, placeholder = 'Rechercher
               <button
                 key={p.id}
                 onClick={() => handleSelect(p)}
-                className="w-full flex items-center gap-2 px-3 py-2 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+                className="w-full flex items-center gap-2 px-3 py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
               >
                 <div className="w-6 h-6 rounded-full overflow-hidden shrink-0 border-2" style={{ borderColor: p.color }}>
                   {p.image_url ? (
@@ -50,7 +50,7 @@ export function PlayerSearchInput({ options, onSelect, placeholder = 'Rechercher
                   )}
                 </div>
                 <span className="text-ink text-sm truncate">{p.name}</span>
-                {p.is_npc && <span className="text-purple-800 text-[10px] font-bold shrink-0">PNJ</span>}
+                {p.is_npc && <span className="text-purple-800 text-xs font-bold shrink-0">PNJ</span>}
               </button>
             ))
           )}

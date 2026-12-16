@@ -64,7 +64,7 @@ export function PvpChampionBanner({
                 <span className="flex-1 min-w-[7rem] text-ink text-[18px] font-extrabold tracking-wide truncate">
                   {championPlayer?.name ?? 'Joueur inconnu'}
                 </span>
-                <span className="shrink-0 ml-auto text-[14px] font-bold text-[#7a5c0a] bg-[#f5df9c] border border-[#b8860b]/40 rounded-full px-2.5 py-0.5">
+                <span className="shrink-0 ml-auto text-xs font-bold text-[#7a5c0a] bg-gold-pale border border-[#b8860b]/40 rounded-full px-2.5 py-0.5">
                   {formatChampionSince(champion.created_at, now)}
                 </span>
               </div>
@@ -93,7 +93,7 @@ export function PvpChampionBanner({
                       Dépossession
                     </button>
                   ) : isOwnChampion ? (
-                    <span className="text-center px-4 py-2 rounded text-sm font-bold bg-[#f5df9c] border-2 border-ink text-ink">
+                    <span className="text-center px-4 py-2 rounded text-sm font-bold bg-gold-pale border-2 border-ink text-ink">
                       👑 C'est toi !
                     </span>
                   ) : (
@@ -128,7 +128,7 @@ export function PvpChampionBanner({
                         <span className="shrink-0 self-center"><PvpAvatar player={attackerPlayer} /></span>
                         <div className="flex-1 min-w-0 flex flex-col justify-center">
                           <span className="text-ink font-bold truncate">{attackerPlayer?.name ?? 'Joueur inconnu'}</span>
-                          <span className="text-ink-muted-2 text-[13px]">{formatAttemptTimestamp(a.created_at)}</span>
+                          <span className="text-ink-muted-2 text-xs">{formatAttemptTimestamp(a.created_at)}</span>
                         </div>
                         {attackerSpecies?.image_miniature && (
                           <img src={attackerSpecies.image_miniature} alt="" className="pixelated w-9 h-9 shrink-0 self-center object-contain" />

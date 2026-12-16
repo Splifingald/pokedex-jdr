@@ -16,7 +16,7 @@ export function EncounterRow({ row, pokemon, highlight = null, onSelect }: Props
     <tr
       id={`encounter-row-${row.id}`}
       onClick={() => pokemon && onSelect(pokemon)}
-      className={`${bg} border-b border-[#cfc7a8] last:border-b-0 ${clickable ? 'cursor-pointer hover:brightness-95' : ''}`}
+      className={`${bg} border-b border-rule last:border-b-0 ${clickable ? 'cursor-pointer hover:brightness-95' : ''}`}
     >
       <td className="py-1 pr-2 w-12">
         {pokemon?.image_miniature ? (
@@ -34,7 +34,7 @@ export function EncounterRow({ row, pokemon, highlight = null, onSelect }: Props
       <td className="py-1 pr-2">
         <div className={`text-ink text-sm truncate ${highlight === 'top' ? 'font-bold' : ''}`}>{row.pokemon_nom}</div>
         {row.commentaire && (
-          <div className="text-ink-muted-2 text-[10px] truncate">{row.commentaire}</div>
+          <div className="text-ink-muted-2 text-xs truncate">{row.commentaire}</div>
         )}
       </td>
       <td className="py-1 pl-1 pr-2 text-right text-ink-muted text-sm font-bold w-8">{row.de ?? '—'}</td>

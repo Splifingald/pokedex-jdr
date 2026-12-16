@@ -109,7 +109,7 @@ export function AutoBattleHistoryLog({ entries, className = '', isAdmin = false 
                 {isAdmin && e.debugHealFormula && (
                   <div className="text-ink-muted text-xs leading-snug mt-0.5">💚 {e.debugHealFormula}</div>
                 )}
-                <p className="text-ink-muted-2 text-[10px]">{formatElapsed(e.elapsedMs)}</p>
+                <p className="text-ink-muted-2 text-xs">{formatElapsed(e.elapsedMs)}</p>
               </div>
             </div>
           ))

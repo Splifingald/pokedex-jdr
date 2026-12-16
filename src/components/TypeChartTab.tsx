@@ -109,7 +109,7 @@ export function TypeChartTab() {
         <table className="border-collapse">
           <thead>
             <tr>
-              <th className="sticky left-0 z-20 bg-white p-1 text-ink text-[10px] font-bold text-right align-bottom">
+              <th className="sticky left-0 z-20 bg-white p-1 text-ink text-xs font-bold text-right align-bottom">
                 Défenseur ↓ / Capacité →
               </th>
               {ALL_TYPES.map((atk) => (
@@ -118,7 +118,7 @@ export function TypeChartTab() {
                     type="button"
                     onClick={() => toggle('offense', atk)}
                     title={`Capacités ${atk} : voir contre quoi elles sont super efficaces`}
-                    className={`block ${selected?.axis === 'offense' && selected.type === atk ? 'ring-4 ring-[#f0c419] rounded' : ''}`}
+                    className={`block ${selected?.axis === 'offense' && selected.type === atk ? 'ring-4 ring-gold rounded' : ''}`}
                   >
                     {/* Écriture verticale : 18 colonnes de badges horizontaux
                         rendraient le tableau illisible sur mobile. */}
@@ -140,7 +140,7 @@ export function TypeChartTab() {
                       type="button"
                       onClick={() => toggle('defense', def)}
                       title={`Pokémon ${def} : voir à quoi il est faible`}
-                      className={`block w-full text-left ${rowSelected ? 'ring-4 ring-[#f0c419] rounded' : ''}`}
+                      className={`block w-full text-left ${rowSelected ? 'ring-4 ring-gold rounded' : ''}`}
                     >
                       <TypeBadge type={def} small />
                     </button>
@@ -152,9 +152,9 @@ export function TypeChartTab() {
                     return (
                       <td
                         key={atk}
-                        className={`border border-white/70 p-1 text-center text-ink text-[10px] font-bold min-w-[2.2rem] ${
+                        className={`border border-white/70 p-1 text-center text-ink text-xs font-bold min-w-[2.2rem] ${
                           superEffective ? CELL_SUPER : noEffect ? CELL_NONE : CELL_NEUTRAL
-                        } ${colSelected || rowSelected ? 'outline outline-2 -outline-offset-2 outline-[#f0c419]/60' : ''}`}
+                        } ${colSelected || rowSelected ? 'outline outline-2 -outline-offset-2 outline-gold/60' : ''}`}
                       >
                         {superEffective ? '×2' : noEffect ? '×0' : ''}
                       </td>
@@ -168,7 +168,7 @@ export function TypeChartTab() {
       </div>
 
       {/* Rappel : la table est un doublon assumé entre le client et le SQL. */}
-      <p className="text-ink-muted-2 text-[11px] leading-relaxed">
+      <p className="text-ink-muted-2 text-xs leading-relaxed">
         Table définie dans <code>src/lib/typeChart.ts</code> (affichage) et dupliquée à l'identique dans les
         fonctions SQL <code>type_super_effective</code> / <code>type_no_effect</code> (qui tranchent le combat) :
         toute modification doit être faite aux deux endroits.

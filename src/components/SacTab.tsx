@@ -154,7 +154,7 @@ export function SacTab({ player, items, itemsByName, playerItems }: Props) {
       )}
 
       {filteredItems.length === 0 ? (
-        <p className="text-[#7a7c9a] text-sm text-center mt-8">
+        <p className="text-tabbar-inactive text-sm text-center mt-8">
           {ownedItems.length === 0 ? 'Ton sac est vide.' : 'Aucun objet dans cette catégorie.'}
         </p>
       ) : (

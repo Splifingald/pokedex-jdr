@@ -54,7 +54,7 @@ export function DisplayAssetCandidatePicker({ candidates, selectedId, onSelect }
                   e.preventDefault()
                   handleSelect(a)
                 }}
-                className="w-full flex items-center gap-2 px-3 py-2 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+                className="w-full flex items-center gap-2 px-3 py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
               >
                 <div className="w-6 h-6 shrink-0 flex items-center justify-center">
                   {a.image_url && <img src={a.image_url} alt="" className="w-full h-full object-contain" />}

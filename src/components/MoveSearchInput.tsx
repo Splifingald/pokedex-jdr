@@ -57,7 +57,7 @@ export function MoveSearchInput({ options, disabled, onSelect, showDamage = fals
                 key={a.nom}
                 type="button"
                 onClick={() => handleSelect(a)}
-                className="w-full flex items-center gap-2 px-3 py-2 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+                className="w-full flex items-center gap-2 px-3 py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
               >
                 <TypeBadge type={a.type} small />
                 <span className="flex-1 text-ink text-sm truncate">{a.nom}</span>

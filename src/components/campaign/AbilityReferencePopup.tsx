@@ -45,7 +45,7 @@ export function AbilityReferencePopup({ attack, onClose, elevated, addToPokemon 
         <button
           onClick={handleAddClick}
           className={`w-full mt-4 py-2.5 rounded-lg text-sm font-bold ${
-            addToPokemon.atCap ? 'bg-[#3a3c58] text-[#7a7c9a] border-2 border-[#6a6a6a]' : BUTTON_STYLE.green
+            addToPokemon.atCap ? 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a]' : BUTTON_STYLE.green
           }`}
         >
           + Ajouter à {addToPokemon.pokemonName}

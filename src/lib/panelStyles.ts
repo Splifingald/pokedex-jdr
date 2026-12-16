@@ -6,4 +6,4 @@ export const PIXEL_BORDER = 'border-[3px] border-ink'
 export const PIXEL_BORDER_SM = 'border-2 border-ink'
 
 // Variante "terminé" de PANEL : même chuck, teinte verte (journal de campagne)
-export const PANEL_DONE = 'bg-[#e2f5e6] border-[3px] border-[#4caf6b] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)]'
+export const PANEL_DONE = 'bg-[#e2f5e6] border-[3px] border-hp-green rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)]'

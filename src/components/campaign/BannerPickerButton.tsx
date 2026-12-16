@@ -79,7 +79,7 @@ export function BannerPickerButton({ displayAssets, onSelect, variant = 'icon', 
                     key={asset.id}
                     type="button"
                     onClick={() => handleSelect(asset.image_url)}
-                    className="w-full flex items-center gap-2 px-3 py-2 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+                    className="w-full flex items-center gap-2 px-3 py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
                   >
                     <img src={asset.image_url} alt="" className="w-8 h-8 shrink-0 object-cover rounded" />
                     <span className="flex-1 text-ink text-sm truncate">{asset.nom}</span>

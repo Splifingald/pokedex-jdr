@@ -393,7 +393,7 @@ function LevelEditor({
       </div>
 
       {expanded && (
-        <div className="flex flex-col gap-3 p-3 border-t-2 border-[#cfc7a8]">
+        <div className="flex flex-col gap-3 p-3 border-t-2 border-rule">
           <div>
             <p className="text-ink-muted-2 text-xs mb-1">Pokémon adverse</p>
             {level.opponent_pokemon_nom ? (
@@ -459,7 +459,7 @@ function LevelEditor({
             onUpdate={onUpdate}
           />
 
-          <div className="border-t-2 border-[#cfc7a8] pt-2">
+          <div className="border-t-2 border-rule pt-2">
             <p className="text-ink-muted-2 text-xs mb-2">Récompenses</p>
             <RewardEditor levelId={level.id} rewards={rewards} items={items} onAdd={onAddReward} onUpdate={onUpdateReward} onRemove={onRemoveReward} />
           </div>
@@ -508,7 +508,7 @@ function UnlockConditionsEditor({
   const variantSpeciesTotal = variantSpeciesNames(levels).size
 
   return (
-    <div className="border-t-2 border-[#cfc7a8] pt-3">
+    <div className="border-t-2 border-rule pt-3">
       <div className="flex items-center justify-between mb-1">
         <p className="text-ink-muted-2 text-sm font-bold">Conditions de déverrouillage</p>
         <span className="text-ink-muted-2 text-xs">{conditions.length === 0 ? 'aucune' : `${conditions.length} condition(s)`}</span>
@@ -668,7 +668,7 @@ export function AdminAutoBattleVariantsPanel() {
 
   if (loading) {
     return (
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <p className="text-ink-muted-2 text-sm">Chargement…</p>
       </div>
     )
@@ -693,10 +693,10 @@ export function AdminAutoBattleVariantsPanel() {
   // panneau à côté.
   return (
     <div className="w-full">
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <div className="flex items-center gap-2 mb-5">
           <span className="text-2xl">⚔️</span>
-          <h3 className="text-[#a3841a] text-lg font-bold">Variantes</h3>
+          <h3 className="text-gm text-lg font-bold">Variantes</h3>
         </div>
 
         <div className="flex gap-2 mb-4">
@@ -730,11 +730,11 @@ export function AdminAutoBattleVariantsPanel() {
               const variantRewardTotals = computeRewardTotals(selectedLevels, rewardsByLevel)
               const isOpen = selected === selectedVariant.id
               return (
-                <div key={selectedVariant.id} className={`rounded ${PIXEL_BORDER_SM} ${isOpen ? 'bg-yellow-50 ring-2 ring-[#a3841a]' : 'bg-cream-secondary'}`}>
+                <div key={selectedVariant.id} className={`rounded ${PIXEL_BORDER_SM} ${isOpen ? 'bg-yellow-50 ring-2 ring-gm' : 'bg-cream-secondary'}`}>
                   <div className="flex items-center gap-2 p-2">
                     <div className="flex flex-col shrink-0">
-                      <button onClick={() => swapVariantOrder(selectedVariant, variants[i - 1])} disabled={i === 0} className={`text-[10px] leading-none px-1.5 py-0.5 rounded ${BUTTON_STYLE.gray} disabled:opacity-30`}>▲</button>
-                      <button onClick={() => swapVariantOrder(selectedVariant, variants[i + 1])} disabled={i === variants.length - 1} className={`text-[10px] leading-none px-1.5 py-0.5 rounded mt-0.5 ${BUTTON_STYLE.gray} disabled:opacity-30`}>▼</button>
+                      <button onClick={() => swapVariantOrder(selectedVariant, variants[i - 1])} disabled={i === 0} className={`text-xs leading-none px-1.5 py-0.5 rounded ${BUTTON_STYLE.gray} disabled:opacity-30`}>▲</button>
+                      <button onClick={() => swapVariantOrder(selectedVariant, variants[i + 1])} disabled={i === variants.length - 1} className={`text-xs leading-none px-1.5 py-0.5 rounded mt-0.5 ${BUTTON_STYLE.gray} disabled:opacity-30`}>▼</button>
                     </div>
 
                     <button
@@ -786,7 +786,7 @@ export function AdminAutoBattleVariantsPanel() {
                   </div>
 
                   {isOpen && (
-                    <div className="p-3 border-t-2 border-[#cfc7a8]">
+                    <div className="p-3 border-t-2 border-rule">
                       <div className="flex items-center justify-end gap-2 mb-3">
                         <button onClick={() => handleDuplicate(selectedVariant.id)} title="Dupliquer" className={`text-xs px-2 py-1.5 rounded ${BUTTON_STYLE.gray}`}>
                           📋
@@ -879,7 +879,7 @@ export function AdminAutoBattleVariantsPanel() {
                                   )}
                                 </div>
                                 <span className="text-ink text-sm truncate flex-1">{npc.name}</span>
-                                {npc.is_npc && <span className="text-purple-800 text-[10px] font-bold shrink-0">PNJ</span>}
+                                {npc.is_npc && <span className="text-purple-800 text-xs font-bold shrink-0">PNJ</span>}
                                 <button
                                   onClick={() => updateVariant(selectedVariant.id, { npc_player_id: null })}
                                   title="Retirer le PNJ"
@@ -905,7 +905,7 @@ export function AdminAutoBattleVariantsPanel() {
                         onRemove={removeUnlockCondition}
                       />
 
-                      <div className="border-t-2 border-[#cfc7a8] pt-3 mt-3">
+                      <div className="border-t-2 border-rule pt-3 mt-3">
                         <div className="flex items-center justify-between mb-2">
                           <p className="text-ink-muted-2 text-sm font-bold">Niveaux ({selectedLevels.length})</p>
                           <button onClick={() => addLevel(selectedVariant.id)} className={`text-xs px-3 py-1.5 rounded font-bold ${BUTTON_STYLE.gray}`}>+ Ajouter un niveau</button>
@@ -937,7 +937,7 @@ export function AdminAutoBattleVariantsPanel() {
                         </div>
                       </div>
 
-                      <div className="border-t-2 border-[#cfc7a8] pt-3 mt-3">
+                      <div className="border-t-2 border-rule pt-3 mt-3">
                         <p className="text-ink-muted-2 text-sm font-bold mb-2">Récompenses totales de la variante</p>
                         {variantRewardTotals.xp === 0 && variantRewardTotals.items.size === 0 ? (
                           <p className="text-ink-muted-2 text-xs italic">Aucune récompense configurée sur cette variante.</p>

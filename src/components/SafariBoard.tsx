@@ -113,7 +113,7 @@ export function SafariBoard({
                 </button>
               )}
               <p className="text-ink text-xs sm:text-sm font-bold text-center">Lancer une Baie{berryCount > 0 ? ` (${berryCount})` : ''}</p>
-              <p className="text-ink-muted-2 text-[10px] sm:text-xs text-center">
+              <p className="text-ink-muted-2 text-xs sm:text-xs text-center">
                 {gaugeMaxed ? 'jauge au maximum' : `les baies peuvent augmenter la jauge de ${berryMinIncrease} à ${berryMaxIncrease} points`}
               </p>
             </div>
@@ -142,7 +142,7 @@ export function SafariBoard({
                 </button>
               )}
               <p className="text-ink text-xs sm:text-sm font-bold text-center">Tenter la capture{ballCount > 0 ? ` (${ballCount})` : ''}</p>
-              <p className="text-ink-muted-2 text-[10px] sm:text-xs text-center">
+              <p className="text-ink-muted-2 text-xs sm:text-xs text-center">
                 {alreadyAttempted ? 'déjà tenté sur ce pokémon' : 'une seule tentative par pokémon'}
               </p>
             </div>

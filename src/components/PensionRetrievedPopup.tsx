@@ -21,7 +21,7 @@ export function PensionRetrievedPopup({ pokemonName, xpGained, canEvolve, onCont
           {xpGained != null ? `${pokemonName} a gagné ${xpGained} xp` : `Tu as récupéré ${pokemonName} !`}
         </p>
         {canEvolve && (
-          <p className="text-[#a3841a] text-sm font-bold mt-2">✨ Il peut désormais évoluer !</p>
+          <p className="text-gm text-sm font-bold mt-2">✨ Il peut désormais évoluer !</p>
         )}
         <button onClick={onContinue} className={`w-full py-2.5 rounded-lg text-base font-bold mt-4 ${BUTTON_STYLE.yellow}`}>
           Continuer

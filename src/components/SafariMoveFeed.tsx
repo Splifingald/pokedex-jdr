@@ -64,7 +64,7 @@ export function SafariMoveFeed({ moves, playersById, sessionPokemonById, areasBy
       {!showAll && moves.length > VISIBLE_COUNT && (
         <button
           onClick={() => setShowAll(true)}
-          className={`self-center mt-1 px-3 py-1 rounded text-[11px] font-bold ${BUTTON_STYLE.gray}`}
+          className={`self-center mt-1 px-3 py-1 rounded text-xs font-bold ${BUTTON_STYLE.gray}`}
         >
           Charger plus
         </button>

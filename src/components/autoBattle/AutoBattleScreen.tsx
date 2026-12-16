@@ -1375,7 +1375,7 @@ export function AutoBattleScreen({
               const statusDisplay = getStatusEffectDisplay(playerStatus)
               return (
                 <span
-                  className="flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white shrink-0"
+                  className="flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded-full text-white shrink-0"
                   style={{ backgroundColor: statusDisplay.color }}
                 >
                   <PixelIcon src={statusDisplay.iconSrc} size={12} colored />
@@ -1422,7 +1422,7 @@ export function AutoBattleScreen({
               <AutoBattleFloatingText text={skipLabel} animKey={skipKey} className="text-white" />
             )}
             {talentSide === 'player' && (
-              <AutoBattleFloatingText text={talentLabel} animKey={talentKey} className="text-[#f0c419]" />
+              <AutoBattleFloatingText text={talentLabel} animKey={talentKey} className="text-gold" />
             )}
             {healSide === 'player' && lastHeal?.side === 'player' && (
               <AutoBattleHealEffect amount={lastHeal.amount} animKey={healKey} />
@@ -1447,7 +1447,7 @@ export function AutoBattleScreen({
               const statusDisplay = getStatusEffectDisplay(opponentStatus)
               return (
                 <span
-                  className="flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white shrink-0"
+                  className="flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded-full text-white shrink-0"
                   style={{ backgroundColor: statusDisplay.color }}
                 >
                   <PixelIcon src={statusDisplay.iconSrc} size={12} colored />
@@ -1490,7 +1490,7 @@ export function AutoBattleScreen({
               <AutoBattleFloatingText text={skipLabel} animKey={skipKey} className="text-white" />
             )}
             {talentSide === 'opponent' && (
-              <AutoBattleFloatingText text={talentLabel} animKey={talentKey} className="text-[#f0c419]" />
+              <AutoBattleFloatingText text={talentLabel} animKey={talentKey} className="text-gold" />
             )}
             {healSide === 'opponent' && lastHeal?.side === 'opponent' && (
               <AutoBattleHealEffect amount={lastHeal.amount} animKey={healKey} />

@@ -182,7 +182,7 @@ export function ChapterEditor({
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
-      <div className="shrink-0 flex items-center gap-2 p-4 border-b-2 border-[#cfc7a8]">
+      <div className="shrink-0 flex items-center gap-2 p-4 border-b-2 border-rule">
         <button onClick={handleBack} className={`text-sm rounded px-3 py-1.5 ${BUTTON_STYLE.gray}`}>
           ← Retour
         </button>
@@ -199,7 +199,7 @@ export function ChapterEditor({
       </div>
 
       <div className="flex-1 overflow-y-auto bg-cream text-ink">
-        <div className="p-4 border-b-2 border-[#cfc7a8]">
+        <div className="p-4 border-b-2 border-rule">
           <div className="flex items-center gap-2">
             <EmojiPickerButton
               trigger={<CampaignIcon icon={icon} size={24} emojiClassName="text-xl" />}

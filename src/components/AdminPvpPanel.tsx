@@ -67,7 +67,7 @@ export function AdminPvpPanel() {
 
   if (loading) {
     return (
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <p className="text-ink-muted-2 text-sm">Chargement…</p>
       </div>
     )
@@ -75,10 +75,10 @@ export function AdminPvpPanel() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <div className="flex items-center gap-2 mb-5">
           <span className="text-2xl">🛡️</span>
-          <h3 className="text-[#a3841a] text-lg font-bold">Défi PvP — Général</h3>
+          <h3 className="text-gm text-lg font-bold">Défi PvP — Général</h3>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -133,7 +133,7 @@ export function AdminPvpPanel() {
             <p className="text-ink-muted-2 text-xs mt-1">Les doublons comptent (une même capacité peut occuper plusieurs positions). Plafond technique : 8.</p>
           </div>
 
-          <div className="border-t-2 border-[#cfc7a8] pt-3">
+          <div className="border-t-2 border-rule pt-3">
             <label className="flex items-center gap-2 text-sm text-ink-muted">
               <input
                 type="checkbox"
@@ -165,10 +165,10 @@ export function AdminPvpPanel() {
         </div>
       </div>
 
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <div className="flex items-center gap-2 mb-2">
           <span className="text-2xl">🥊</span>
-          <h3 className="text-[#a3841a] text-lg font-bold">Adversaire du mode "Tester"</h3>
+          <h3 className="text-gm text-lg font-bold">Adversaire du mode "Tester"</h3>
         </div>
         <p className="text-ink-muted-2 text-xs mb-4">
           Pantin d'entraînement gratuit contre lequel un joueur peut tester sa boucle de capacités avant de poster un défi — pensé pour être "encaissant" (PV élevés) avec une capacité anodine.
@@ -226,8 +226,8 @@ export function AdminPvpPanel() {
         </div>
       </div>
 
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
-        <h3 className="text-[#a3841a] text-lg font-bold mb-2">🏆 Champion</h3>
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+        <h3 className="text-gm text-lg font-bold mb-2">🏆 Champion</h3>
         <p className="text-ink-muted-2 text-xs mb-4">
           Nommez directement un Challenger ci-dessous Champion (bouton "👑 Nommer Champion" sur chaque défi) — utile pour désigner le tout premier Champion, ou pour en changer à volonté. Une nomination dépossède automatiquement le Champion actuel.
         </p>
@@ -245,7 +245,7 @@ export function AdminPvpPanel() {
           onDeleteAttempt={(attemptId) => void deleteAttempt(attemptId)}
         />
 
-        <h3 className="text-[#a3841a] text-lg font-bold mt-6 mb-4">Défis actifs ({regularChallenges.length})</h3>
+        <h3 className="text-gm text-lg font-bold mt-6 mb-4">Défis actifs ({regularChallenges.length})</h3>
         {regularChallenges.length === 0 ? (
           <p className="text-ink-muted-2 text-sm">Aucun défi actif pour le moment.</p>
         ) : (
@@ -271,8 +271,8 @@ export function AdminPvpPanel() {
         )}
       </div>
 
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
-        <h3 className="text-[#a3841a] text-lg font-bold mb-2">Défis passés</h3>
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+        <h3 className="text-gm text-lg font-bold mb-2">Défis passés</h3>
         <p className="text-ink-muted-2 text-xs mb-4">
           Supprime définitivement de la base tous les défis retirés (et leur tableau des scores associé) — n'affecte jamais les défis actuellement actifs.
         </p>

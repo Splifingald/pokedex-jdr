@@ -284,7 +284,7 @@ function EffectCategory({ label, children }: { label: string; children: React.Re
   if (items.length === 0) return null
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-[#a3841a] text-[11px] font-bold uppercase tracking-wide">{label}</span>
+      <span className="text-gm text-xs font-bold uppercase tracking-wide">{label}</span>
       <div className="flex flex-col gap-1.5">{items}</div>
     </div>
   )
@@ -706,8 +706,8 @@ function AbilityRuleRow({
       ref={rowRef}
       data-attack-nom={rule.attack_nom}
       className={`flex flex-col gap-2 p-3 rounded transition-shadow duration-500 ${
-        missingEffect ? 'border-2 border-[#c0392b] bg-[#fdecea]' : `${PIXEL_BORDER_SM} bg-white`
-      } ${highlighted ? 'ring-4 ring-[#f0c419]' : ''}`}
+        missingEffect ? 'border-2 border-danger bg-[#fdecea]' : `${PIXEL_BORDER_SM} bg-white`
+      } ${highlighted ? 'ring-4 ring-gold' : ''}`}
     >
       {/* Vue repliée : type + nom, plus un rappel « effet manquant » quand le
           CSV décrit un effet spécial qu'aucun réglage ne traduit encore. Toute
@@ -724,7 +724,7 @@ function AbilityRuleRow({
         <TypeBadge type={attack?.type ?? '?'} small />
         <span className={`text-sm flex-1 truncate ${configured ? 'text-ink font-bold' : 'text-ink-muted-2'}`}>{rule.attack_nom}</span>
         {missingEffect && (
-          <span className="shrink-0 text-[#c0392b] text-[11px] font-bold whitespace-nowrap">⚠ effet à configurer</span>
+          <span className="shrink-0 text-danger text-xs font-bold whitespace-nowrap">⚠ effet à configurer</span>
         )}
       </button>
 
@@ -733,7 +733,7 @@ function AbilityRuleRow({
       {/* L'effet décrit dans le CSV (colonne « Effet ») : c'est la consigne à
           traduire en réglages ci-dessous. */}
       {attack?.effet && attack.effet.trim() !== '' && (
-        <p className={`text-xs italic px-2 py-1.5 rounded border-2 ${missingEffect ? 'border-[#c0392b]/40 text-[#c0392b]' : 'border-ink/15 text-ink-muted-2'}`}>
+        <p className={`text-xs italic px-2 py-1.5 rounded border-2 ${missingEffect ? 'border-danger/40 text-danger' : 'border-ink/15 text-ink-muted-2'}`}>
           {attack.effet}
         </p>
       )}
@@ -854,7 +854,7 @@ function AbilityRuleRow({
                 <span className="text-ink-muted-2 text-xs">% des dégâts de base du pokémon (hors dégâts de la capacité) par réutilisation (cumulatif)</span>
               </div>
             )}
-            <span className="text-ink-muted-2 text-[11px] mt-1">
+            <span className="text-ink-muted-2 text-xs mt-1">
               La 1ère utilisation n'a aucun bonus, la 2e en a un, la 3e le double, etc. La chaîne s'interrompt toujours au premier raté, ou si un statut bloquant (paralysie, gel, sommeil) fait passer le tour.
             </span>
           </EffectSection>
@@ -922,7 +922,7 @@ function AbilityRuleRow({
                 {rule.percent_hp_damage_basis === 'max' ? '% des PV max de la cible' : '% des PV restants de la cible'}
               </span>
             </div>
-            <span className="text-ink-muted-2 text-[11px] mt-1">
+            <span className="text-ink-muted-2 text-xs mt-1">
               {rule.percent_hp_damage_basis === 'max'
                 ? 'Montant constant tout le combat : ces dégâts-là peuvent mettre K.O.'
                 : "Dégâts décroissants à mesure que la cible s'affaiblit — ils ne peuvent jamais l'achever seuls (façon Ultimapoing)."}
@@ -1039,7 +1039,7 @@ function AbilityRuleRow({
                 <button type="button" onClick={handleWeightScaleAdd} className={`self-start text-xs px-2.5 py-1 rounded font-bold ${BUTTON_STYLE.gray}`}>
                   + Ajouter un palier
                 </button>
-                <span className="text-ink-muted-2 text-[11px]">
+                <span className="text-ink-muted-2 text-xs">
                   Un pokémon plus léger que le premier palier — ou dont le poids est inconnu — ne donne aucun bonus.
                 </span>
               </div>
@@ -1252,7 +1252,7 @@ function AbilityRuleRow({
               />
               <span className="text-ink-muted-2 text-xs">tours de combat</span>
             </div>
-            <span className="text-ink-muted-2 text-[11px] mt-1">
+            <span className="text-ink-muted-2 text-xs mt-1">
               Aucun jet tant que l'adversaire a déjà un statut (un seul à la fois) : l'effet le guette jusqu'à
               expiration. Un statut posé ainsi ne se manifeste qu'au tour suivant de sa victime.
             </span>
@@ -1646,7 +1646,7 @@ function AbilityRuleRow({
               />
               <span className="text-ink-muted-2 text-xs">% de chances</span>
             </div>
-            <span className="text-ink-muted-2 text-[11px] mt-1">
+            <span className="text-ink-muted-2 text-xs mt-1">
               À chaque utilisation qui a touché. Une météo déjà en cours est remplacée ; ses effets « à chaque
               tour » commencent au tour suivant.
             </span>
@@ -1684,7 +1684,7 @@ function AbilityRuleRow({
               />
               <span className="text-ink-muted-2 text-xs">tours de combat</span>
             </div>
-            <span className="text-ink-muted-2 text-[11px] mt-1">
+            <span className="text-ink-muted-2 text-xs mt-1">
               Les attaques adverses touchent toujours, mais perdent leur bonus de dégâts « super efficace ».
             </span>
           </EffectSection>
@@ -1709,7 +1709,7 @@ function AbilityRuleRow({
       {/* La capacité ne quitte plus la liste (tout le catalogue est affiché) :
           ce bouton efface simplement tous ses réglages d'un coup. */}
       {configured && (
-        <div className="flex justify-end border-t-2 border-[#cfc7a8] pt-2 mt-1">
+        <div className="flex justify-end border-t-2 border-rule pt-2 mt-1">
           <button
             onClick={() => onRemove(rule.attack_nom)}
             className={`flex items-center gap-1.5 text-xs px-2 py-1 rounded ${BUTTON_STYLE.gray}`}
@@ -1877,17 +1877,17 @@ export function AdminAutoBattleAbilityRulesPanel() {
 
   if (rulesLoading || attacksLoading || weathersLoading) {
     return (
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <p className="text-ink-muted-2 text-sm">Chargement…</p>
       </div>
     )
   }
 
   return (
-    <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+    <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-2xl">✨</span>
-        <h3 className="text-[#a3841a] text-lg font-bold">Effets spéciaux des capacités</h3>
+        <h3 className="text-gm text-lg font-bold">Effets spéciaux des capacités</h3>
       </div>
       <p className="text-ink-muted-2 text-sm mb-3">
         S'appliquent que la capacité soit choisie par un joueur ou configurée pour un opposant.
@@ -1900,8 +1900,8 @@ export function AdminAutoBattleAbilityRulesPanel() {
       {/* Indicateur de travail restant : les capacités dont le CSV décrit un
           effet spécial sans qu'aucun réglage ne le traduise encore. */}
       {missingCount > 0 ? (
-        <div className="flex items-center gap-2 flex-wrap mt-3 p-2 rounded border-2 border-[#c0392b] bg-[#fdecea]">
-          <span className="text-[#c0392b] text-sm font-bold">
+        <div className="flex items-center gap-2 flex-wrap mt-3 p-2 rounded border-2 border-danger bg-[#fdecea]">
+          <span className="text-danger text-sm font-bold">
             ⚠ {missingCount} capacité{missingCount > 1 ? 's' : ''} sans effet configuré
           </span>
           <span className="text-ink-muted-2 text-xs flex-1">

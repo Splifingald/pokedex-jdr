@@ -12,7 +12,7 @@ import { computeGridExpectedValue } from '../lib/mining'
 import { POKEDOLLAR_ITEM_NAME } from '../types'
 
 const CARD = 'bg-cream-secondary border-2 border-ink rounded-[var(--radius-pixel)] p-4 mb-4 break-inside-avoid-column'
-const CARD_TITLE = 'text-[#a3841a] text-base font-bold mb-3'
+const CARD_TITLE = 'text-gm text-base font-bold mb-3'
 
 export function AdminMiningProceduralPanel() {
   const { config, loading, updateConfig } = useMiningConfig()
@@ -39,7 +39,7 @@ export function AdminMiningProceduralPanel() {
 
   if (loading) {
     return (
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <p className="text-ink-muted-2 text-sm">Chargement…</p>
       </div>
     )
@@ -48,10 +48,10 @@ export function AdminMiningProceduralPanel() {
   const totalWeight = itemDefs.reduce((sum, d) => sum + (d.enabled ? d.weight : 0), 0)
 
   return (
-    <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+    <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-2xl">⛏️</span>
-        <h3 className="text-[#a3841a] text-lg font-bold">Fouille — Génération procédurale</h3>
+        <h3 className="text-gm text-lg font-bold">Fouille — Génération procédurale</h3>
       </div>
 
       <div className="flex flex-col gap-4">

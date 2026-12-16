@@ -26,7 +26,7 @@ export function ReferencePopupShell({ icon, title, onClose, children, elevated =
     >
       <div className={`${PANEL_LG} max-w-sm w-full max-h-[80vh] flex flex-col overflow-hidden relative`}>
         {(icon || title) && (
-          <div className="flex items-center gap-2 p-4 border-b-2 border-[#cfc7a8] shrink-0">
+          <div className="flex items-center gap-2 p-4 border-b-2 border-rule shrink-0">
             {icon && <span className="text-xl">{icon}</span>}
             {title && <h3 className="text-ink font-bold flex-1 truncate">{title}</h3>}
             <button

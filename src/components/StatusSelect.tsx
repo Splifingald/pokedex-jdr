@@ -39,7 +39,7 @@ export function StatusSelect({ value, onChange }: Props) {
       >
         {current.iconSrc && <PixelIcon src={current.iconSrc} size={14} />}
         <span className="truncate">{current.label}</span>
-        <span className={`shrink-0 text-[10px] transition-transform ${open ? 'rotate-180' : ''}`}>▼</span>
+        <span className={`shrink-0 text-xs transition-transform ${open ? 'rotate-180' : ''}`}>▼</span>
       </button>
 
       {open && (
@@ -52,7 +52,7 @@ export function StatusSelect({ value, onChange }: Props) {
                 onChange(s.id)
                 setOpen(false)
               }}
-              className="w-full flex items-center gap-1.5 px-2 py-1 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+              className="w-full flex items-center gap-1.5 px-2 py-1 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
             >
               <span className="w-3.5 h-3.5 shrink-0 flex items-center justify-center">
                 {s.iconSrc && <PixelIcon src={s.iconSrc} size={14} />}

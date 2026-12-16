@@ -7,17 +7,17 @@ export function AdminPensionConfigPanel() {
 
   if (loading) {
     return (
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <p className="text-ink-muted-2 text-sm">Chargement…</p>
       </div>
     )
   }
 
   return (
-    <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+    <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-2xl">🏡</span>
-        <h3 className="text-[#a3841a] text-lg font-bold">Pension Pokémon — Réglages généraux</h3>
+        <h3 className="text-gm text-lg font-bold">Pension Pokémon — Réglages généraux</h3>
       </div>
 
       <div className="flex flex-col gap-3">
@@ -54,7 +54,7 @@ export function AdminPensionConfigPanel() {
           </div>
         </div>
 
-        <div className="border-t-2 border-[#cfc7a8] pt-3">
+        <div className="border-t-2 border-rule pt-3">
           <p className="text-ink-muted-2 text-xs mb-2">XP (fixe pour tous — l'intervalle est surchargeable par groupe)</p>
           <div className="flex gap-3">
             <div className="flex-1">
@@ -102,7 +102,7 @@ export function AdminPensionConfigPanel() {
           </div>
         </div>
 
-        <div className="border-t-2 border-[#cfc7a8] pt-3">
+        <div className="border-t-2 border-rule pt-3">
           <p className="text-ink-muted-2 text-xs mb-2">Éclosion — fourchette par défaut (repli si un groupe n'a pas de réglage propre)</p>
           <div className="flex gap-3">
             <div className="flex-1">
@@ -139,7 +139,7 @@ export function AdminPensionConfigPanel() {
           </div>
         </div>
 
-        <div className="border-t-2 border-[#cfc7a8] pt-3">
+        <div className="border-t-2 border-rule pt-3">
           <label className="text-ink-muted-2 text-sm block mb-1">Texte du popup "Comment fonctionne la Pension ?" (une ligne = une puce)</label>
           <textarea
             defaultValue={config.info_text}

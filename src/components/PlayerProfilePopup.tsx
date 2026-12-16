@@ -128,7 +128,7 @@ export function PlayerProfilePopup({ player, canEdit, parameters, onUpdate, magi
         )}
 
         {/* Stats */}
-        <div className="border-t-2 border-[#cfc7a8] pt-3 mb-4">
+        <div className="border-t-2 border-rule pt-3 mb-4">
           <div className="flex items-center justify-between mb-2">
             <span className="text-ink-muted-2 text-xs tracking-widest">STATS</span>
             <span className={`text-xs font-bold ${remaining < 0 ? 'text-hp-red' : 'text-ink-muted-2'}`}>
@@ -173,7 +173,7 @@ export function PlayerProfilePopup({ player, canEdit, parameters, onUpdate, magi
 
         {/* Scores Mini-Jeux (lecture seule, jamais éditable ici) */}
         {magikarpHighScore !== undefined && (
-          <div className="border-t-2 border-[#cfc7a8] pt-3 mb-4">
+          <div className="border-t-2 border-rule pt-3 mb-4">
             <span className="text-ink-muted-2 text-xs tracking-widest block mb-1.5">SCORES MINI-JEUX</span>
             <div className="flex items-center justify-between">
               <span className="text-sm">Magikarp — meilleur score</span>
@@ -183,7 +183,7 @@ export function PlayerProfilePopup({ player, canEdit, parameters, onUpdate, magi
         )}
 
         {/* Histoire */}
-        <div className="border-t-2 border-[#cfc7a8] pt-3 mb-4">
+        <div className="border-t-2 border-rule pt-3 mb-4">
           <span className="text-ink-muted-2 text-xs tracking-widest block mb-1.5">HISTOIRE</span>
           {canEdit ? (
             <textarea
@@ -199,7 +199,7 @@ export function PlayerProfilePopup({ player, canEdit, parameters, onUpdate, magi
         </div>
 
         {/* Image plein pied */}
-        <div className="border-t-2 border-[#cfc7a8] pt-3 mb-4">
+        <div className="border-t-2 border-rule pt-3 mb-4">
           <span className="text-ink-muted-2 text-xs tracking-widest block mb-1.5">IMAGE (PLEIN PIED)</span>
           {canEdit && (
             <input

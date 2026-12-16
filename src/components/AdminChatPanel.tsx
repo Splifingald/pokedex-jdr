@@ -184,7 +184,7 @@ export function AdminChatPanel() {
             rows={3}
             className="w-full bg-white border-2 border-ink rounded-lg px-3 py-2 text-ink text-sm outline-none resize-none"
           />
-          <p className={`text-[10px] text-right ${overLimit ? 'text-hp-red font-bold' : 'text-ink-muted-2'}`}>
+          <p className={`text-xs text-right ${overLimit ? 'text-hp-red font-bold' : 'text-ink-muted-2'}`}>
             {text.length} / {parameters.chat_max_message_length}
           </p>
           <label className="flex items-center gap-2 text-sm text-ink-muted">
@@ -194,7 +194,7 @@ export function AdminChatPanel() {
           <button
             onClick={handleSend}
             disabled={!npc || !text.trim() || overLimit || sending}
-            className={`px-4 py-2 rounded-lg text-sm font-bold ${npc && text.trim() && !overLimit && !sending ? BUTTON_STYLE.blue : 'bg-[#3a3c58] text-[#7a7c9a] border-2 border-[#6a6a6a] cursor-not-allowed'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-bold ${npc && text.trim() && !overLimit && !sending ? BUTTON_STYLE.blue : 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed'}`}
           >
             Envoyer
           </button>
@@ -239,7 +239,7 @@ export function AdminChatPanel() {
                         <span className="flex-1 min-w-0 text-ink text-xs truncate">
                           {tradeFallbackText(t.kind, t.offer, t.request, itemsByName)}
                         </span>
-                        <span className="text-[10px] font-bold text-[#a3841a] shrink-0">{tradeStatusLabel(t.status)}</span>
+                        <span className="text-xs font-bold text-gm shrink-0">{tradeStatusLabel(t.status)}</span>
                       </button>
                     ))}
                   </div>

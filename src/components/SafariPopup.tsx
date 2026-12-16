@@ -220,7 +220,7 @@ export function SafariPopup({ player, playerItems, itemsByName, pokedollarImageU
                 onBuyBall={handleBuyBall}
               />
 
-              <div className="border-t-2 border-[#cfc7a8] pt-3">
+              <div className="border-t-2 border-rule pt-3">
                 <SafariMoveFeed moves={moves} playersById={playersById} sessionPokemonById={sessionPokemonById} areasByGroup={areasByGroup} />
               </div>
             </div>

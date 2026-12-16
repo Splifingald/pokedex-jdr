@@ -125,7 +125,7 @@ export function NotesEditor({ notes, onSave, referenceIndex, onReferenceClick, d
       {(status === 'pending' || status === 'saved') && (
         <div className="flex justify-end mb-1">
           {status === 'pending' && <span className="text-xs text-[#ffd75e] font-bold">Enregistrement…</span>}
-          {status === 'saved' && <span className="text-xs text-[#4caf6b] font-bold">Enregistré ✓</span>}
+          {status === 'saved' && <span className="text-xs text-hp-green font-bold">Enregistré ✓</span>}
         </div>
       )}
       <div className="rounded-lg border-2 border-ink bg-cream p-2 text-ink text-sm min-h-[4rem]">

@@ -352,6 +352,8 @@ export interface AdminParameters {
   feature_pvp_enabled: boolean
   feature_chat_enabled: boolean
   feature_online_enabled: boolean
+  /** Restreint au MJ une fonctionnalité allumée (voir lib/features.ts) : `{ casino: 'admin' }`. */
+  feature_audience: Partial<Record<string, 'off' | 'admin' | 'all'>>
   chat_max_message_length: number
   chat_spam_limit_per_minute: number
   chat_last_notified_at: string | null

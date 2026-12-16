@@ -86,12 +86,12 @@ export function ManualBattleAbilityGrid({ abilityNoms, opponentSpecies, attacksB
                 </span>
               )}
               {noEffect && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full text-white bg-ink/70 whitespace-nowrap shrink-0">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full text-white bg-ink/70 whitespace-nowrap shrink-0">
                   Aucun effet
                 </span>
               )}
               {!ineligible && superEffective && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full text-white bg-[#d9761e] whitespace-nowrap shrink-0">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full text-white bg-[#d9761e] whitespace-nowrap shrink-0">
                   Super Efficace
                 </span>
               )}
@@ -133,7 +133,7 @@ export function ManualBattleAbilityGrid({ abilityNoms, opponentSpecies, attacksB
                   const statusDisplay = getStatusEffectDisplay(a.status_effect)
                   return (
                     <span
-                      className="flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white shrink-0 whitespace-nowrap"
+                      className="flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded-full text-white shrink-0 whitespace-nowrap"
                       style={{ backgroundColor: statusDisplay.color }}
                     >
                       <PixelIcon src={statusDisplay.iconSrc} size={12} colored />

@@ -45,10 +45,10 @@ export function AdminPensionXpGroupsPanel() {
 
   return (
     <div className="flex flex-col md:flex-row gap-4 w-full items-start">
-      <div className={`bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selectedGroup ? 'md:w-96 shrink-0' : ''}`}>
+      <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selectedGroup ? 'md:w-96 shrink-0' : ''}`}>
         <div className="flex items-center gap-2 mb-5">
           <span className="text-2xl">⚡</span>
-          <h3 className="text-[#a3841a] text-lg font-bold">Groupes XP</h3>
+          <h3 className="text-gm text-lg font-bold">Groupes XP</h3>
         </div>
         <p className="text-ink-muted-2 text-xs mb-4">
           Indépendants des groupes d'œufs — créés ici à la main pour donner à certaines espèces un intervalle de tick et/ou un plafond XP à vie différents des valeurs par défaut de la Pension.
@@ -77,7 +77,7 @@ export function AdminPensionXpGroupsPanel() {
                 <p className="text-ink-muted-2 text-sm">Aucun groupe XP pour l'instant.</p>
               ) : (
                 xpGroups.map((g) => (
-                  <div key={g.id} className={`flex items-center gap-2 px-3 py-2 rounded ${PIXEL_BORDER_SM} ${selectedId === g.id ? 'bg-yellow-100 ring-2 ring-[#a3841a]' : 'bg-cream-secondary'}`}>
+                  <div key={g.id} className={`flex items-center gap-2 px-3 py-2 rounded ${PIXEL_BORDER_SM} ${selectedId === g.id ? 'bg-yellow-100 ring-2 ring-gm' : 'bg-cream-secondary'}`}>
                     <span className="flex-1 text-ink text-sm font-bold truncate">{g.nom}</span>
                     <button
                       onClick={() => setSelectedId(selectedId === g.id ? null : g.id)}
@@ -100,7 +100,7 @@ export function AdminPensionXpGroupsPanel() {
       </div>
 
       {selectedGroup && (
-        <div className="flex-1 min-w-0 bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+        <div className="flex-1 min-w-0 bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
           <div className="flex flex-col gap-4">
             <div>
               <label className="text-ink-muted-2 text-sm block mb-1">Nom</label>

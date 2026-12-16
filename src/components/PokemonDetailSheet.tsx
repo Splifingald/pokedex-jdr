@@ -381,7 +381,7 @@ function OwnedVitals({
                 className={`py-3 rounded-lg text-sm font-bold inline-flex items-center justify-center gap-2 ${
                   opt.clickable && !playerPokemon.in_daycare
                     ? BUTTON_STYLE.yellow
-                    : 'bg-[#3a3c58] text-[#7a7c9a] border-2 border-[#6a6a6a] cursor-not-allowed'
+                    : 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed'
                 }`}
               >
                 {opt.conditionItem?.image_url ? (
@@ -411,7 +411,7 @@ function OwnedVitals({
             onClick={handleRandomEvolveClick}
             title={playerPokemon.in_daycare ? "Ne peut pas évoluer tant qu'il est à la pension" : undefined}
             className={`mt-1 py-3 rounded-lg text-sm font-bold ${
-              playerPokemon.in_daycare ? 'bg-[#3a3c58] text-[#7a7c9a] border-2 border-[#6a6a6a] cursor-not-allowed' : BUTTON_STYLE.yellow
+              playerPokemon.in_daycare ? 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed' : BUTTON_STYLE.yellow
             }`}
           >
             ✨ ÉCLOSION !
@@ -534,7 +534,7 @@ export function PokemonDetailSheet({
             <p className="text-xs text-ink-muted-2">
               #{numero}
               {isAdmin && pokemon?.cache && (
-                <span className="ml-2 text-[10px] bg-purple-200 text-purple-900 border border-purple-700 rounded px-1.5 py-0.5">CACHÉ</span>
+                <span className="ml-2 text-xs bg-purple-200 text-purple-900 border border-purple-700 rounded px-1.5 py-0.5">CACHÉ</span>
               )}
             </p>
             {isOwnedContext && playerPokemon && onRename ? (
@@ -736,7 +736,7 @@ export function PokemonDetailSheet({
           {isOwnedContext && playerPokemon && (
             <div className="flex gap-2">
               {!isNpc && playerPokemon.in_daycare ? (
-                <div className="flex-1 py-2.5 rounded-lg text-sm font-bold text-center bg-[#3a3c58] text-[#7a7c9a] border-2 border-[#6a6a6a]">
+                <div className="flex-1 py-2.5 rounded-lg text-sm font-bold text-center bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a]">
                   🏡 En pension — récupérez-le depuis la Pension Pokémon
                 </div>
               ) : !isNpc && (
@@ -757,7 +757,7 @@ export function PokemonDetailSheet({
                 ) : (
                   <button
                     disabled
-                    className="flex-1 py-2.5 rounded-lg text-sm font-bold bg-[#3a3c58] text-[#7a7c9a] border-2 border-[#6a6a6a] cursor-not-allowed"
+                    className="flex-1 py-2.5 rounded-lg text-sm font-bold bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed"
                   >
                     Équipe pleine
                   </button>

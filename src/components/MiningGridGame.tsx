@@ -75,13 +75,13 @@ export function MiningGridGame({ grid, items, cells, moves, loading, players, it
         >
           <div key="corner" />
           {Array.from({ length: size }, (_, col) => (
-            <div key={`col-${col}`} className="text-ink-muted-2 text-[10px] font-bold text-center">
+            <div key={`col-${col}`} className="text-ink-muted-2 text-xs font-bold text-center">
               {col + 1}
             </div>
           ))}
 
           {Array.from({ length: size }, (_, row) => [
-            <div key={`row-${row}`} className="text-ink-muted-2 text-[10px] font-bold flex items-center justify-center">
+            <div key={`row-${row}`} className="text-ink-muted-2 text-xs font-bold flex items-center justify-center">
               {rowLetter(row)}
             </div>,
             ...Array.from({ length: size }, (_, col) => {

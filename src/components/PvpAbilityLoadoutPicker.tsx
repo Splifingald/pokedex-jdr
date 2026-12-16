@@ -87,7 +87,7 @@ export function PvpAbilityLoadoutPicker({
         <div className="flex flex-wrap gap-2 p-2 rounded bg-cream-secondary border-2 border-ink">
           {selected.map((nom, i) => (
             <div key={`${nom}-${i}`} className="flex items-center gap-1.5 pl-2 pr-1 py-1 rounded-full bg-cream border-2 border-ink text-xs font-bold">
-              <span className="w-4 h-4 shrink-0 rounded-full bg-ink text-cream flex items-center justify-center text-[10px]">{i + 1}</span>
+              <span className="w-4 h-4 shrink-0 rounded-full bg-ink text-cream flex items-center justify-center text-xs">{i + 1}</span>
               <span className="text-ink">{nom}</span>
               <button onClick={() => removeAt(i)} className="w-4 h-4 shrink-0 flex items-center justify-center rounded-full hover:bg-black/10" title="Retirer de la boucle">
                 <CloseIcon className="w-2.5 h-2.5" />

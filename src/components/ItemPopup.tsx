@@ -26,7 +26,7 @@ export function ItemPopup({ row, item, pokedollarImageUrl, onSetQuantity, onSell
           </div>
         )}
         {item && item.achat > 0 && (
-          <div className="absolute top-3 right-3 text-[#a3841a] text-sm font-bold flex items-center gap-1">
+          <div className="absolute top-3 right-3 text-gm text-sm font-bold flex items-center gap-1">
             <PokedollarIcon imageUrl={pokedollarImageUrl} size={21} className="align-[-5px]" /> {item.achat}
           </div>
         )}

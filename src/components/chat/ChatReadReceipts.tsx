@@ -16,14 +16,14 @@ export function ChatReadReceipts({ readers }: Props) {
 
   return (
     <div className="flex items-center justify-end gap-1 -mt-1.5">
-      <span className="text-[10px] text-ink-muted-2 shrink-0">Vu par</span>
+      <span className="text-xs text-ink-muted-2 shrink-0">Vu par</span>
       <button
         onClick={() => setShowNames((v) => !v)}
         className="flex items-center gap-0.5 min-w-0"
         title={names}
       >
         {showNames ? (
-          <span className="text-[10px] font-bold text-ink-muted text-left break-words">{names}</span>
+          <span className="text-xs font-bold text-ink-muted text-left break-words">{names}</span>
         ) : (
           readers.map((reader) => (
             <div

@@ -37,7 +37,7 @@ export function AddEditPlayerPopup({ editingPlayer, onSave, onClose }: Props) {
         onSubmit={handleSubmit}
         className="bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-sm w-full p-6"
       >
-        <p className="text-[#a3841a] text-lg font-bold mb-4">{editingPlayer ? `Modifier ${editingPlayer.name}` : 'Nouveau joueur'}</p>
+        <p className="text-gm text-lg font-bold mb-4">{editingPlayer ? `Modifier ${editingPlayer.name}` : 'Nouveau joueur'}</p>
 
         <div className="flex items-center gap-3 mb-3">
           <div className="w-14 h-14 rounded-full overflow-hidden shrink-0 border-2" style={{ borderColor: form.color }}>

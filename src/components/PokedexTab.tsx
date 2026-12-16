@@ -195,7 +195,7 @@ export function PokedexTab({
       {/* Grille défilante */}
       <div className="flex-1 overflow-y-auto px-4 pt-1 pb-24">
         {filteredPokemon.length === 0 ? (
-          <p className="text-[#7a7c9a] text-sm text-center mt-8">Aucun Pokémon trouvé.</p>
+          <p className="text-tabbar-inactive text-sm text-center mt-8">Aucun Pokémon trouvé.</p>
         ) : layout === 'grid' ? (
           <div className="grid gap-2.5" style={{ gridTemplateColumns: POKEDEX_GRID_COLS }}>
             {filteredPokemon.map((p) => {
@@ -229,15 +229,15 @@ export function PokedexTab({
                         </span>
                       )}
                       {isAdmin && p.cache && (
-                        <span className="absolute top-1 left-1 text-[9px] bg-purple-200 text-purple-900 border border-purple-700 rounded px-1">C</span>
+                        <span className="absolute top-1 left-1 text-xs bg-purple-200 text-purple-900 border border-purple-700 rounded px-1">C</span>
                       )}
                     </div>
                   ) : (
-                    <div className={`w-full aspect-square rounded-md ${PIXEL_BORDER_SM} bg-[#2a2c48] flex items-center justify-center opacity-75`}>
+                    <div className={`w-full aspect-square rounded-md ${PIXEL_BORDER_SM} bg-night-2 flex items-center justify-center opacity-75`}>
                       <span className="text-[#5a5c78] text-2xl">?</span>
                     </div>
                   )}
-                  <span className="text-[11px] text-[#9a9cba]">#{p.numero}</span>
+                  <span className="text-xs text-[#9a9cba]">#{p.numero}</span>
                 </button>
               )
             })}
@@ -258,7 +258,7 @@ export function PokedexTab({
                   onClick={() => (revealed ? setSelected(p) : setPendingDiscovery(p))}
                   className={`${PANEL} flex items-center gap-2.5 p-2 text-left w-full ${!isDiscovered && !isAdmin ? 'opacity-75' : ''}`}
                 >
-                  <div className={`w-11 h-11 shrink-0 rounded-md border-2 border-ink flex items-center justify-center overflow-hidden ${revealed ? 'bg-cream-secondary' : 'bg-[#2a2c48]'}`}>
+                  <div className={`w-11 h-11 shrink-0 rounded-md border-2 border-ink flex items-center justify-center overflow-hidden ${revealed ? 'bg-cream-secondary' : 'bg-night-2'}`}>
                     {revealed && p.image_miniature ? (
                       <img
                         src={p.image_miniature}
@@ -273,7 +273,7 @@ export function PokedexTab({
                   <span className="flex-1 text-ink text-sm font-bold truncate">
                     {revealed ? p.nom : '???'}
                     {isAdmin && p.cache && (
-                      <span className="ml-2 text-[9px] bg-purple-200 text-purple-900 border border-purple-700 rounded px-1 align-middle">C</span>
+                      <span className="ml-2 text-xs bg-purple-200 text-purple-900 border border-purple-700 rounded px-1 align-middle">C</span>
                     )}
                   </span>
                   {owned && (

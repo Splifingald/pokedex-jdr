@@ -228,7 +228,7 @@ export function ChatPopup({ player, players, chat, inventory, roster, pokemonByN
       <div className="relative bg-cream w-full h-full overflow-hidden flex flex-col
         sm:h-auto sm:max-w-md sm:max-h-[85vh] sm:rounded-[var(--radius-pixel)] sm:border-[3px] sm:border-ink sm:shadow-[var(--shadow-pixel-lg)]"
       >
-        <div className="flex items-center gap-2 p-3 border-b-2 border-[#cfc7a8] shrink-0">
+        <div className="flex items-center gap-2 p-3 border-b-2 border-rule shrink-0">
           <PixelIcon src={CHAT_ICON} size={24} colored className="text-ink" />
           <h3 className="text-ink font-bold flex-1">Chat</h3>
           <button onClick={onClose} className={`w-8 h-8 rounded-md text-sm font-bold ${BUTTON_STYLE.gray}`}>
@@ -260,7 +260,7 @@ export function ChatPopup({ player, players, chat, inventory, roster, pokemonByN
           ))}
         </div>
 
-        <div className="p-3 border-t-2 border-[#cfc7a8] shrink-0">
+        <div className="p-3 border-t-2 border-rule shrink-0">
           {cooldown > 0 && (
             <p className="text-hp-red text-xs font-bold mb-1.5">
               Trop de messages envoyés — attends {cooldown}s avant de renvoyer.
@@ -274,12 +274,12 @@ export function ChatPopup({ player, players, chat, inventory, roster, pokemonByN
             <button
               onClick={handleSend}
               disabled={!canSend}
-              className={`px-4 py-2 rounded-lg text-sm font-bold shrink-0 ${canSend ? BUTTON_STYLE.blue : 'bg-[#3a3c58] text-[#7a7c9a] border-2 border-[#6a6a6a] cursor-not-allowed'}`}
+              className={`px-4 py-2 rounded-lg text-sm font-bold shrink-0 ${canSend ? BUTTON_STYLE.blue : 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed'}`}
             >
               Envoyer
             </button>
           </div>
-          <p className={`text-[10px] mt-1 text-right ${overLimit ? 'text-hp-red font-bold' : 'text-ink-muted-2'}`}>
+          <p className={`text-xs mt-1 text-right ${overLimit ? 'text-hp-red font-bold' : 'text-ink-muted-2'}`}>
             {text.length} / {maxMessageLength}
           </p>
           <button

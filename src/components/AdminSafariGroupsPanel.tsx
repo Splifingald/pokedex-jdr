@@ -143,7 +143,7 @@ function CaptureStatsInfo({
   if (!stats) return null
 
   return (
-    <div className="border-t-2 border-[#cfc7a8] pt-3 mt-3">
+    <div className="border-t-2 border-rule pt-3 mt-3">
       <p className="text-ink-muted-2 text-sm mb-2">
         Statistiques (baies infinies) — meilleure zone : <span className="font-bold" style={{ color: stats.bestArea.color }}>{stats.bestArea.catch_rate_pct}%</span> ({stats.bestArea.min_value}-{stats.bestArea.max_value})
       </p>
@@ -179,7 +179,7 @@ export function AdminSafariGroupsPanel() {
 
   if (loading) {
     return (
-      <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+      <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <p className="text-ink-muted-2 text-sm">Chargement…</p>
       </div>
     )
@@ -191,10 +191,10 @@ export function AdminSafariGroupsPanel() {
 
   return (
     <div className="flex flex-col md:flex-row gap-4 w-full items-start">
-      <div className={`bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selected ? 'md:w-80 shrink-0' : ''}`}>
+      <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selected ? 'md:w-80 shrink-0' : ''}`}>
         <div className="flex items-center gap-2 mb-5">
           <span className="text-2xl">🧭</span>
-          <h3 className="text-[#a3841a] text-lg font-bold">Groupes de pokémon</h3>
+          <h3 className="text-gm text-lg font-bold">Groupes de pokémon</h3>
         </div>
 
         <div className="flex gap-2 mb-4">
@@ -221,7 +221,7 @@ export function AdminSafariGroupsPanel() {
               <div key={g.id} className="flex items-center gap-2">
                 <button
                   onClick={() => setSelected(selected === g.id ? null : g.id)}
-                  className={`flex-1 text-left px-3 py-2 rounded text-sm font-bold ${PIXEL_BORDER_SM} ${selected === g.id ? 'bg-yellow-100 ring-2 ring-[#a3841a]' : 'bg-cream-secondary'}`}
+                  className={`flex-1 text-left px-3 py-2 rounded text-sm font-bold ${PIXEL_BORDER_SM} ${selected === g.id ? 'bg-yellow-100 ring-2 ring-gm' : 'bg-cream-secondary'}`}
                 >
                   {g.nom}
                 </button>
@@ -235,7 +235,7 @@ export function AdminSafariGroupsPanel() {
       </div>
 
       {selectedGroup && (
-        <div className="flex-1 min-w-0 bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+        <div className="flex-1 min-w-0 bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
           <div className="flex items-center gap-3 mb-4">
             <h4 className="text-ink text-base font-bold flex-1">{selectedGroup.nom}</h4>
             <label className="text-ink-muted-2 text-sm">Poids de tirage</label>
@@ -260,7 +260,7 @@ export function AdminSafariGroupsPanel() {
               />
             </div>
 
-            <div className="border-t-2 border-[#cfc7a8] pt-3">
+            <div className="border-t-2 border-rule pt-3">
               <p className="text-ink-muted-2 text-sm mb-2">Zones de la jauge de capture (0-100)</p>
               <GaugeAreaEditor
                 areas={selectedAreas}

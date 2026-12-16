@@ -50,10 +50,10 @@ export function AdminGiftingPanel() {
 
   return (
     <div className="flex flex-col md:flex-row gap-4 w-full items-start">
-      <div className={`bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selectedLootbox ? 'md:w-96 shrink-0' : ''}`}>
+      <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selectedLootbox ? 'md:w-96 shrink-0' : ''}`}>
         <div className="flex items-center gap-2 mb-5">
           <PixelIcon src={GIFT_ICON} size={24} />
-          <h3 className="text-[#a3841a] text-lg font-bold">Cadeaux Pokémon</h3>
+          <h3 className="text-gm text-lg font-bold">Cadeaux Pokémon</h3>
         </div>
 
         {loading ? (
@@ -79,10 +79,10 @@ export function AdminGiftingPanel() {
                 <p className="text-ink-muted-2 text-sm">Aucun lootbox pour l'instant.</p>
               ) : (
                 lootboxes.map((lb) => (
-                  <div key={lb.id} className={`flex items-center gap-2 px-3 py-2 rounded ${PIXEL_BORDER_SM} ${selectedId === lb.id ? 'bg-yellow-100 ring-2 ring-[#a3841a]' : 'bg-cream-secondary'}`}>
+                  <div key={lb.id} className={`flex items-center gap-2 px-3 py-2 rounded ${PIXEL_BORDER_SM} ${selectedId === lb.id ? 'bg-yellow-100 ring-2 ring-gm' : 'bg-cream-secondary'}`}>
                     <span className="flex-1 text-ink text-sm font-bold truncate">{lb.nom}</span>
                     {lb.is_default ? (
-                      <span className="text-[10px] bg-yellow-200 text-yellow-900 border border-yellow-700 rounded px-1.5 py-0.5 shrink-0">
+                      <span className="text-xs bg-yellow-200 text-yellow-900 border border-yellow-700 rounded px-1.5 py-0.5 shrink-0">
                         ⭐ Par défaut
                       </span>
                     ) : (
@@ -116,7 +116,7 @@ export function AdminGiftingPanel() {
       </div>
 
       {selectedLootbox && (
-        <div className="flex-1 min-w-0 bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+        <div className="flex-1 min-w-0 bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
           <div className={`flex flex-col gap-4`}>
               <div>
                 <label className="text-ink-muted-2 text-sm block mb-1">Nom</label>

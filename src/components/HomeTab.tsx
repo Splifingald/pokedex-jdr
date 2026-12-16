@@ -376,7 +376,7 @@ export function HomeTab({ player, players, isAdmin, pokemonByName, discoveredPok
       {/* États vides */}
       {!player ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-          <p className={`text-[#14320f] text-sm bg-cream/90 px-4 py-2.5 rounded-lg ${PIXEL_BORDER_SM}`}>
+          <p className={`text-grass-ink text-sm bg-cream/90 px-4 py-2.5 rounded-lg ${PIXEL_BORDER_SM}`}>
             Connecte-toi pour voir ton équipe.
           </p>
           <button
@@ -388,7 +388,7 @@ export function HomeTab({ player, players, isAdmin, pokemonByName, discoveredPok
         </div>
       ) : team.length === 0 ? (
         <div className="absolute inset-0 flex items-center justify-center">
-          <p className={`text-[#14320f] text-sm bg-cream/90 px-4 py-2.5 rounded-lg ${PIXEL_BORDER_SM}`}>
+          <p className={`text-grass-ink text-sm bg-cream/90 px-4 py-2.5 rounded-lg ${PIXEL_BORDER_SM}`}>
             Aucun Pokémon dans l'équipe.
           </p>
         </div>
@@ -417,7 +417,7 @@ export function HomeTab({ player, players, isAdmin, pokemonByName, discoveredPok
         <button
           onClick={onOpenOnline}
           title="Ouvrir l'écran partagé dans un nouvel onglet"
-          className="absolute right-2 sm:right-3 bottom-3 z-[35] flex items-center gap-2 px-2.5 py-2 rounded-[var(--radius-pixel)] border-2 sm:border-[3px] border-ink bg-gradient-to-br from-[#e8933d] to-[#8a4a0f] text-cream text-sm font-bold shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
+          className="absolute right-2 sm:right-3 bottom-3 z-[35] flex items-center gap-2 px-2.5 py-2 rounded-[var(--radius-pixel)] border-2 sm:border-[3px] border-ink bg-gradient-to-br from-hp-orange to-[#8a4a0f] text-cream text-sm font-bold shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
         >
           <img src={DISPLAYER_ICON} alt="" className="pixelated w-6 h-6 sm:w-8 sm:h-8 object-contain" />
           Afficher l'écran

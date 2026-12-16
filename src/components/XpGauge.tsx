@@ -90,7 +90,7 @@ export function XpGauge({ xp, max, milestones, onXpChange, evolutionItemIconUrl,
       </div>
 
       <div
-        className={`h-2.5 rounded-full bg-[#cfc7a8] border border-ink overflow-hidden touch-none select-none ${disabled ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'}`}
+        className={`h-2.5 rounded-full bg-rule border border-ink overflow-hidden touch-none select-none ${disabled ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'}`}
         title={disabled ? 'En pension — récupérez-le pour modifier son XP' : "Cliquer ou glisser pour régler l'XP"}
         onPointerDown={(e) => {
           if (disabled) return

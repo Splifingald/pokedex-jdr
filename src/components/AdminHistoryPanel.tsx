@@ -107,7 +107,7 @@ function PlayerFilterDropdown({
           <div className="overflow-y-auto">
             <button
               onClick={() => select('all')}
-              className="w-full flex items-center gap-2 px-3 py-2 border-b border-[#cfc7a8] hover:bg-cream-secondary transition-colors text-left"
+              className="w-full flex items-center gap-2 px-3 py-2 border-b border-rule hover:bg-cream-secondary transition-colors text-left"
             >
               <span className="text-ink text-sm">Tous les joueurs</span>
             </button>
@@ -118,7 +118,7 @@ function PlayerFilterDropdown({
                 <button
                   key={p.id}
                   onClick={() => select(p.id)}
-                  className="w-full flex items-center gap-2 px-3 py-2 border-b border-[#cfc7a8] last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
+                  className="w-full flex items-center gap-2 px-3 py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
                 >
                   <Avatar player={p} size={5} />
                   <span className="text-ink text-sm truncate">{p.name}</span>
@@ -285,9 +285,9 @@ export function AdminHistoryPanel() {
   }
 
   return (
-    <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+    <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
-        <h3 className="text-[#a3841a] text-lg font-bold">Historique</h3>
+        <h3 className="text-gm text-lg font-bold">Historique</h3>
       </div>
 
       <div className="flex flex-wrap items-center gap-2 mb-4">

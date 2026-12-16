@@ -9,7 +9,7 @@ import { STAT_LABELS, STAT_ICON_URL_KEY, STAT_DESCRIPTION_KEY, type StatKey } fr
 const CUSTOM_BACKGROUND = '__custom__'
 
 const CARD = 'bg-cream-secondary border-2 border-ink rounded-[var(--radius-pixel)] p-4 mb-4 break-inside-avoid-column'
-const CARD_TITLE = 'text-[#a3841a] text-base font-bold mb-3'
+const CARD_TITLE = 'text-gm text-base font-bold mb-3'
 
 export function AdminParametersPanel() {
   const { parameters, loading, updateParameters } = useAdminParameters()
@@ -126,10 +126,10 @@ export function AdminParametersPanel() {
   }
 
   return (
-    <div className="bg-cream border-[3px] border-[#a3841a] rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
+    <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-2xl">⚙️</span>
-        <h3 className="text-[#a3841a] text-lg font-bold">Paramètres</h3>
+        <h3 className="text-gm text-lg font-bold">Paramètres</h3>
       </div>
 
       {loading ? (
@@ -210,7 +210,7 @@ export function AdminParametersPanel() {
                 />
               </div>
 
-              <div className="border-t-2 border-[#cfc7a8] pt-3 flex flex-col gap-3">
+              <div className="border-t-2 border-rule pt-3 flex flex-col gap-3">
                 <p className="text-ink-muted-2 text-xs -mt-1">Icône et description par stat</p>
                 {(Object.keys(STAT_LABELS) as StatKey[]).map((key) => (
                   <div key={key} className="flex flex-col gap-1.5">
@@ -263,7 +263,7 @@ export function AdminParametersPanel() {
                 />
               </div>
 
-              <div className="border-t-2 border-[#cfc7a8] pt-3">
+              <div className="border-t-2 border-rule pt-3">
                 <label className="text-ink-muted-2 text-sm block mb-1">Éléments superposés à la carte</label>
                 {backgroundsLoading ? (
                   <p className="text-ink-muted-2 text-sm">Chargement…</p>

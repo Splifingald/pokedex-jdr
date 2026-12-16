@@ -69,7 +69,7 @@ export function LoginModal({ players, loading, isAdmin, onSelect, onClose }: Pro
         )}
 
         {isAdmin && (
-          <div className="mt-5 pt-4 border-t-2 border-[#cfc7a8]">
+          <div className="mt-5 pt-4 border-t-2 border-rule">
             <p className="text-purple-800 text-xs font-bold mb-2">PNJ</p>
             <input
               type="text"

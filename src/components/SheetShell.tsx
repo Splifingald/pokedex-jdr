@@ -24,7 +24,7 @@ export function SheetShell({ onClose, children, elevated = false }: Props) {
       >
         {/* Poignée de drag (mobile uniquement) */}
         <div className="flex justify-center pt-2.5 md:hidden">
-          <div className="w-10 h-1.5 rounded-full bg-[#cfc7a8]" />
+          <div className="w-10 h-1.5 rounded-full bg-rule" />
         </div>
         {children}
       </div>

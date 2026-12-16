@@ -59,7 +59,7 @@ export function DiceRoller({ onRoll }: Props) {
                   onClick={() => roll(sides)}
                   onMouseEnter={() => setHovered(sides)}
                   title={`Lancer un D${sides}`}
-                  className={`w-14 rounded flex flex-col items-center justify-center py-1 text-[#e8933d] hover:text-[#f5b366] active:translate-x-[1px] active:translate-y-[1px] transition-all ${hovered === sides ? 'bg-cream-secondary' : ''}`}
+                  className={`w-14 rounded flex flex-col items-center justify-center py-1 text-hp-orange hover:text-[#f5b366] active:translate-x-[1px] active:translate-y-[1px] transition-all ${hovered === sides ? 'bg-cream-secondary' : ''}`}
                 >
                   <DiceIcon sides={sides} size={40} />
                   <span className="text-ink text-xs font-bold leading-none mt-0.5">D{sides}</span>
@@ -74,7 +74,7 @@ export function DiceRoller({ onRoll }: Props) {
         onClick={() => setOpen((v) => !v)}
         title="Lancer un dé"
         aria-label="Lancer un dé"
-        className="w-14 h-14 rounded-full border-2 border-ink bg-gradient-to-br from-[#e8933d] to-[#8a4a0f] text-cream flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
+        className="w-14 h-14 rounded-full border-2 border-ink bg-gradient-to-br from-hp-orange to-[#8a4a0f] text-cream flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
       >
         <DiceIcon sides={20} size={51} />
       </button>

@@ -61,7 +61,7 @@ export function SafariPokemonCard({ sessionPokemon, pokemon, areas, capturedByPl
       onClick={() => { if (!resolved) onSelect() }}
       disabled={resolved}
       className={`relative flex flex-col items-center gap-1 rounded-[var(--radius-pixel)] border-[3px] transition-all duration-300 ${cardWidth}
-        ${active ? 'border-[#a3841a] bg-yellow-100 p-4 z-10' : 'border-ink bg-cream p-2'}
+        ${active ? 'border-gm bg-yellow-100 p-4 z-10' : 'border-ink bg-cream p-2'}
         ${resolved ? 'opacity-80 cursor-default' : 'cursor-pointer'}`}
     >
       {sessionPokemon.status === 'captured' && (

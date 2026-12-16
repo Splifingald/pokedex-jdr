@@ -50,7 +50,7 @@ export function HpGauge({ current, max, onChange, showValue = true, barBorderCla
 
   const bar = (
     <div
-      className={`${compact ? 'h-1.5' : 'h-2.5'} rounded-full bg-[#cfc7a8] ${barBorderClassName} overflow-hidden ${onChange ? 'cursor-pointer touch-none select-none' : ''}`}
+      className={`${compact ? 'h-1.5' : 'h-2.5'} rounded-full bg-rule ${barBorderClassName} overflow-hidden ${onChange ? 'cursor-pointer touch-none select-none' : ''}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={stopDragging}
