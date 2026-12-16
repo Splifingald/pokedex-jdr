@@ -97,6 +97,22 @@ html, body, #root {
 }
 
 /* Animations partagées */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sheet-up {
+  from { transform: translateY(40px); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes sheet-left {
+  from { transform: translateX(40px); opacity: 0.4; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toast-in {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
 @keyframes sheet-pop {
   from { transform: translateY(24px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
@@ -418,4 +434,26 @@ html, body, #root {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #DC0A2D;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Focus visible au clavier partout, même sur les anciens composants (docs/UI-GUIDELINES.md §7). */
+:focus-visible {
+  outline: 3px solid var(--color-select);
+  outline-offset: 2px;
+}
+
+/* Niveau d'animation « calme » (lib/motion.ts) : posé sur <html> quand le système demande moins d'animations ou
+   que le joueur l'a choisi. Les boucles décoratives s'arrêtent, les transitions deviennent quasi instantanées. */
+html[data-motion='calm'] *,
+html[data-motion='calm'] *::before,
+html[data-motion='calm'] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
 }

@@ -1,4 +1,5 @@
-import { createContext, useContext, useRef, useState, useCallback, type ReactNode } from 'react'
+import { createContext, useContext, useRef, useState, useCallback, useEffect, type ReactNode } from 'react'
+import { setNavigationGuard } from '../app/router'
 import { UnsavedChangesPopup } from '../components/UnsavedChangesPopup'
 
 interface Guard {
@@ -28,6 +29,12 @@ export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
       action()
     }
   }, [])
+
+  // Les changements d'adresse passent par la même garde que les anciens changements d'onglet.
+  useEffect(() => {
+    setNavigationGuard(guardedNavigate)
+    return () => setNavigationGuard(null)
+  }, [guardedNavigate])
 
   const handleSaveAndQuit = () => {
     guardRef.current?.onSave()
