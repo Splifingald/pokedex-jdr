@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react'
+import { Overlay } from '@/ui'
 import type { Editor } from '@tiptap/core'
 import type { DisplayAsset } from '../../types'
 import type { ReferenceIndex } from '../../hooks/useReferenceIndex'
@@ -149,10 +150,7 @@ export function DisplayCommandPickerButton({ editor, referenceIndex, displayAsse
         <PixelIcon src={DISPLAY_ICON} size={16} colored />
       </button>
       {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-          onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}
-        >
+        <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClose={() => { setOpen(false) }}>
           <div className="flex flex-col items-center gap-2">
             <div className={`flex items-center gap-1 bg-cream rounded-lg p-1 ${PIXEL_BORDER_SM}`}>
               {TABS.map((t) => (
@@ -188,7 +186,7 @@ export function DisplayCommandPickerButton({ editor, referenceIndex, displayAsse
               </button>
             </div>
           </div>
-        </div>
+        </Overlay>
       )}
     </>
   )

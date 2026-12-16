@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Overlay } from '@/ui'
 import EmojiPicker, { type EmojiClickData, Theme } from 'emoji-picker-react'
 import type { Item, Pokemon, Player } from '../../types'
 import { encodeIcon } from '../../lib/campaignIcon'
@@ -123,10 +124,7 @@ export function EmojiPickerButton({ onSelect, trigger, triggerClassName, title, 
         {trigger}
       </button>
       {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-          onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}
-        >
+        <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClose={() => { setOpen(false) }}>
           <div className="flex flex-col items-center gap-2">
             {hasExtraTabs && (
               <div className={`flex items-center gap-1 bg-cream rounded-lg p-1 ${PIXEL_BORDER_SM}`}>
@@ -170,7 +168,7 @@ export function EmojiPickerButton({ onSelect, trigger, triggerClassName, title, 
               />
             )}
           </div>
-        </div>
+        </Overlay>
       )}
     </>
   )

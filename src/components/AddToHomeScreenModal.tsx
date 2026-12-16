@@ -1,4 +1,5 @@
 import { BUTTON_STYLE } from '../lib/buttonStyles'
+import { Overlay } from '@/ui'
 import { PANEL_LG } from '../lib/panelStyles'
 
 interface Props {
@@ -7,10 +8,7 @@ interface Props {
 
 export function AddToHomeScreenModal({ onClose }: Props) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClose={() => { onClose() }}>
       <div className={`${PANEL_LG} max-w-xs w-full p-6 text-ink`}>
         <div className="text-center mb-4">
           <div className="text-4xl mb-2">🔔</div>
@@ -28,6 +26,6 @@ export function AddToHomeScreenModal({ onClose }: Props) {
           Compris
         </button>
       </div>
-    </div>
+    </Overlay>
   )
 }

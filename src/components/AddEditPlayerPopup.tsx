@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Overlay } from '@/ui'
 import { PLAYER_COLORS } from '../types'
 import type { Player } from '../types'
 import { BUTTON_STYLE } from '../lib/buttonStyles'
@@ -29,10 +30,7 @@ export function AddEditPlayerPopup({ editingPlayer, onSave, onClose }: Props) {
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4" onClose={() => { onClose() }}>
       <form
         onSubmit={handleSubmit}
         className="bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-sm w-full p-6"
@@ -103,6 +101,6 @@ export function AddEditPlayerPopup({ editingPlayer, onSave, onClose }: Props) {
           </button>
         </div>
       </form>
-    </div>
+    </Overlay>
   )
 }

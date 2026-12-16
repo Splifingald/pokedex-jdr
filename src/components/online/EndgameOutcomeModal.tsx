@@ -1,4 +1,5 @@
 import type { EndgameOutcome } from '../../types'
+import { Overlay } from '@/ui'
 import { PANEL_LG } from '../../lib/panelStyles'
 import { BUTTON_STYLE } from '../../lib/buttonStyles'
 
@@ -12,10 +13,7 @@ interface Props {
 // et le bilan s'ouvre — on peut récompenser même après une défaite.
 export function EndgameOutcomeModal({ onChoose, onCancel }: Props) {
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onCancel() }}
-    >
+    <Overlay className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4" onClose={() => { onCancel() }}>
       <div className={`${PANEL_LG} max-w-xs w-full p-6 text-ink`}>
         <div className="text-center mb-5">
           <div className="text-4xl mb-2">🏁</div>
@@ -34,6 +32,6 @@ export function EndgameOutcomeModal({ onChoose, onCancel }: Props) {
           Annuler
         </button>
       </div>
-    </div>
+    </Overlay>
   )
 }

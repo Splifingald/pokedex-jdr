@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { Overlay } from '@/ui'
 import type { Player } from '../types'
 import { normalizeSearch } from '../lib/normalizeSearch'
 import { CloseIcon } from './icons/CloseIcon'
@@ -49,7 +50,7 @@ export function LoginModal({ players, loading, isAdmin, onSelect, onClose }: Pro
   }, [npcs, npcQuery])
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
       <div className="bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-sm w-full p-6 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-5">
           <h3 className="text-ink text-lg">Qui joue ?</h3>
@@ -92,6 +93,6 @@ export function LoginModal({ players, loading, isAdmin, onSelect, onClose }: Pro
           </div>
         )}
       </div>
-    </div>
+    </Overlay>
   )
 }

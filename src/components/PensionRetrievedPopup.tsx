@@ -1,4 +1,5 @@
 import { BUTTON_STYLE } from '../lib/buttonStyles'
+import { Overlay } from '@/ui'
 
 interface Props {
   pokemonName: string
@@ -15,7 +16,7 @@ interface Props {
 // Pension (sinon), voir PensionPopup::handleContinueAfterRetrieve.
 export function PensionRetrievedPopup({ pokemonName, xpGained, canEvolve, onContinue }: Props) {
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
       <div className="relative bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-xs w-full p-6 text-center">
         <p className="text-ink text-base font-bold">
           {xpGained != null ? `${pokemonName} a gagné ${xpGained} xp` : `Tu as récupéré ${pokemonName} !`}
@@ -27,6 +28,6 @@ export function PensionRetrievedPopup({ pokemonName, xpGained, canEvolve, onCont
           Continuer
         </button>
       </div>
-    </div>
+    </Overlay>
   )
 }

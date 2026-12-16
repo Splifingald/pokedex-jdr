@@ -1,4 +1,5 @@
 import type { Item } from '../types'
+import { Overlay } from '@/ui'
 import { BUTTON_STYLE } from '../lib/buttonStyles'
 
 interface Props {
@@ -15,7 +16,7 @@ export function MiningItemFoundPopup({ itemNom, itemsByName, onConfirm }: Props)
   const item = itemsByName.get(itemNom)
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
       <div className="relative bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-xs w-full p-6">
         <div className="flex flex-col items-center text-center">
           <p className="text-ink text-base mb-3">Objet déterré !</p>
@@ -36,6 +37,6 @@ export function MiningItemFoundPopup({ itemNom, itemsByName, onConfirm }: Props)
           </button>
         </div>
       </div>
-    </div>
+    </Overlay>
   )
 }

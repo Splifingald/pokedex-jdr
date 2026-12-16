@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { Overlay } from '@/ui'
 import type { Pokemon } from '../types'
 import { BUTTON_STYLE } from '../lib/buttonStyles'
 import { CloseIcon } from './icons/CloseIcon'
@@ -222,10 +223,7 @@ export function ScannerModal({ pokemon, discovered, onDiscover, onClose }: Props
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black flex flex-col"
-      onClick={(e) => e.stopPropagation()}
-    >
+    <Overlay label="Scanner un Pokémon" onClose={onClose} className="fixed inset-0 z-50 bg-black flex flex-col" onClick={(e) => e.stopPropagation()}>
       {/* Barre du haut */}
       <div className="absolute top-0 left-0 right-0 z-20 flex items-center px-4 py-3 bg-gradient-to-b from-black/70 to-transparent pointer-events-none">
         <button
@@ -420,6 +418,6 @@ export function ScannerModal({ pokemon, discovered, onDiscover, onClose }: Props
         className="hidden"
         onChange={handleFileChange}
       />
-    </div>
+    </Overlay>
   )
 }

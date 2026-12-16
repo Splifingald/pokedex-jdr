@@ -1,4 +1,5 @@
 import { BUTTON_STYLE } from '../lib/buttonStyles'
+import { Overlay } from '@/ui'
 
 interface Props {
   pokemonName: string
@@ -12,7 +13,7 @@ interface Props {
 // réception ; voir PensionPopup::unseenEgg.
 export function PensionEggRevealPopup({ pokemonName, imageUrl, onContinue }: Props) {
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
       <div className="relative bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-xs w-full p-6 text-center">
         <p className="text-ink text-base font-bold mb-2">🥚 Tu as reçu un œuf de la Pension Pokémon !</p>
         <div className="w-20 h-20 mx-auto flex items-center justify-center mb-2">
@@ -27,6 +28,6 @@ export function PensionEggRevealPopup({ pokemonName, imageUrl, onContinue }: Pro
           Continuer
         </button>
       </div>
-    </div>
+    </Overlay>
   )
 }

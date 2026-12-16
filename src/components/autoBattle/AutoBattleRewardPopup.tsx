@@ -1,4 +1,5 @@
 import type { AutoBattleReward, Item } from '../../types'
+import { Overlay } from '@/ui'
 import { BUTTON_STYLE } from '../../lib/buttonStyles'
 import { PokedollarIcon } from '../PokedollarIcon'
 
@@ -15,7 +16,7 @@ interface Props {
 // est déjà la "révélation") : liste des récompenses + bouton "Continuer".
 export function AutoBattleRewardPopup({ pokemonDisplayName, rewards, itemsByName, pokedollarImageUrl, onConfirm }: Props) {
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4">
       <div className="relative bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-xs w-full p-6">
         <div className="flex flex-col items-center text-center">
           <p className="text-ink text-base font-bold mb-4">{pokemonDisplayName} a remporté le combat !</p>
@@ -55,6 +56,6 @@ export function AutoBattleRewardPopup({ pokemonDisplayName, rewards, itemsByName
           </button>
         </div>
       </div>
-    </div>
+    </Overlay>
   )
 }

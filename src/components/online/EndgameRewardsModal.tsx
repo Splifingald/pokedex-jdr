@@ -1,4 +1,5 @@
 import type { EndgameOutcome, EndgameRewards, Item } from '../../types'
+import { Overlay } from '@/ui'
 import { PANEL_LG, CARD } from '../../lib/panelStyles'
 import { BUTTON_STYLE } from '../../lib/buttonStyles'
 
@@ -19,7 +20,7 @@ export function EndgameRewardsModal({ playerId, outcome, rewards, itemsByName, a
   const nothing = mine.xp.length === 0 && mine.items.length === 0
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
       <div className={`${PANEL_LG} max-w-xs w-full max-h-[85vh] overflow-y-auto p-6 text-ink`}>
         <div className="text-center mb-4">
           <div className="text-4xl mb-2">{outcome === 'win' ? '🎉' : '🏁'}</div>
@@ -74,6 +75,6 @@ export function EndgameRewardsModal({ playerId, outcome, rewards, itemsByName, a
           {acked ? 'En attente des autres joueurs…' : 'OK'}
         </button>
       </div>
-    </div>
+    </Overlay>
   )
 }

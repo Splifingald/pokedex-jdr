@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Overlay } from '@/ui'
 import EmojiPicker, { type EmojiClickData, Theme } from 'emoji-picker-react'
 
 interface Props {
@@ -31,12 +32,9 @@ export function ChatEmojiButton({ onSelect }: Props) {
         😀
       </button>
       {open && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4"
-          onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}
-        >
+        <Overlay className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4" onClose={() => { setOpen(false) }}>
           <EmojiPicker onEmojiClick={(data: EmojiClickData) => onSelect(data.emoji)} theme={Theme.AUTO} />
-        </div>
+        </Overlay>
       )}
     </>
   )

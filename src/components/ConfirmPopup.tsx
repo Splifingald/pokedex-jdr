@@ -1,4 +1,5 @@
 import { BUTTON_STYLE } from '../lib/buttonStyles'
+import { Overlay } from '@/ui'
 
 interface Props {
   title: string
@@ -20,7 +21,7 @@ export function ConfirmPopup({
   onCancel,
 }: Props) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
       <div className="bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-xs w-full p-6">
         <div className="text-center mb-5">
           <h3 className="text-ink text-lg">{title}</h3>
@@ -41,6 +42,6 @@ export function ConfirmPopup({
           </button>
         </div>
       </div>
-    </div>
+    </Overlay>
   )
 }

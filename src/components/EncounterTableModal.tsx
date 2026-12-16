@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Overlay } from '@/ui'
 import type { Attack, Encounter, Pokemon } from '../types'
 import { EncounterRow } from './EncounterRow'
 import { EncounterQuickPickBar } from './EncounterQuickPickBar'
@@ -47,10 +48,7 @@ export function EncounterTableModal({ lieu, rows, pokemonByName, attacksByName, 
 
   return (
     <>
-      <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-        onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-      >
+      <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClose={() => { onClose() }}>
         <div className={`${PANEL_LG} max-w-sm w-full max-h-[80vh] flex flex-col overflow-hidden`}>
           <div className="flex items-center gap-2 p-4 border-b-2 border-rule shrink-0">
             <PixelIcon src={NAV_ICON.rencontres!} size={22} colored className="text-ink" alt="" />
@@ -83,7 +81,7 @@ export function EncounterTableModal({ lieu, rows, pokemonByName, attacksByName, 
             </table>
           </div>
         </div>
-      </div>
+      </Overlay>
 
       {selectedPokemon && (
         <PokemonDetailSheet

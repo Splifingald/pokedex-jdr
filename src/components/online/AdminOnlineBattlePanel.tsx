@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useConfirm } from '@/ui'
 import type { useOnlineState } from '../../hooks/useOnlineState'
 import { useDisplayAssets } from '../../hooks/useDisplayAssets'
 import { useOnlineTokens } from '../../hooks/useOnlineTokens'
@@ -16,6 +17,7 @@ interface Props {
 // et réinitialisation. Le plateau lui-même se pilote depuis la pop-up plein
 // écran, ouverte sur l'accueil — l'aperçu n'aurait pas de valeur ici.
 export function AdminOnlineBattlePanel({ online }: Props) {
+  const confirm = useConfirm()
   const { state, updateOnlineState } = online
   const { battleBackgrounds } = useDisplayAssets()
   const { tokens, clearTokens, resetBoard } = useOnlineTokens()
@@ -31,7 +33,12 @@ export function AdminOnlineBattlePanel({ online }: Props) {
   const setCols = async (cols: number) => {
     const next = Math.max(1, Math.min(60, cols))
     if (next === state.grid_cols) return
-    if (hasContent && !window.confirm('Re-découper le terrain retire tous les Pokémon posés, les cases bloquées et les couleurs. Continuer ?')) return
+    if (hasContent && !(await confirm({
+        title: 'Re-découper le terrain ?',
+        message: 'Les Pokémon posés, les cases bloquées et les couleurs seront retirés.',
+        confirmLabel: 'Re-découper',
+        danger: true,
+      }))) return
     await updateOnlineState({ grid_cols: next, blocked_cells: [], colored_cells: {} })
     await clearTokens()
   }

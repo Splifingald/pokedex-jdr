@@ -39,6 +39,7 @@ import { featureOpen } from './lib/features'
 import { navigate, segments, usePath } from './app/router'
 import { NavBar, TopBar, type NavId, type NavItem } from './app/Shell'
 import { usePageTitle } from './app/pageTitle'
+import { OfflineBanner } from './app/OfflineBanner'
 import { ACTIVITY_TITLES, useActivities } from './app/useActivities'
 import { ActivityScreen } from './app/ActivityScreen'
 import { ChatScreen } from './app/ChatScreen'
@@ -370,6 +371,7 @@ export default function App() {
         onOpenMenu={() => setShowMenu(true)}
         onLogin={() => setShowLoginModal(true)}
       />
+      <OfflineBanner />
 
       <div className="flex flex-1 min-h-0">
         <NavBar items={navItems} active={nav} variant="side" />

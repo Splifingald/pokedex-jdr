@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Overlay } from '@/ui'
 import { CloseIcon } from './icons/CloseIcon'
 
 interface Props {
@@ -15,10 +16,7 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
   }, [onClose])
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 cursor-zoom-out"
-      onClick={onClose}
-    >
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 cursor-zoom-out" onClose={onClose} onClick={onClose}>
       <img
         src={src}
         alt={alt}
@@ -32,6 +30,6 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
       >
         <CloseIcon className="w-7 h-7" />
       </button>
-    </div>
+    </Overlay>
   )
 }

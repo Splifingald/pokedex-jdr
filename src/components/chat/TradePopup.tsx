@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react'
+import { Overlay } from '@/ui'
 import type { Player, Item, Pokemon, Attack, PlayerItem, PlayerPokemon, Trade, TradeKind, TradeItemEntry, TradeItemsPayload, TradePokemonRequestPayload, TradeAcceptStatus } from '../../types'
 import { TRADE_MAX_ITEMS } from '../../types'
 import type { useTrades } from '../../hooks/useTrades'
@@ -407,7 +408,7 @@ export function TradePopup({ player, players, inventory, roster, itemsByName, po
   const readOnlyItemsOk = hasAllItems(readOnlyRequestItems, inventory)
 
   return (
-    <div className="fixed inset-0 z-[65] flex items-center justify-center bg-black/80 p-2 sm:p-4" onClick={(e) => { if (e.target === e.currentTarget) onClose() }}>
+    <Overlay className="fixed inset-0 z-[65] flex items-center justify-center bg-black/80 p-2 sm:p-4" onClose={() => { onClose() }}>
       <div className="bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-lg w-full min-h-[min(30rem,92vh)] max-h-[92vh] flex flex-col overflow-hidden">
         <div className="flex items-center gap-2 p-3 border-b-2 border-rule shrink-0">
           <span className="text-xl">🔄</span>
@@ -660,6 +661,6 @@ export function TradePopup({ player, players, inventory, roster, itemsByName, po
           onDone={() => { setSwapAnim(null); setResultMessage('Échange conclu !') }}
         />
       )}
-    </div>
+    </Overlay>
   )
 }

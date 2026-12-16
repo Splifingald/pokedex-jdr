@@ -1,4 +1,5 @@
 import type { Pokemon, PlayerPokemon, PensionConfig, PensionXpGroup } from '../types'
+import { Overlay } from '@/ui'
 import { PensionPlacementList } from './PensionPlacementList'
 import { CloseIcon } from './icons/CloseIcon'
 
@@ -22,10 +23,7 @@ export function PensionSelectionPopup({
   pcRoster, daycareRoster, pokemonByName, pensionConfig, xpGroupByPokemonNom, eggGroupsByPokemonNom, daycareFull, onPlace, onClose,
 }: Props) {
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
+    <Overlay className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4" onClose={() => { onClose() }}>
       <div className="relative bg-cream w-full max-w-xl max-h-[85vh] overflow-hidden flex flex-col border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)]">
         <button
           onClick={onClose}
@@ -49,6 +47,6 @@ export function PensionSelectionPopup({
           />
         </div>
       </div>
-    </div>
+    </Overlay>
   )
 }

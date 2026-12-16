@@ -1,4 +1,5 @@
 import type { useOnlineState } from '../../hooks/useOnlineState'
+import { Overlay } from '@/ui'
 import type { TurnOrderPosition } from '../../types'
 import { useDisplayAssets } from '../../hooks/useDisplayAssets'
 import { PANEL_LG, PIXEL_BORDER_SM } from '../../lib/panelStyles'
@@ -34,10 +35,7 @@ export function OnlineSettingsModal({
   const canClose = !requireBattleBackground || !!state.battle_background_nom
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-      onClick={(e) => { if (e.target === e.currentTarget && canClose) onClose() }}
-    >
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClose={() => { if (canClose) onClose() }}>
       <div className={`${PANEL_LG} w-full ${battle ? 'max-w-sm' : 'max-w-3xl'} max-h-[88vh] overflow-y-auto p-6 text-ink flex flex-col gap-4`}>
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-ink text-lg">Réglages</h3>
@@ -184,6 +182,6 @@ export function OnlineSettingsModal({
           <p className="text-ink-muted text-xs text-center">Choisis un plateau pour continuer.</p>
         )}
       </div>
-    </div>
+    </Overlay>
   )
 }

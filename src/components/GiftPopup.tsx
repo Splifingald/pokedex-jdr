@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Overlay } from '@/ui'
 import type { Item } from '../types'
 import { POKEDOLLAR_ITEM_NAME } from '../types'
 import { BUTTON_STYLE } from '../lib/buttonStyles'
@@ -25,7 +26,7 @@ export function GiftPopup({ pokemonDisplayName, reward, itemsByName, pokedollarI
   const item = reward && !isPokedollar ? itemsByName.get(reward.itemNom) : undefined
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
       <div className="relative bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-xs w-full p-6">
         {!revealed ? (
           <button
@@ -78,6 +79,6 @@ export function GiftPopup({ pokemonDisplayName, reward, itemsByName, pokedollarI
           </div>
         )}
       </div>
-    </div>
+    </Overlay>
   )
 }

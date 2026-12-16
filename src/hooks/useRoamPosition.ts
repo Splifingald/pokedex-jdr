@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback, type RefObject } from 'react'
+import { motionLevel } from '@/lib/motion'
 
 export interface RoamPos {
   left: number
@@ -246,7 +247,8 @@ export function useRoamPosition(id: number, distance: number, containerRef: RefO
     }
     // distance 0 : ne se déplace jamais seul, mais reste soumis au
     // téléportage de bornes ci-dessous.
-    if (distance > 0) schedule(2000 + Math.random() * 3000)
+    // Animations calmes (réglage ou « réduire les animations » du système) : les Pokémon restent à leur place.
+    if (distance > 0 && motionLevel() === 'full') schedule(2000 + Math.random() * 3000)
 
     // Une fois la fenêtre stabilisée après un redimensionnement, on ramène
     // immédiatement la position dans les nouvelles bornes sûres plutôt que

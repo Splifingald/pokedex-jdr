@@ -1,4 +1,5 @@
 import type { Pokemon, PlayerPokemon, PensionConfig } from '../types'
+import { Overlay } from '@/ui'
 import { ownedPokemonName } from '../types'
 import { getMilestones, getMaxXp } from '../lib/xpBonuses'
 import { computeProjectedDaycareXp, formatPensionCountdown, type ApplicablePensionSettings } from '../lib/pension'
@@ -33,7 +34,7 @@ export function PensionDaycareInfoPopup({ playerPokemon, pokemon, isMine, pensio
   ))
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4" onClick={(e) => { if (e.target === e.currentTarget) onClose() }}>
+    <Overlay className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4" onClose={() => { onClose() }}>
       <div className="relative bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-xs w-full p-6">
         <button
           onClick={onClose}
@@ -76,6 +77,6 @@ export function PensionDaycareInfoPopup({ playerPokemon, pokemon, isMine, pensio
           </button>
         )}
       </div>
-    </div>
+    </Overlay>
   )
 }

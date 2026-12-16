@@ -1,4 +1,5 @@
 import type { OnlineState } from '../types'
+import { Overlay } from '@/ui'
 import { splitSessionAt } from '../lib/onlineSession'
 import { PANEL_LG } from '../lib/panelStyles'
 import { BUTTON_STYLE } from '../lib/buttonStyles'
@@ -16,10 +17,7 @@ export function SessionAnnouncementModal({ state, onClose }: Props) {
   const { label } = splitSessionAt(state.session_at)
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClose={() => { onClose() }}>
       <div className={`${PANEL_LG} max-w-xs w-full p-6 text-ink`}>
         <div className="text-center mb-5">
           <div className="text-4xl mb-2">📅</div>
@@ -33,6 +31,6 @@ export function SessionAnnouncementModal({ state, onClose }: Props) {
           À bientôt !
         </button>
       </div>
-    </div>
+    </Overlay>
   )
 }

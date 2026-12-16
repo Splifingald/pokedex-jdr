@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Overlay } from '@/ui'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
@@ -146,10 +147,7 @@ export function SessionViewPopup({
   }, [onClose])
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClose={() => { onClose() }}>
       <div className={`${PANEL_LG} max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden`}>
         <div className="shrink-0 flex items-center gap-2 p-4 border-b-2 border-rule">
           <CampaignIcon icon={session.icon} size={28} emojiClassName="text-2xl" />
@@ -199,6 +197,6 @@ export function SessionViewPopup({
         updateDisplayState={updateDisplayState}
         onClose={() => setActiveReference(null)}
       />
-    </div>
+    </Overlay>
   )
 }

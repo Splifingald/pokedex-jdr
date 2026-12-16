@@ -1,4 +1,5 @@
 import { BUTTON_STYLE } from '../lib/buttonStyles'
+import { Overlay } from '@/ui'
 import { PANEL_LG } from '../lib/panelStyles'
 import { PixelIcon } from './icons/PixelIcon'
 import { SETTINGS_ICON } from '../lib/icons'
@@ -11,10 +12,7 @@ interface Props {
 
 export function NotificationPromptModal({ loading, onEnable, onClose }: Props) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-      onClick={onClose}
-    >
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClose={onClose} onClick={onClose}>
       <div className={`${PANEL_LG} max-w-xs w-full p-6 text-ink`} onClick={(e) => e.stopPropagation()}>
         <div className="text-center mb-5">
           <div className="text-4xl mb-2">🔔</div>
@@ -45,6 +43,6 @@ export function NotificationPromptModal({ loading, onEnable, onClose }: Props) {
           </button>
         </div>
       </div>
-    </div>
+    </Overlay>
   )
 }

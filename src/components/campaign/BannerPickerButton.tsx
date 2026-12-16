@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Overlay } from '@/ui'
 import type { DisplayAsset } from '../../types'
 import { normalizeSearch } from '../../lib/normalizeSearch'
 import { BUTTON_STYLE } from '../../lib/buttonStyles'
@@ -57,10 +58,7 @@ export function BannerPickerButton({ displayAssets, onSelect, variant = 'icon', 
         </button>
       )}
       {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-          onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}
-        >
+        <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClose={() => { setOpen(false) }}>
           <div className={`w-80 max-w-[85vw] flex flex-col gap-2 bg-cream rounded-lg p-3 ${PIXEL_BORDER_SM}`}>
             <p className="text-ink text-xs font-bold">Choisir un fond existant</p>
             <input
@@ -107,7 +105,7 @@ export function BannerPickerButton({ displayAssets, onSelect, variant = 'icon', 
               </button>
             </div>
           </div>
-        </div>
+        </Overlay>
       )}
     </>
   )

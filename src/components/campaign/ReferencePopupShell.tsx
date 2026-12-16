@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
+import { Overlay } from '@/ui'
 import { PANEL_LG } from '../../lib/panelStyles'
 import { BUTTON_STYLE } from '../../lib/buttonStyles'
 import { CloseIcon } from '../icons/CloseIcon'
@@ -20,10 +21,7 @@ export function ReferencePopupShell({ icon, title, onClose, children, elevated =
   }, [onClose])
 
   return (
-    <div
-      className={`fixed inset-0 ${elevated ? 'z-[80]' : 'z-50'} flex items-center justify-center bg-black/80 p-4`}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
+    <Overlay className={`fixed inset-0 ${elevated ? 'z-[80]' : 'z-50'} flex items-center justify-center bg-black/80 p-4`} onClose={() => { onClose() }}>
       <div className={`${PANEL_LG} max-w-sm w-full max-h-[80vh] flex flex-col overflow-hidden relative`}>
         {(icon || title) && (
           <div className="flex items-center gap-2 p-4 border-b-2 border-rule shrink-0">
@@ -50,6 +48,6 @@ export function ReferencePopupShell({ icon, title, onClose, children, elevated =
           {children}
         </div>
       </div>
-    </div>
+    </Overlay>
   )
 }

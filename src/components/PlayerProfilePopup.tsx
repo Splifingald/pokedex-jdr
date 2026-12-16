@@ -1,4 +1,5 @@
 import type { Player, AdminParameters } from '../types'
+import { Overlay } from '@/ui'
 import { PLAYER_COLORS } from '../types'
 import { EditableName } from './EditableName'
 import { NumberInput } from './NumberInput'
@@ -45,10 +46,7 @@ export function PlayerProfilePopup({ player, canEdit, parameters, onUpdate, magi
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4" onClose={() => { onClose() }}>
       <div className={`${PANEL_LG} w-full max-w-sm max-h-[90%] overflow-y-auto p-5 text-ink`}>
         {/* En-tête : avatar, nom, niveau */}
         <div className="flex items-center gap-3 mb-3">
@@ -238,6 +236,6 @@ export function PlayerProfilePopup({ player, canEdit, parameters, onUpdate, magi
           </button>
         </div>
       </div>
-    </div>
+    </Overlay>
   )
 }

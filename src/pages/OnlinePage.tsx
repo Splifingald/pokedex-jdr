@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState, useCallback, useRef, useSyncExternalStore } from 'react'
+import { Overlay } from '@/ui'
+import { useConfirm } from '@/ui'
 import { usePlayerContext } from '../context/PlayerContext'
 import { usePlayers } from '../hooks/usePlayers'
 import { usePokemon } from '../hooks/usePokemon'
@@ -41,6 +43,7 @@ import type { EndgameOutcome } from '../types'
 // providers (voir main.tsx) : elle doit savoir quel personnage joue, pour la
 // barre latérale d'équipe, les pings et les récompenses de fin de partie.
 export function OnlinePage() {
+  const confirm = useConfirm()
   const { player, updatePlayer } = usePlayerContext()
   const { players } = usePlayers()
   const { pokemon } = usePokemon()
@@ -167,13 +170,18 @@ export function OnlinePage() {
     const hasContent = tokensApi.tokens.length > 0
       || online.state.blocked_cells.length > 0
       || Object.keys(online.state.colored_cells).length > 0
-    if (hasContent && !window.confirm('Re-découper le terrain retire tous les Pokémon posés, les cases bloquées et les couleurs. Continuer ?')) return
+    if (hasContent && !(await confirm({
+        title: 'Re-découper le terrain ?',
+        message: 'Les Pokémon posés, les cases bloquées et les couleurs seront retirés.',
+        confirmLabel: 'Re-découper',
+        danger: true,
+      }))) return
     await online.updateOnlineState({ grid_cols: next, blocked_cells: [], colored_cells: {} })
     await tokensApi.clearTokens()
-  }, [online, tokensApi])
+  }, [online, tokensApi, confirm])
 
   return (
-    <div className="fixed inset-0 w-screen h-screen overflow-hidden bg-black">
+    <Overlay className="fixed inset-0 w-screen h-screen overflow-hidden bg-black">
       {battle ? (
         <BattleScreen
           state={online.state}
@@ -297,6 +305,6 @@ export function OnlinePage() {
           onCancel={() => setConfirmingReset(false)}
         />
       )}
-    </div>
+    </Overlay>
   )
 }

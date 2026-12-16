@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { Overlay } from '@/ui'
 import { PokemonSprite } from '@/ui'
 import type { Pokemon } from '../types'
 import { BUTTON_STYLE } from '../lib/buttonStyles'
@@ -68,10 +69,7 @@ export function ManualDiscoveryModal({ pokemon, discovered, onDiscover, onClose 
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClose={() => { onClose() }}>
       <div className="bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-sm w-full p-6">
         <div className="flex items-center justify-between mb-5">
           <h3 className="text-ink text-lg">Découvrir un Pokémon</h3>
@@ -130,6 +128,6 @@ export function ManualDiscoveryModal({ pokemon, discovered, onDiscover, onClose 
           </div>
         )}
       </div>
-    </div>
+    </Overlay>
   )
 }

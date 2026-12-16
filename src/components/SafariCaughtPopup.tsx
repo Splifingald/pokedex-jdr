@@ -1,4 +1,5 @@
 import { BUTTON_STYLE } from '../lib/buttonStyles'
+import { Overlay } from '@/ui'
 
 interface Props {
   pokemonName: string
@@ -11,7 +12,7 @@ interface Props {
 // besoin d'un flag "non vu" en base (contrairement à PensionEggRevealPopup).
 export function SafariCaughtPopup({ pokemonName, imageUrl, onContinue }: Props) {
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
       <div className="relative bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-xs w-full p-6 text-center">
         <p className="text-ink text-base font-bold mb-2">🎉 Capturé !</p>
         <div className="w-20 h-20 mx-auto flex items-center justify-center mb-2 animate-[celebrate-pop_0.4s_ease-out]">
@@ -26,6 +27,6 @@ export function SafariCaughtPopup({ pokemonName, imageUrl, onContinue }: Props) 
           Continuer
         </button>
       </div>
-    </div>
+    </Overlay>
   )
 }

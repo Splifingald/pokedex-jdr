@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useConfirm } from '@/ui'
 import type {
   AutoBattleVariant, AutoBattleLevel, AutoBattleLevelReward, AutoBattleRewardType, AutoBattleGameMode,
   AutoBattleVariantUnlockCondition, AutoBattleUnlockConditionType,
@@ -643,6 +644,7 @@ function UnlockConditionsEditor({
 }
 
 export function AdminAutoBattleVariantsPanel() {
+  const confirm = useConfirm()
   const {
     variants, levelsByVariant, rewardsByLevel, loading,
     addVariant, updateVariant, deleteVariant, swapVariantOrder,
@@ -680,9 +682,12 @@ export function AdminAutoBattleVariantsPanel() {
   }
 
   const handleResetProgress = async (variant: AutoBattleVariant) => {
-    const ok = window.confirm(
-      `Réinitialiser la progression de "${variant.nom}" pour TOUS les joueurs ? Ils repartiront du niveau 1 et la variante ne sera plus marquée comme terminée. Cette action est irréversible.`
-    )
+    const ok = await confirm({
+      title: `Réinitialiser « ${variant.nom} » ?`,
+      message: 'Tous les joueurs repartiront du niveau 1 et la variante ne sera plus marquée comme terminée. Cette action ne s’annule pas.',
+      confirmLabel: 'Réinitialiser',
+      danger: true,
+    })
     if (!ok) return
     await resetVariantProgress(variant.id)
   }

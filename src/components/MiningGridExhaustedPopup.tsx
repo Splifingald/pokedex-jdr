@@ -1,4 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { Overlay } from '@/ui'
 import type { MiningGrid, MiningGridItem, MiningGridCell, Player, Item } from '../types'
 import { rowLetter, jigsawSliceStyle } from '../lib/mining'
 import { PIXEL_BORDER_SM } from '../lib/panelStyles'
@@ -106,7 +107,7 @@ export function MiningGridExhaustedPopup({ snapshot, itemsByName, playersById, h
   const revealedIndices = useMemo(() => new Set(revealOrder.slice(0, revealedCount)), [revealOrder, revealedCount])
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
       <div className="relative bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel-lg)] max-w-2xl w-full h-[min(90vh,640px)] p-6 flex flex-col gap-4">
         {/* Hauteur fixe (pas "h-auto") : un enfant flex-1 (flex-basis 0%) n'a
             aucun espace où grandir dans un conteneur dont la hauteur dépend
@@ -196,6 +197,6 @@ export function MiningGridExhaustedPopup({ snapshot, itemsByName, playersById, h
           </button>
         )}
       </div>
-    </div>
+    </Overlay>
   )
 }

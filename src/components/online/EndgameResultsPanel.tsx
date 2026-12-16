@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { Overlay } from '@/ui'
 import type { Item, Player, Pokemon } from '../../types'
 import type { EndgameEntry, ItemGrant } from '../../lib/endgame'
 import { totalKoEnemyHp } from '../../lib/endgame'
@@ -47,7 +48,7 @@ export function EndgameResultsPanel({
     setGrants((prev) => prev.map((g, j) => (j === i ? { ...g, ...patch } : g)))
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
+    <Overlay className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
       <div className={`${PANEL_LG} w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 text-ink flex flex-col gap-5`}>
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-ink text-lg">Bilan du combat</h3>
@@ -206,6 +207,6 @@ export function EndgameResultsPanel({
           L'XP et les objets sont réellement attribués, puis chaque joueur voit son récapitulatif.
         </p>
       </div>
-    </div>
+    </Overlay>
   )
 }

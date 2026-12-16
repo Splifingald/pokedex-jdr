@@ -13,4 +13,5 @@ export { PageHead, BottomDock, EmptyState, Skeleton, LoadingBlock } from './Layo
 export { PokemonSprite, PokemonIcon } from './PokemonSprite'
 export { useSpriteSource } from './useSpriteSource'
 export { Portal } from './Portal'
+export { Overlay } from './Overlay'
 export { useDialog } from './useDialog'
