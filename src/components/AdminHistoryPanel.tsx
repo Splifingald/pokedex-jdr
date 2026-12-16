@@ -287,12 +287,13 @@ export function AdminHistoryPanel() {
   return (
     <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
-        <h3 className="text-gm text-lg font-bold">Historique</h3>
+        <h3 className="text-gm-ink text-lg font-bold">Historique</h3>
       </div>
 
       <div className="flex flex-wrap items-center gap-2 mb-4">
         <PlayerFilterDropdown players={players} playersById={playersById} value={playerFilter} onChange={setPlayerFilter} />
         <select
+          aria-label="Filtrer par catégorie"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value as HistoryCategory | 'all')}
           className="bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"

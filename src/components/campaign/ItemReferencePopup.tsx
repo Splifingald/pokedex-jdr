@@ -30,7 +30,7 @@ export function ItemReferencePopup({ item, pokedollarImageUrl, displayBar, onClo
             </span>
           )}
           {item.achat > 0 && (
-            <span className="text-gm text-sm font-bold flex items-center gap-1">
+            <span className="text-gm-ink text-sm font-bold flex items-center gap-1">
               <PokedollarIcon imageUrl={pokedollarImageUrl} size={16} /> {item.achat}
             </span>
           )}

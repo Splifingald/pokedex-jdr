@@ -98,3 +98,18 @@ test.describe('activités en pages', () => {
     })
   }
 })
+
+test.describe('espace MJ', () => {
+  test('les fonctionnalités ont trois états et « MJ seul » est écrit en base', async ({ page }, info) => {
+    await openAs(page, '/mj/parametres', { gm: true })
+    const safari = page.getByRole('radiogroup', { name: 'Safari : qui la voit' })
+    await expect(safari).toBeVisible()
+    const write = page.waitForRequest((r) => r.method() === 'PATCH' && r.url().includes('admin_parameters'))
+    await safari.getByRole('radio', { name: 'MJ seul' }).click()
+    const body = (await write).postDataJSON()
+    expect(body).toMatchObject({ feature_safari_enabled: true, feature_audience: { safari: 'admin' } })
+    await expect(safari.getByRole('radio', { name: 'MJ seul' })).toHaveAttribute('aria-checked', 'true')
+    await page.screenshot({ path: `e2e/.shots/mj-parametres-${info.project.name}.png`, fullPage: true })
+    expect(await seriousAxe(page)).toEqual([])
+  })
+})

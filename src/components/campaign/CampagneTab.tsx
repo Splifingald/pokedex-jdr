@@ -174,9 +174,9 @@ export function CampagneTab({ pokemonByName, attacksByName }: Props) {
       )}
 
       {loading ? (
-        <p className="text-tabbar-inactive text-sm">Chargement…</p>
+        <p className="text-ink-muted text-sm">Chargement…</p>
       ) : sessions.length === 0 ? (
-        <p className="text-tabbar-inactive text-sm">Aucune session pour l'instant.</p>
+        <p className="text-cream-secondary text-sm">Aucune session pour l'instant.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {sessions.map((session) => (

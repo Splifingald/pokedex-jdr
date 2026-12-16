@@ -397,14 +397,14 @@ export function AdminPanel({ onImportSuccess }: Props) {
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🛠️</span>
-            <h3 className="text-gm text-lg font-bold">Import CSV</h3>
+            <h3 className="text-gm-ink text-lg font-bold">Import CSV</h3>
           </div>
         </div>
 
         <div className="mb-5">
           <p className="text-ink-muted-2 text-sm mb-3">
             Importer un ou plusieurs CSV Pokémon, Capacités, Carte, Objets, Rencontres, Évolutions, Groupes d'œufs (Pension) ou Fonds d'écran (type détecté automatiquement pour chaque fichier).<br />
-            <span className="text-gm text-xs">⚠ Remplace toute la liste existante correspondante.</span>
+            <span className="text-gm-ink text-xs">⚠ Remplace toute la liste existante correspondante.</span>
           </p>
           <button
             onClick={() => fileRef.current?.click()}

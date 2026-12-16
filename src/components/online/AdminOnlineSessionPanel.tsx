@@ -75,18 +75,18 @@ export function AdminOnlineSessionPanel({ online }: Props) {
       </label>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label className="text-ink-muted-2 text-sm block mb-1">Date</label>
+        <label className="block">
+          <span className="text-ink-muted-2 text-sm block mb-1">Date</span>
           <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={`w-full ${INPUT}`} />
-        </div>
-        <div>
-          <label className="text-ink-muted-2 text-sm block mb-1">Heure</label>
+        </label>
+        <label className="block">
+          <span className="text-ink-muted-2 text-sm block mb-1">Heure</span>
           <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={`w-full ${INPUT}`} />
-        </div>
+        </label>
       </div>
 
-      <div>
-        <label className="text-ink-muted-2 text-sm block mb-1">Message (facultatif)</label>
+      <label className="block">
+        <span className="text-ink-muted-2 text-sm block mb-1">Message (facultatif)</span>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -94,11 +94,11 @@ export function AdminOnlineSessionPanel({ online }: Props) {
           placeholder="Lieu, rappel, consignes…"
           className={`w-full resize-y ${INPUT}`}
         />
-      </div>
+      </label>
 
       <div className="flex items-center gap-2 flex-wrap">
         <label className="text-ink-muted-2 text-sm">Visible à partir de</label>
-        <NumberInput value={daysBefore} onCommit={setDaysBefore} min={0} className={`w-16 text-center ${INPUT}`} />
+        <NumberInput label="Visible à partir de, en jours avant" value={daysBefore} onCommit={setDaysBefore} min={0} className={`w-16 text-center ${INPUT}`} />
         <span className="text-ink-muted-2 text-sm">jours avant la session</span>
       </div>
 

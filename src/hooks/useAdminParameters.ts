@@ -42,6 +42,10 @@ const DEFAULTS: AdminParameters = {
   stat_dexterite_description: '',
 }
 
+/** Vrai quand la base a refusé `feature_audience` (migration pas encore passée) : « MJ seul » est alors indisponible. */
+let audienceColumnMissing = false
+export const isAudienceColumnMissing = () => audienceColumnMissing
+
 export function useAdminParameters() {
   const channelId = useRef(Math.random().toString(36).slice(2))
   const [parameters, setParameters] = useState<AdminParameters>(DEFAULTS)
@@ -85,9 +89,21 @@ export function useAdminParameters() {
 
   const updateParameters = useCallback(async (data: Partial<Omit<AdminParameters, 'id'>>) => {
     setParameters((prev) => ({ ...prev, ...data }))
-    const { error } = await supabase.from('admin_parameters').update(data).eq('id', 1)
+    let { error } = await supabase.from('admin_parameters').update(data).eq('id', 1)
+    // Base pas encore migrée (colonne feature_audience absente) : on écrit le reste, la fonctionnalité passe alors
+    // en « Tous » au lieu de « MJ seul ». Voir supabase/temporary_migration.sql.
+    if (error && 'feature_audience' in data && /feature_audience/.test(error.message ?? '')) {
+      audienceColumnMissing = true
+      const rest = { ...data }
+      delete rest.feature_audience
+      ;({ error } = Object.keys(rest).length
+        ? await supabase.from('admin_parameters').update(rest).eq('id', 1)
+        : { error: null })
+    }
     if (error) {
       console.error('Erreur lors de la mise à jour des paramètres :', error)
+      await fetchParameters()
+    } else if (audienceColumnMissing && 'feature_audience' in data) {
       await fetchParameters()
     }
   }, [fetchParameters])

@@ -94,7 +94,7 @@ export function AdminMiningCustomGridsPanel() {
       <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selectedGrid ? 'md:w-96 shrink-0' : ''}`}>
         <div className="flex items-center gap-2 mb-5">
           <span className="text-2xl">🗺️</span>
-          <h3 className="text-gm text-lg font-bold">Grilles personnalisées</h3>
+          <h3 className="text-gm-ink text-lg font-bold">Grilles personnalisées</h3>
         </div>
 
         {queuedGrid && (
@@ -121,8 +121,8 @@ export function AdminMiningCustomGridsPanel() {
                 className="bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
               />
               <div className="flex gap-2">
-                <div className="flex-1">
-                  <label className="text-ink-muted-2 text-xs block mb-1">Taille</label>
+                <label className="block flex-1">
+                  <span className="text-ink-muted-2 text-xs block mb-1">Taille</span>
                   <NumberInput
                     min={2}
                     fallback={newSize}
@@ -130,9 +130,9 @@ export function AdminMiningCustomGridsPanel() {
                     onCommit={(v) => setNewSize(Math.max(2, v))}
                     className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                   />
-                </div>
-                <div className="flex-1">
-                  <label className="text-ink-muted-2 text-xs block mb-1">Coups dispo.</label>
+                </label>
+                <label className="block flex-1">
+                  <span className="text-ink-muted-2 text-xs block mb-1">Coups dispo.</span>
                   <NumberInput
                     min={1}
                     fallback={newMoveBudget}
@@ -140,7 +140,7 @@ export function AdminMiningCustomGridsPanel() {
                     onCommit={(v) => setNewMoveBudget(Math.max(1, v))}
                     className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                   />
-                </div>
+                </label>
               </div>
               <button onClick={handleCreate} className={`px-4 py-2 rounded text-sm font-bold ${BUTTON_STYLE.green}`}>
                 Créer
@@ -190,8 +190,8 @@ export function AdminMiningCustomGridsPanel() {
       {selectedGrid && (
         <div className="flex-1 min-w-0 bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
           <div className="flex flex-col gap-4">
-            <div>
-              <label className="text-ink-muted-2 text-sm block mb-1">Nom</label>
+            <label className="block">
+              <span className="text-ink-muted-2 text-sm block mb-1">Nom</span>
               <input
                 key={selectedGrid.id}
                 type="text"
@@ -202,11 +202,11 @@ export function AdminMiningCustomGridsPanel() {
                 }}
                 className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
               />
-            </div>
+            </label>
 
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Coups disponibles</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Coups disponibles</span>
                 <NumberInput
                   min={1}
                   fallback={selectedGrid.move_budget}
@@ -214,7 +214,7 @@ export function AdminMiningCustomGridsPanel() {
                   onCommit={(v) => updateGrid(selectedGrid.id, { move_budget: Math.max(1, v) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
               <div className="flex-1">
                 <p className="text-ink-muted-2 text-sm mb-1">Taille</p>
                 <p className="text-ink text-sm py-2">{selectedGrid.size}×{selectedGrid.size} ({selectedGrid.size * selectedGrid.size} cases)</p>

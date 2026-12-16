@@ -12,7 +12,7 @@ import { computeGridExpectedValue } from '../lib/mining'
 import { POKEDOLLAR_ITEM_NAME } from '../types'
 
 const CARD = 'bg-cream-secondary border-2 border-ink rounded-[var(--radius-pixel)] p-4 mb-4 break-inside-avoid-column'
-const CARD_TITLE = 'text-gm text-base font-bold mb-3'
+const CARD_TITLE = 'text-gm-ink text-base font-bold mb-3'
 
 export function AdminMiningProceduralPanel() {
   const { config, loading, updateConfig } = useMiningConfig()
@@ -51,7 +51,7 @@ export function AdminMiningProceduralPanel() {
     <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-2xl">⛏️</span>
-        <h3 className="text-gm text-lg font-bold">Fouille — Génération procédurale</h3>
+        <h3 className="text-gm-ink text-lg font-bold">Fouille — Génération procédurale</h3>
       </div>
 
       <div className="flex flex-col gap-4">
@@ -59,8 +59,8 @@ export function AdminMiningProceduralPanel() {
           <div className={CARD}>
             <p className={CARD_TITLE}>Affichage</p>
             <div className="flex flex-col gap-3">
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Nom affiché</label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Nom affiché</span>
                 <input
                   type="text"
                   value={nom}
@@ -68,10 +68,10 @@ export function AdminMiningProceduralPanel() {
                   onBlur={() => updateConfig({ nom })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
               <div className="flex gap-3">
-                <div className="flex-1">
-                  <label className="text-ink-muted-2 text-sm block mb-1">Icône (URL)</label>
+                <label className="block flex-1">
+                  <span className="text-ink-muted-2 text-sm block mb-1">Icône (URL)</span>
                   <input
                     type="text"
                     value={iconUrl}
@@ -80,9 +80,9 @@ export function AdminMiningProceduralPanel() {
                     placeholder="https://…"
                     className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                   />
-                </div>
-                <div className="flex-1">
-                  <label className="text-ink-muted-2 text-sm block mb-1">Bannière (URL)</label>
+                </label>
+                <label className="block flex-1">
+                  <span className="text-ink-muted-2 text-sm block mb-1">Bannière (URL)</span>
                   <input
                     type="text"
                     value={bannerUrl}
@@ -91,10 +91,10 @@ export function AdminMiningProceduralPanel() {
                     placeholder="https://…"
                     className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                   />
-                </div>
+                </label>
               </div>
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Sprite de case cachée (URL)</label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Sprite de case cachée (URL)</span>
                 <input
                   type="text"
                   value={hiddenCellImageUrl}
@@ -103,9 +103,9 @@ export function AdminMiningProceduralPanel() {
                   placeholder="https://… (vide = « ? »)"
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Sprite de case vide creusée (URL)</label>
+              </label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Sprite de case vide creusée (URL)</span>
                 <input
                   type="text"
                   value={emptyCellImageUrl}
@@ -114,15 +114,15 @@ export function AdminMiningProceduralPanel() {
                   placeholder="https://… (vide = case unie)"
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
           </div>
 
           <div className={CARD}>
             <p className={CARD_TITLE}>Taille de grille (carrée, N×N cases)</p>
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Minimum</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Minimum</span>
                 <NumberInput
                   min={2}
                   fallback={config.grid_size_min}
@@ -130,9 +130,9 @@ export function AdminMiningProceduralPanel() {
                   onCommit={(v) => updateConfig({ grid_size_min: Math.max(2, Math.min(v, config.grid_size_max)) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Maximum</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Maximum</span>
                 <NumberInput
                   min={2}
                   fallback={config.grid_size_max}
@@ -140,13 +140,14 @@ export function AdminMiningProceduralPanel() {
                   onCommit={(v) => updateConfig({ grid_size_max: Math.max(v, config.grid_size_min) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
           </div>
 
           <div className={CARD}>
             <p className={CARD_TITLE}>Remplissage de la grille (% de cases occupées par des objets)</p>
             <NumberInput
+              label="Remplissage de la grille, en %"
               min={1}
               fallback={config.fill_ratio_pct}
               value={config.fill_ratio_pct}
@@ -161,6 +162,7 @@ export function AdminMiningProceduralPanel() {
           <div className={CARD}>
             <p className={CARD_TITLE}>Coups disponibles (% des cases de la grille)</p>
             <NumberInput
+              label="Coups disponibles, en % des cases"
               min={1}
               fallback={config.move_budget_pct}
               value={config.move_budget_pct}

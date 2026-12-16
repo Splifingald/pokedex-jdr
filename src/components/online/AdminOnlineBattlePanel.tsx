@@ -69,8 +69,8 @@ export function AdminOnlineBattlePanel({ online }: Props) {
         )}
       </div>
 
-      <div>
-        <label className="text-ink-muted-2 text-sm block mb-1">Découpage</label>
+      <label className="block">
+        <span className="text-ink-muted-2 text-sm block mb-1">Découpage</span>
         <div className="flex items-center gap-2 flex-wrap">
           <NumberInput
             value={state.grid_cols}
@@ -85,7 +85,7 @@ export function AdminOnlineBattlePanel({ online }: Props) {
           Les cases sont carrées : la hauteur se déduit du format de l'image, et les bandes incomplètes
           du haut et du bas sont masquées. Réduire le découpage retire les jetons et les couleurs qui dépassent.
         </p>
-      </div>
+      </label>
 
       <div className="flex flex-col gap-2">
         <label className="flex items-center gap-2 cursor-pointer">

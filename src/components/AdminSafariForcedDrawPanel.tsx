@@ -86,7 +86,7 @@ export function AdminSafariForcedDrawPanel() {
     <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-2">
         <span className="text-2xl">🎯</span>
-        <h3 className="text-gm text-lg font-bold">Tirage forcé (prochaine session)</h3>
+        <h3 className="text-gm-ink text-lg font-bold">Tirage forcé (prochaine session)</h3>
       </div>
       <p className="text-ink-muted-2 text-xs mb-4">
         Choisis jusqu'à 3 pokémon (n'importe lequel existant dans le groupe choisi) pour remplacer le tirage aléatoire de la toute prochaine session Safari.

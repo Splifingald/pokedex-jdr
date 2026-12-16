@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { FeatureSwitch } from './admin/FeatureSwitch'
+import type { FeatureKey } from '@/lib/features'
 import { useAdminParameters } from '../hooks/useAdminParameters'
 import { useCasinoConfig } from '../hooks/useCasinoConfig'
 import { useDisplayAssets } from '../hooks/useDisplayAssets'
@@ -9,7 +11,24 @@ import { STAT_LABELS, STAT_ICON_URL_KEY, STAT_DESCRIPTION_KEY, type StatKey } fr
 const CUSTOM_BACKGROUND = '__custom__'
 
 const CARD = 'bg-cream-secondary border-2 border-ink rounded-[var(--radius-pixel)] p-4 mb-4 break-inside-avoid-column'
-const CARD_TITLE = 'text-gm text-base font-bold mb-3'
+const CARD_TITLE = 'text-gm-ink text-base font-bold mb-3'
+
+const FEATURE_ROWS: { key: FeatureKey; label: string; hint?: string; indent?: boolean }[] = [
+  { key: 'pokedex', label: 'Pokédex' },
+  { key: 'photo_capture', label: 'Prise de photo', hint: "Scanner un Pokémon pour l'ajouter", indent: true },
+  { key: 'pokemon', label: 'Mes Pokémon', hint: 'Équipe, PC et pension' },
+  { key: 'inventory', label: 'Sac', hint: 'Inventaire et Pokédollars' },
+  { key: 'map', label: 'Carte' },
+  { key: 'gifting', label: 'Cadeaux Pokémon' },
+  { key: 'minijeux', label: 'Pêche Magicarpe' },
+  { key: 'mining', label: 'Fouille' },
+  { key: 'pension', label: 'Pension Pokémon' },
+  { key: 'safari', label: 'Safari' },
+  { key: 'autobattle', label: 'Combat auto' },
+  { key: 'pvp', label: 'Défi PvP' },
+  { key: 'chat', label: 'Chat' },
+  { key: 'online', label: 'Mode En ligne', hint: 'Écran partagé et plateau de bataille' },
+]
 
 export function AdminParametersPanel() {
   const { parameters, loading, updateParameters } = useAdminParameters()
@@ -129,7 +148,7 @@ export function AdminParametersPanel() {
     <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-2xl">⚙️</span>
-        <h3 className="text-gm text-lg font-bold">Paramètres</h3>
+        <h3 className="text-gm-ink text-lg font-bold">Paramètres</h3>
       </div>
 
       {loading ? (
@@ -140,8 +159,8 @@ export function AdminParametersPanel() {
           <div className={CARD}>
             <p className={CARD_TITLE}>Pokémon</p>
             <div className="flex flex-col gap-3">
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Nombre max de capacités par pokémon</label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Nombre max de capacités par pokémon</span>
                 <NumberInput
                   min={1}
                   fallback={1}
@@ -149,10 +168,10 @@ export function AdminParametersPanel() {
                   onCommit={commitMaxMoves}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
 
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Taille max de l'équipe</label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Taille max de l'équipe</span>
                 <NumberInput
                   min={1}
                   fallback={1}
@@ -160,7 +179,7 @@ export function AdminParametersPanel() {
                   onCommit={commitMaxTeamSize}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
           </div>
 
@@ -169,8 +188,8 @@ export function AdminParametersPanel() {
             <p className={CARD_TITLE}>Joueurs</p>
             <div className="flex flex-col gap-3">
               <p className="text-ink-muted-2 text-xs -mt-1">Règles de stats des joueurs</p>
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Points de stats de base (niveau 1)</label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Points de stats de base (niveau 1)</span>
                 <NumberInput
                   min={0}
                   fallback={0}
@@ -178,9 +197,9 @@ export function AdminParametersPanel() {
                   onCommit={commitStatPointsBase}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Stat minimum</label>
+              </label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Stat minimum</span>
                 <NumberInput
                   min={0}
                   fallback={0}
@@ -188,9 +207,9 @@ export function AdminParametersPanel() {
                   onCommit={commitStatMin}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Stat maximum</label>
+              </label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Stat maximum</span>
                 <NumberInput
                   min={0}
                   fallback={0}
@@ -198,9 +217,9 @@ export function AdminParametersPanel() {
                   onCommit={commitStatMax}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Points de stats gagnés par niveau</label>
+              </label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Points de stats gagnés par niveau</span>
                 <NumberInput
                   min={0}
                   fallback={0}
@@ -208,7 +227,7 @@ export function AdminParametersPanel() {
                   onCommit={commitStatPointsPerLevel}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
 
               <div className="border-t-2 border-rule pt-3 flex flex-col gap-3">
                 <p className="text-ink-muted-2 text-xs -mt-1">Icône et description par stat</p>
@@ -239,8 +258,8 @@ export function AdminParametersPanel() {
           <div className={CARD}>
             <p className={CARD_TITLE}>Carte</p>
             <div className="flex flex-col gap-3">
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Lien de l'image de la carte</label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Lien de l'image de la carte</span>
                 <input
                   type="text"
                   value={carteImageUrl}
@@ -249,10 +268,10 @@ export function AdminParametersPanel() {
                   placeholder="https://…"
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
 
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Lien de l'image des couleurs</label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Lien de l'image des couleurs</span>
                 <input
                   type="text"
                   value={carteCouleursImageUrl}
@@ -261,10 +280,10 @@ export function AdminParametersPanel() {
                   placeholder="https://…"
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
 
               <div className="border-t-2 border-rule pt-3">
-                <label className="text-ink-muted-2 text-sm block mb-1">Éléments superposés à la carte</label>
+                <p className="text-ink-muted-2 text-sm block mb-1">Éléments superposés à la carte</p>
                 {backgroundsLoading ? (
                   <p className="text-ink-muted-2 text-sm">Chargement…</p>
                 ) : (
@@ -308,6 +327,7 @@ export function AdminParametersPanel() {
 
                     <select
                       value=""
+                      aria-label="Ajouter un élément à la carte"
                       onChange={(e) => { if (e.target.value) addMapAddon(e.target.value) }}
                       className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                     >
@@ -337,6 +357,7 @@ export function AdminParametersPanel() {
               <>
                 {backgrounds.length > 0 && (
                   <select
+                    aria-label="Fond d'écran d'accueil"
                     value={accueilMode === 'custom' ? CUSTOM_BACKGROUND : accueilSelectedNom}
                     onChange={(e) => handleBackgroundSelect(e.target.value)}
                     className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none mb-2"
@@ -374,153 +395,41 @@ export function AdminParametersPanel() {
             )}
           </div>
 
-          {/* Features */}
+          {/* Fonctionnalités : qui voit quoi */}
           <div className={CARD}>
-            <p className={CARD_TITLE}>Features</p>
-            <div className="flex flex-col gap-2">
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_pokedex_enabled}
-                  onChange={(e) => updateParameters({ feature_pokedex_enabled: e.target.checked })}
-                  className="w-4 h-4"
+            <p className={CARD_TITLE}>Fonctionnalités</p>
+            <p className="text-ink-muted text-xs mb-1">
+              Off : personne ne la voit. MJ seul : toi seulement, pour l'essayer. Tous : les joueurs aussi.
+            </p>
+            <div className="flex flex-col divide-y-2 divide-rule">
+              {FEATURE_ROWS.map((row) => (
+                <FeatureSwitch
+                  key={row.key}
+                  featureKey={row.key}
+                  label={row.label}
+                  hint={row.hint}
+                  indent={row.indent}
+                  parameters={parameters}
+                  onChange={updateParameters}
                 />
-                Pokédex
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted ml-6">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_photo_capture_enabled}
-                  onChange={(e) => updateParameters({ feature_photo_capture_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Prise de photo (ajout d'un pokémon)
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_pokemon_enabled}
-                  onChange={(e) => updateParameters({ feature_pokemon_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Pokémon (équipe)
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_inventory_enabled}
-                  onChange={(e) => updateParameters({ feature_inventory_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Sac (inventaire)
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_map_enabled}
-                  onChange={(e) => updateParameters({ feature_map_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Carte
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_gifting_enabled}
-                  onChange={(e) => updateParameters({ feature_gifting_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Cadeaux Pokémon
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
+              ))}
+              <label className="flex items-center gap-3 py-3 text-base text-ink font-bold min-h-[44px]">
                 <input
                   type="checkbox"
                   checked={casinoConfig.slots_enabled}
                   onChange={(e) => updateCasinoConfig({ slots_enabled: e.target.checked })}
-                  className="w-4 h-4"
+                  className="w-5 h-5"
                 />
                 Casino — {casinoConfig.slots_nom}
               </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
+              <label className="flex items-center gap-3 py-3 text-base text-ink font-bold min-h-[44px]">
                 <input
                   type="checkbox"
                   checked={casinoConfig.dice_enabled}
                   onChange={(e) => updateCasinoConfig({ dice_enabled: e.target.checked })}
-                  className="w-4 h-4"
+                  className="w-5 h-5"
                 />
                 Casino — {casinoConfig.dice_nom}
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_minijeux_enabled}
-                  onChange={(e) => updateParameters({ feature_minijeux_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Pêche Magicarpe
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_mining_enabled}
-                  onChange={(e) => updateParameters({ feature_mining_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Fouille
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_pension_enabled}
-                  onChange={(e) => updateParameters({ feature_pension_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Pension Pokémon
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_safari_enabled}
-                  onChange={(e) => updateParameters({ feature_safari_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Safari
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_autobattle_enabled}
-                  onChange={(e) => updateParameters({ feature_autobattle_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Combat Auto
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_pvp_enabled}
-                  onChange={(e) => updateParameters({ feature_pvp_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Défi PvP
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_chat_enabled}
-                  onChange={(e) => updateParameters({ feature_chat_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Chat
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-muted">
-                <input
-                  type="checkbox"
-                  checked={parameters.feature_online_enabled}
-                  onChange={(e) => updateParameters({ feature_online_enabled: e.target.checked })}
-                  className="w-4 h-4"
-                />
-                Mode En ligne
               </label>
             </div>
           </div>

@@ -205,7 +205,7 @@ function NavLink({ item, active, side }: { item: NavItem; active: boolean; side?
 export function MenuRow({ icon, label, hint, onClick, href, tone }: { icon?: ReactNode; label: string; hint?: string; onClick?: () => void; href?: string; tone?: 'gm' | 'danger' }) {
   const cls = cx(
     'w-full flex items-center gap-3 min-h-[52px] px-4 text-left hover:bg-black/5 border-b-2 border-rule last:border-b-0',
-    tone === 'gm' && 'text-gm',
+    tone === 'gm' && 'text-gm-ink',
     tone === 'danger' && 'text-danger',
   )
   const body = (

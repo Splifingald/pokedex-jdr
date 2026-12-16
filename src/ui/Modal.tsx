@@ -49,7 +49,7 @@ export function Modal({ onClose, title, children, footer, dismissable = true, ba
         >
           {banner}
           <div className="flex items-center gap-2 pl-4 pr-2 pt-3">
-            <h2 id={titleId} className={cx('flex-1 min-w-0 text-xl font-bold leading-tight', tone === 'gm' && 'text-gm')}>
+            <h2 id={titleId} className={cx('flex-1 min-w-0 text-xl font-bold leading-tight', tone === 'gm' && 'text-gm-ink')}>
               {title}
             </h2>
             {dismissable && (

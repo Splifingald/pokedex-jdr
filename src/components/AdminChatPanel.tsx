@@ -194,7 +194,7 @@ export function AdminChatPanel() {
           <button
             onClick={handleSend}
             disabled={!npc || !text.trim() || overLimit || sending}
-            className={`px-4 py-2 rounded-lg text-sm font-bold ${npc && text.trim() && !overLimit && !sending ? BUTTON_STYLE.blue : 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-bold ${npc && text.trim() && !overLimit && !sending ? BUTTON_STYLE.blue : 'bg-night-3 text-ink-muted border-2 border-[#6a6a6a] cursor-not-allowed'}`}
           >
             Envoyer
           </button>
@@ -239,7 +239,7 @@ export function AdminChatPanel() {
                         <span className="flex-1 min-w-0 text-ink text-xs truncate">
                           {tradeFallbackText(t.kind, t.offer, t.request, itemsByName)}
                         </span>
-                        <span className="text-xs font-bold text-gm shrink-0">{tradeStatusLabel(t.status)}</span>
+                        <span className="text-xs font-bold text-gm-ink shrink-0">{tradeStatusLabel(t.status)}</span>
                       </button>
                     ))}
                   </div>

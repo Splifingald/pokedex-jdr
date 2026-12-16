@@ -69,7 +69,7 @@ export function AdminAttacksPanel() {
     <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-2xl">💥</span>
-        <h3 className="text-gm text-lg font-bold">Capacités</h3>
+        <h3 className="text-gm-ink text-lg font-bold">Capacités</h3>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-2 mb-5">
@@ -81,6 +81,7 @@ export function AdminAttacksPanel() {
           className="flex-1 bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
         />
         <select
+          aria-label="Filtrer par type"
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value)}
           className="bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
@@ -91,6 +92,7 @@ export function AdminAttacksPanel() {
           ))}
         </select>
         <select
+          aria-label="Trier par"
           value={sortKey}
           onChange={(e) => setSortKey(e.target.value as SortKey)}
           className="bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"

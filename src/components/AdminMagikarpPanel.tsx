@@ -44,8 +44,8 @@ export function AdminMagikarpPanel() {
       </label>
 
       <div className="flex flex-col gap-3">
-        <div>
-          <label className="text-ink-muted-2 text-sm block mb-1">Nom affiché</label>
+        <label className="block">
+          <span className="text-ink-muted-2 text-sm block mb-1">Nom affiché</span>
           <input
             type="text"
             value={nom}
@@ -53,10 +53,10 @@ export function AdminMagikarpPanel() {
             onBlur={() => updateConfig({ magikarp_nom: nom })}
             className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
           />
-        </div>
+        </label>
         <div className="flex gap-3">
-          <div className="flex-1">
-            <label className="text-ink-muted-2 text-sm block mb-1">Icône (URL)</label>
+          <label className="block flex-1">
+            <span className="text-ink-muted-2 text-sm block mb-1">Icône (URL)</span>
             <input
               type="text"
               value={iconUrl}
@@ -65,9 +65,9 @@ export function AdminMagikarpPanel() {
               placeholder="https://…"
               className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
             />
-          </div>
-          <div className="flex-1">
-            <label className="text-ink-muted-2 text-sm block mb-1">Bannière (URL)</label>
+          </label>
+          <label className="block flex-1">
+            <span className="text-ink-muted-2 text-sm block mb-1">Bannière (URL)</span>
             <input
               type="text"
               value={bannerUrl}
@@ -76,12 +76,12 @@ export function AdminMagikarpPanel() {
               placeholder="https://…"
               className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
             />
-          </div>
+          </label>
         </div>
 
         <div className="flex gap-3">
-          <div className="flex-1">
-            <label className="text-ink-muted-2 text-sm block mb-1">Numéro Pokédex ciblé (Magicarpe)</label>
+          <label className="block flex-1">
+            <span className="text-ink-muted-2 text-sm block mb-1">Numéro Pokédex ciblé (Magicarpe)</span>
             <input
               type="text"
               value={numero}
@@ -89,9 +89,9 @@ export function AdminMagikarpPanel() {
               onBlur={() => updateConfig({ magikarp_numero: numero })}
               className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
             />
-          </div>
-          <div className="flex-1">
-            <label className="text-ink-muted-2 text-sm block mb-1">Durée de la partie (s)</label>
+          </label>
+          <label className="block flex-1">
+            <span className="text-ink-muted-2 text-sm block mb-1">Durée de la partie (s)</span>
             <NumberInput
               min={1}
               fallback={config.magikarp_duration_seconds}
@@ -99,7 +99,7 @@ export function AdminMagikarpPanel() {
               onCommit={(v) => updateConfig({ magikarp_duration_seconds: Math.max(1, v) })}
               className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
             />
-          </div>
+          </label>
         </div>
 
         <div>
@@ -112,8 +112,8 @@ export function AdminMagikarpPanel() {
               return (
                 <div key={key} className="flex gap-3 items-end">
                   <span className="text-ink-muted-2 text-sm w-16 shrink-0 pb-2.5">{'⭐'.repeat(i + 1)}</span>
-                  <div className="flex-1">
-                    <label className="text-ink-muted-2 text-xs block mb-1">Taps requis ({label})</label>
+                  <label className="block flex-1">
+                    <span className="text-ink-muted-2 text-xs block mb-1">Taps requis ({label})</span>
                     <NumberInput
                       min={1}
                       fallback={config[tapsKey]}
@@ -124,9 +124,9 @@ export function AdminMagikarpPanel() {
                       }}
                       className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                     />
-                  </div>
-                  <div className="flex-1">
-                    <label className="text-ink-muted-2 text-xs block mb-1">XP accordé</label>
+                  </label>
+                  <label className="block flex-1">
+                    <span className="text-ink-muted-2 text-xs block mb-1">XP accordé</span>
                     <NumberInput
                       min={0}
                       fallback={config[xpKey]}
@@ -134,7 +134,7 @@ export function AdminMagikarpPanel() {
                       onCommit={(v) => updateConfig({ [xpKey]: Math.max(0, v) })}
                       className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                     />
-                  </div>
+                  </label>
                 </div>
               )
             })}

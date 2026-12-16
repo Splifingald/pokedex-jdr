@@ -24,7 +24,7 @@ export function Panel({ title, aside, tone = 'cream', as: Tag = 'section', pad =
       {(title || aside) && (
         <div className="flex items-center justify-between gap-3 mb-3">
           {title && (
-            <h2 className={cx('text-lg font-bold leading-tight min-w-0', tone === 'gm' && 'text-gm')}>{title}</h2>
+            <h2 className={cx('text-lg font-bold leading-tight min-w-0', tone === 'gm' && 'text-gm-ink')}>{title}</h2>
           )}
           {aside}
         </div>

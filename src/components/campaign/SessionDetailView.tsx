@@ -260,7 +260,7 @@ export function SessionDetailView({
           <div className="flex-1 min-w-0">
             <h2 className="text-cream text-lg font-bold truncate">{session.title}</h2>
             {session.session_date && (
-              <p className="text-tabbar-inactive text-xs">{formatDateFr(session.session_date)}</p>
+              <p className="text-ink-muted text-xs">{formatDateFr(session.session_date)}</p>
             )}
           </div>
           <DoneToggle done={session.done} onToggle={() => onUpdateSession(session.id, { done: !session.done })} />
@@ -281,7 +281,7 @@ export function SessionDetailView({
       )}
 
       <div className="flex items-center justify-between mb-2">
-        <p className="text-tabbar-inactive text-xs font-bold">CHAPITRES</p>
+        <p className="text-ink-muted text-xs font-bold">CHAPITRES</p>
         <button onClick={() => setShowChapterForm((s) => !s)} className={`text-xs rounded px-2 py-1 font-bold ${BUTTON_STYLE.yellow}`}>
           + Nouveau chapitre
         </button>
@@ -317,9 +317,9 @@ export function SessionDetailView({
       )}
 
       {loading ? (
-        <p className="text-tabbar-inactive text-sm">Chargement…</p>
+        <p className="text-ink-muted text-sm">Chargement…</p>
       ) : chapters.length === 0 ? (
-        <p className="text-tabbar-inactive text-sm">Aucun chapitre pour l'instant.</p>
+        <p className="text-ink-muted text-sm">Aucun chapitre pour l'instant.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {chapters.map((chapter) => (

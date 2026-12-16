@@ -80,9 +80,9 @@ export function RencontresTab({ pokemonByName, attacksByName, isAdmin }: Props) 
         />
 
         {loading ? (
-          <p className="text-tabbar-inactive text-sm">Chargement…</p>
+          <p className="text-ink-muted text-sm">Chargement…</p>
         ) : filteredGroups.length === 0 ? (
-          <p className="text-tabbar-inactive text-sm">{filter ? 'Aucun résultat.' : 'Aucune rencontre importée.'}</p>
+          <p className="text-cream-secondary text-sm">{filter ? 'Aucun résultat.' : 'Aucune rencontre importée.'}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredGroups.map((group) => (

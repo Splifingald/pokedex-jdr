@@ -26,6 +26,7 @@
   --color-tabbar-inactive: #7a7c9a;
   /* Accent du MJ (titres et cadres des écrans d'admin) — jamais pour un joueur. */
   --color-gm: #a3841a;
+  --color-gm-ink: #705a0e; /* l'or du MJ pour du TEXTE sur la crème (5,6:1) */
   /* Filets et séparateurs sur crème. */
   --color-rule: #cfc7a8;
   /* L'or : « nouveau », « prêt », une récompense. Au plus une fois par écran. */

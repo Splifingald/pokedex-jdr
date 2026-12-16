@@ -48,7 +48,7 @@ export function AdminPensionXpGroupsPanel() {
       <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selectedGroup ? 'md:w-96 shrink-0' : ''}`}>
         <div className="flex items-center gap-2 mb-5">
           <span className="text-2xl">⚡</span>
-          <h3 className="text-gm text-lg font-bold">Groupes XP</h3>
+          <h3 className="text-gm-ink text-lg font-bold">Groupes XP</h3>
         </div>
         <p className="text-ink-muted-2 text-xs mb-4">
           Indépendants des groupes d'œufs — créés ici à la main pour donner à certaines espèces un intervalle de tick et/ou un plafond XP à vie différents des valeurs par défaut de la Pension.
@@ -102,8 +102,8 @@ export function AdminPensionXpGroupsPanel() {
       {selectedGroup && (
         <div className="flex-1 min-w-0 bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
           <div className="flex flex-col gap-4">
-            <div>
-              <label className="text-ink-muted-2 text-sm block mb-1">Nom</label>
+            <label className="block">
+              <span className="text-ink-muted-2 text-sm block mb-1">Nom</span>
               <input
                 key={selectedGroup.id}
                 type="text"
@@ -114,11 +114,11 @@ export function AdminPensionXpGroupsPanel() {
                 }}
                 className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
               />
-            </div>
+            </label>
 
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Intervalle de tick</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Intervalle de tick</span>
                 <NumberInput
                   min={0}
                   fallback={selectedGroup.tick_interval_amount}
@@ -126,9 +126,9 @@ export function AdminPensionXpGroupsPanel() {
                   onCommit={(v) => updateXpGroup(selectedGroup.id, { tick_interval_amount: Math.max(0, v) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Unité</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Unité</span>
                 <select
                   value={selectedGroup.tick_interval_unit}
                   onChange={(e) => updateXpGroup(selectedGroup.id, { tick_interval_unit: e.target.value as GiftTimerUnit })}
@@ -137,9 +137,9 @@ export function AdminPensionXpGroupsPanel() {
                   <option value="hours">Heures</option>
                   <option value="minutes">Minutes</option>
                 </select>
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Plafond XP à vie</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Plafond XP à vie</span>
                 <NumberInput
                   min={0}
                   fallback={selectedGroup.lifetime_xp_cap}
@@ -147,7 +147,7 @@ export function AdminPensionXpGroupsPanel() {
                   onCommit={(v) => updateXpGroup(selectedGroup.id, { lifetime_xp_cap: Math.max(0, v) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
 
             <div>

@@ -193,7 +193,7 @@ export function SettingsPopup({ player, isAdmin, notificationsAvailable, onReque
 function Group({ title, gm, children }: { title: string; gm?: boolean; children: React.ReactNode }) {
   return (
     <section className="mt-3">
-      <h3 className={`px-4 pb-1 text-xs tracking-widest uppercase ${gm ? 'text-gm' : 'text-ink-muted'}`}>{title}</h3>
+      <h3 className={`px-4 pb-1 text-xs tracking-widest uppercase ${gm ? 'text-gm-ink' : 'text-ink-muted'}`}>{title}</h3>
       <div className="border-y-2 border-rule bg-cream-secondary/50">{children}</div>
     </section>
   )

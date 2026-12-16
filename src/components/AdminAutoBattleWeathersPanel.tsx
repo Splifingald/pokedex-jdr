@@ -291,7 +291,7 @@ export function AdminAutoBattleWeathersPanel() {
     <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-1">
         <span className="text-2xl">🌦️</span>
-        <h3 className="text-gm text-lg font-bold">Météo</h3>
+        <h3 className="text-gm-ink text-lg font-bold">Météo</h3>
       </div>
       <p className="text-ink-muted-2 text-xs mb-5">
         Effets de terrain partagés par les deux camps. Une seule météo peut être active à la fois : en déclencher

@@ -194,7 +194,7 @@ export function AdminSafariGroupsPanel() {
       <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selected ? 'md:w-80 shrink-0' : ''}`}>
         <div className="flex items-center gap-2 mb-5">
           <span className="text-2xl">🧭</span>
-          <h3 className="text-gm text-lg font-bold">Groupes de pokémon</h3>
+          <h3 className="text-gm-ink text-lg font-bold">Groupes de pokémon</h3>
         </div>
 
         <div className="flex gap-2 mb-4">

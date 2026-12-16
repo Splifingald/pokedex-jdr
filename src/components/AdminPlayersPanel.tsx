@@ -111,7 +111,7 @@ export function AdminPlayersPanel() {
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🧑‍🤝‍🧑</span>
-            <h3 className="text-gm text-lg font-bold">Joueurs</h3>
+            <h3 className="text-gm-ink text-lg font-bold">Joueurs</h3>
           </div>
           <button
             onClick={() => setAddEditTarget('new')}
@@ -152,7 +152,7 @@ export function AdminPlayersPanel() {
       {viewingTeamPlayer && (
         <div className="flex-1 min-w-0 bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-gm text-lg font-bold">Équipe de {viewingTeamPlayer.name}</p>
+            <p className="text-gm-ink text-lg font-bold">Équipe de {viewingTeamPlayer.name}</p>
             <button
               onClick={() => setViewingTeamPlayer(null)}
               className={`text-sm rounded px-3 py-1.5 ${BUTTON_STYLE.gray}`}

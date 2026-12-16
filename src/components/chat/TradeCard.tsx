@@ -37,7 +37,7 @@ export function PokemonSummary({ nom, nickname, pokemonByName }: { nom: string |
 }
 
 export function TradeCard({ trade, itemsByName, pokemonByName, onClick }: Props) {
-  const statusColor = trade.status === 'completed' ? 'text-green-700' : trade.status === 'cancelled' ? 'text-hp-red' : 'text-gm'
+  const statusColor = trade.status === 'completed' ? 'text-green-700' : trade.status === 'cancelled' ? 'text-hp-red' : 'text-gm-ink'
 
   return (
     <button

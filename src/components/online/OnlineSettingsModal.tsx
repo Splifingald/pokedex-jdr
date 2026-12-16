@@ -97,8 +97,8 @@ export function OnlineSettingsModal({
               )}
             </div>
 
-            <div>
-              <label className="text-ink-muted-2 text-sm block mb-1">Découpage</label>
+            <label className="block">
+              <span className="text-ink-muted-2 text-sm block mb-1">Découpage</span>
               <div className="flex items-center gap-2 flex-wrap">
                 <NumberInput
                   value={state.grid_cols}
@@ -113,10 +113,10 @@ export function OnlineSettingsModal({
                 Les cases sont carrées : la hauteur se déduit du format de l'image, et les bandes
                 incomplètes du haut et du bas sont masquées.
               </p>
-            </div>
+            </label>
 
-            <div>
-              <label className="text-ink-muted-2 text-sm block mb-1">Suivi des tours</label>
+            <label className="block">
+              <span className="text-ink-muted-2 text-sm block mb-1">Suivi des tours</span>
               <p className="text-ink-muted-2 text-xs mb-1">
                 En compact, les Pokémon sont remplacés par leur initiale sur la couleur de leur type.
               </p>
@@ -131,7 +131,7 @@ export function OnlineSettingsModal({
                 <option value="compact_bottom">Compact (en bas)</option>
                 <option value="hidden">Désactivé</option>
               </select>
-            </div>
+            </label>
 
             <div className="flex flex-col gap-2">
               <label className="flex items-center gap-2 cursor-pointer">

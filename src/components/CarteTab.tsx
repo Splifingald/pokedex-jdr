@@ -331,7 +331,7 @@ export function CarteTab({ parameters, isAdmin, pokemonByName, attacksByName }: 
           )}
           {isAdmin && selected.admin_description && (
             <div className="mt-3 pt-3 border-t-2 border-rule">
-              <p className="text-gm text-xs font-bold mb-1">Note du MJ</p>
+              <p className="text-gm-ink text-xs font-bold mb-1">Note du MJ</p>
               <p className="text-ink-muted text-sm whitespace-pre-wrap">{selected.admin_description}</p>
             </div>
           )}

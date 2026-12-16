@@ -696,7 +696,7 @@ export function AdminAutoBattleVariantsPanel() {
       <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <div className="flex items-center gap-2 mb-5">
           <span className="text-2xl">⚔️</span>
-          <h3 className="text-gm text-lg font-bold">Variantes</h3>
+          <h3 className="text-gm-ink text-lg font-bold">Variantes</h3>
         </div>
 
         <div className="flex gap-2 mb-4">
@@ -799,40 +799,40 @@ export function AdminAutoBattleVariantsPanel() {
                         </button>
                       </div>
                       <div className="flex flex-col gap-3 mb-4">
-                        <div>
-                          <label className="text-ink-muted-2 text-sm block mb-1">Nom</label>
+                        <label className="block">
+                          <span className="text-ink-muted-2 text-sm block mb-1">Nom</span>
                           <input
                             type="text"
                             value={selectedVariant.nom}
                             onChange={(e) => updateVariant(selectedVariant.id, { nom: e.target.value })}
                             className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                           />
-                        </div>
-                        <div>
-                          <label className="text-ink-muted-2 text-sm block mb-1">Bannière (URL)</label>
+                        </label>
+                        <label className="block">
+                          <span className="text-ink-muted-2 text-sm block mb-1">Bannière (URL)</span>
                           <input
                             type="text"
                             value={selectedVariant.banner_url}
                             onChange={(e) => updateVariant(selectedVariant.id, { banner_url: e.target.value })}
                             className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                           />
-                        </div>
-                        <div>
-                          <label className="text-ink-muted-2 text-sm block mb-1">Icône (URL)</label>
+                        </label>
+                        <label className="block">
+                          <span className="text-ink-muted-2 text-sm block mb-1">Icône (URL)</span>
                           <input
                             type="text"
                             value={selectedVariant.icon_url}
                             onChange={(e) => updateVariant(selectedVariant.id, { icon_url: e.target.value })}
                             className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                           />
-                        </div>
+                        </label>
                         {!canEnable && (
                           <p className="text-ink-muted-2 text-xs italic">
                             Activation impossible tant qu'il manque le nom, la bannière, l'icône ou au moins un niveau.
                           </p>
                         )}
-                        <div>
-                          <label className="text-ink-muted-2 text-sm block mb-1">Mode de jeu</label>
+                        <label className="block">
+                          <span className="text-ink-muted-2 text-sm block mb-1">Mode de jeu</span>
                           <select
                             value={selectedVariant.game_mode}
                             onChange={(e) => updateVariant(selectedVariant.id, { game_mode: e.target.value as AutoBattleGameMode })}
@@ -841,7 +841,7 @@ export function AdminAutoBattleVariantsPanel() {
                             <option value="auto">Auto (une capacité choisie avant le combat)</option>
                             <option value="manual">Manuel (une capacité choisie à chaque tour)</option>
                           </select>
-                        </div>
+                        </label>
                         {/* PNJ "visage" du parcours : purement cosmétique — il
                             n'apparaît QUE sur la face adverse de la pièce du
                             tirage au sort d'ouverture (voir AutoBattleCoinToss),

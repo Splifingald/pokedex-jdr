@@ -53,7 +53,7 @@ export function AdminGiftingPanel() {
       <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selectedLootbox ? 'md:w-96 shrink-0' : ''}`}>
         <div className="flex items-center gap-2 mb-5">
           <PixelIcon src={GIFT_ICON} size={24} />
-          <h3 className="text-gm text-lg font-bold">Cadeaux Pokémon</h3>
+          <h3 className="text-gm-ink text-lg font-bold">Cadeaux Pokémon</h3>
         </div>
 
         {loading ? (
@@ -118,8 +118,8 @@ export function AdminGiftingPanel() {
       {selectedLootbox && (
         <div className="flex-1 min-w-0 bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
           <div className={`flex flex-col gap-4`}>
-              <div>
-                <label className="text-ink-muted-2 text-sm block mb-1">Nom</label>
+              <label className="block">
+                <span className="text-ink-muted-2 text-sm block mb-1">Nom</span>
                 <input
                   key={selectedLootbox.id}
                   type="text"
@@ -130,11 +130,11 @@ export function AdminGiftingPanel() {
                   }}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
 
               <div className="flex gap-3">
-                <div className="flex-1">
-                  <label className="text-ink-muted-2 text-sm block mb-1">Minuteur min</label>
+                <label className="block flex-1">
+                  <span className="text-ink-muted-2 text-sm block mb-1">Minuteur min</span>
                   <NumberInput
                     min={0}
                     fallback={selectedLootbox.timer_min}
@@ -142,9 +142,9 @@ export function AdminGiftingPanel() {
                     onCommit={(v) => updateLootbox(selectedLootbox.id, { timer_min: Math.max(0, v) })}
                     className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                   />
-                </div>
-                <div className="flex-1">
-                  <label className="text-ink-muted-2 text-sm block mb-1">Minuteur max</label>
+                </label>
+                <label className="block flex-1">
+                  <span className="text-ink-muted-2 text-sm block mb-1">Minuteur max</span>
                   <NumberInput
                     min={0}
                     fallback={selectedLootbox.timer_max}
@@ -152,9 +152,9 @@ export function AdminGiftingPanel() {
                     onCommit={(v) => updateLootbox(selectedLootbox.id, { timer_max: Math.max(0, v) })}
                     className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                   />
-                </div>
-                <div className="flex-1">
-                  <label className="text-ink-muted-2 text-sm block mb-1">Unité</label>
+                </label>
+                <label className="block flex-1">
+                  <span className="text-ink-muted-2 text-sm block mb-1">Unité</span>
                   <select
                     value={selectedLootbox.timer_unit}
                     onChange={(e) => updateLootbox(selectedLootbox.id, { timer_unit: e.target.value as GiftTimerUnit })}
@@ -163,7 +163,7 @@ export function AdminGiftingPanel() {
                     <option value="hours">Heures</option>
                     <option value="minutes">Minutes</option>
                   </select>
-                </div>
+                </label>
               </div>
 
               <div>

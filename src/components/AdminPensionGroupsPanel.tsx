@@ -125,7 +125,7 @@ export function AdminPensionGroupsPanel() {
       <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
         <div className="flex items-center gap-2 mb-2">
           <span className="text-2xl">🥚</span>
-          <h3 className="text-gm text-lg font-bold">Réserve d'œufs par défaut</h3>
+          <h3 className="text-gm-ink text-lg font-bold">Réserve d'œufs par défaut</h3>
         </div>
         <p className="text-ink-muted-2 text-xs mb-3">Utilisée par tout groupe laissé en mode « Réserve par défaut » ci-dessous.</p>
         <EggPoolEditor
@@ -141,7 +141,7 @@ export function AdminPensionGroupsPanel() {
         <div className={`bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6 ${selected ? 'md:w-80 shrink-0' : ''}`}>
           <div className="flex items-center gap-2 mb-5">
             <span className="text-2xl">🧬</span>
-            <h3 className="text-gm text-lg font-bold">Groupes d'œufs</h3>
+            <h3 className="text-gm-ink text-lg font-bold">Groupes d'œufs</h3>
           </div>
           {groups.length === 0 ? (
             <p className="text-ink-muted-2 text-sm">Aucun groupe importé pour l'instant (CSV Pokémon / Groupe 1 / Groupe 2 / Groupe 3).</p>
@@ -182,8 +182,8 @@ export function AdminPensionGroupsPanel() {
                     onCommit={(v) => updateGroupConfig(selected, { hatch_timer_max: v, hatch_timer_unit: selectedConfig?.hatch_timer_unit ?? pensionConfig.default_hatch_timer_unit })}
                     onClear={() => updateGroupConfig(selected, { hatch_timer_min: null, hatch_timer_max: null, hatch_timer_unit: null })}
                   />
-                  <div className="w-32 shrink-0">
-                    <label className="text-ink-muted-2 text-sm block mb-1">Unité</label>
+                  <label className="block w-32 shrink-0">
+                    <span className="text-ink-muted-2 text-sm block mb-1">Unité</span>
                     <select
                       value={selectedConfig?.hatch_timer_unit ?? pensionConfig.default_hatch_timer_unit}
                       disabled={selectedConfig?.hatch_timer_min == null}
@@ -193,7 +193,7 @@ export function AdminPensionGroupsPanel() {
                       <option value="hours">Heures</option>
                       <option value="minutes">Minutes</option>
                     </select>
-                  </div>
+                  </label>
                 </div>
               </div>
 

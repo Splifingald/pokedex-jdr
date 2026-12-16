@@ -284,7 +284,7 @@ function EffectCategory({ label, children }: { label: string; children: React.Re
   if (items.length === 0) return null
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-gm text-xs font-bold uppercase tracking-wide">{label}</span>
+      <span className="text-gm-ink text-xs font-bold uppercase tracking-wide">{label}</span>
       <div className="flex flex-col gap-1.5">{items}</div>
     </div>
   )
@@ -1887,7 +1887,7 @@ export function AdminAutoBattleAbilityRulesPanel() {
     <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-2xl">✨</span>
-        <h3 className="text-gm text-lg font-bold">Effets spéciaux des capacités</h3>
+        <h3 className="text-gm-ink text-lg font-bold">Effets spéciaux des capacités</h3>
       </div>
       <p className="text-ink-muted-2 text-sm mb-3">
         S'appliquent que la capacité soit choisie par un joueur ou configurée pour un opposant.

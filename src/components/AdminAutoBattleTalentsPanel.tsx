@@ -587,7 +587,7 @@ export function AdminAutoBattleTalentsPanel() {
     <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-1">
         <span className="text-2xl">🧬</span>
-        <h3 className="text-gm text-lg font-bold">Talents des pokémon</h3>
+        <h3 className="text-gm-ink text-lg font-bold">Talents des pokémon</h3>
       </div>
       <p className="text-ink-muted-2 text-xs mb-5">
         Effets passifs propres à une espèce, actifs dans tous les modes de combat et pour les deux camps

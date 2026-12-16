@@ -57,7 +57,7 @@ export function AdminCasinoPanel() {
     <div className="bg-cream border-[3px] border-gm rounded-[var(--radius-pixel)] shadow-[var(--shadow-pixel)] w-full p-6">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-2xl">🎰</span>
-        <h3 className="text-gm text-lg font-bold">Casino</h3>
+        <h3 className="text-gm-ink text-lg font-bold">Casino</h3>
       </div>
 
       <div className="flex flex-col gap-6">
@@ -65,8 +65,8 @@ export function AdminCasinoPanel() {
         <div>
           <p className="text-ink-muted-2 text-sm mb-2 font-bold">Économie des tickets</p>
           <div className="flex flex-col gap-3">
-            <div>
-              <label className="text-ink-muted-2 text-sm block mb-1">Tickets max en inventaire</label>
+            <label className="block">
+              <span className="text-ink-muted-2 text-sm block mb-1">Tickets max en inventaire</span>
               <NumberInput
                 min={1}
                 fallback={config.ticket_max}
@@ -74,10 +74,10 @@ export function AdminCasinoPanel() {
                 onCommit={(v) => updateConfig({ ticket_max: Math.max(1, v) })}
                 className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
               />
-            </div>
+            </label>
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Temps entre 2 tickets gratuits</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Temps entre 2 tickets gratuits</span>
                 <NumberInput
                   min={0}
                   fallback={config.ticket_regen_amount}
@@ -85,9 +85,9 @@ export function AdminCasinoPanel() {
                   onCommit={(v) => updateConfig({ ticket_regen_amount: Math.max(0, v) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Unité</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Unité</span>
                 <select
                   value={config.ticket_regen_unit}
                   onChange={(e) => updateConfig({ ticket_regen_unit: e.target.value as GiftTimerUnit })}
@@ -96,11 +96,11 @@ export function AdminCasinoPanel() {
                   <option value="hours">Heures</option>
                   <option value="minutes">Minutes</option>
                 </select>
-              </div>
+              </label>
             </div>
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Coût d'achat d'un ticket (₽)</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Coût d'achat d'un ticket (₽)</span>
                 <NumberInput
                   min={0}
                   fallback={config.ticket_buy_cost}
@@ -108,9 +108,9 @@ export function AdminCasinoPanel() {
                   onCommit={(v) => updateConfig({ ticket_buy_cost: Math.max(0, v) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Achats max / jour</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Achats max / jour</span>
                 <NumberInput
                   min={0}
                   fallback={config.ticket_daily_buy_cap}
@@ -118,7 +118,7 @@ export function AdminCasinoPanel() {
                   onCommit={(v) => updateConfig({ ticket_daily_buy_cap: Math.max(0, v) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
             <label className="flex items-center gap-2 text-sm text-ink-muted">
               <input
@@ -146,8 +146,8 @@ export function AdminCasinoPanel() {
           </label>
 
           <div className="flex flex-col gap-3">
-            <div>
-              <label className="text-ink-muted-2 text-sm block mb-1">Nom affiché</label>
+            <label className="block">
+              <span className="text-ink-muted-2 text-sm block mb-1">Nom affiché</span>
               <input
                 type="text"
                 value={slotsNom}
@@ -155,10 +155,10 @@ export function AdminCasinoPanel() {
                 onBlur={() => updateConfig({ slots_nom: slotsNom })}
                 className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
               />
-            </div>
+            </label>
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Icône (URL)</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Icône (URL)</span>
                 <input
                   type="text"
                   value={slotsIconUrl}
@@ -167,9 +167,9 @@ export function AdminCasinoPanel() {
                   placeholder="https://…"
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Bannière (URL)</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Bannière (URL)</span>
                 <input
                   type="text"
                   value={slotsBannerUrl}
@@ -178,7 +178,7 @@ export function AdminCasinoPanel() {
                   placeholder="https://…"
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
 
             <p className="text-ink-muted-2 text-sm mb-1">Valeurs des symboles (₽)</p>
@@ -194,6 +194,7 @@ export function AdminCasinoPanel() {
                 <div key={symbol} className="flex-1 flex flex-col items-center gap-1">
                   <img src={CASINO_ICON[symbol]} alt={symbol} className="w-8 h-8 object-contain pixelated" />
                   <NumberInput
+                    label={`Valeur ${symbol}`}
                     min={0}
                     fallback={config[key]}
                     value={config[key]}
@@ -221,6 +222,7 @@ export function AdminCasinoPanel() {
                     <div key={symbol} className="flex-1 flex flex-col items-center gap-1">
                       <img src={CASINO_ICON[symbol]} alt={symbol} className="w-8 h-8 object-contain pixelated" />
                       <NumberInput
+                        label={`Poids ${symbol}`}
                         min={0}
                         fallback={config[key]}
                         value={config[key]}
@@ -235,8 +237,8 @@ export function AdminCasinoPanel() {
             </div>
 
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Multiplicateur 2 identiques</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Multiplicateur 2 identiques</span>
                 <NumberInput
                   min={1}
                   fallback={config.slots_match2_multiplier}
@@ -244,9 +246,9 @@ export function AdminCasinoPanel() {
                   onCommit={(v) => updateConfig({ slots_match2_multiplier: Math.max(1, v) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Multiplicateur 3 identiques</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Multiplicateur 3 identiques</span>
                 <NumberInput
                   min={1}
                   fallback={config.slots_match3_multiplier}
@@ -254,7 +256,7 @@ export function AdminCasinoPanel() {
                   onCommit={(v) => updateConfig({ slots_match3_multiplier: Math.max(1, v) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
 
             <div className={`p-3 rounded ${PIXEL_BORDER_SM} bg-white/60 text-xs text-ink-muted-2 flex justify-between`}>
@@ -277,8 +279,8 @@ export function AdminCasinoPanel() {
           </label>
 
           <div className="flex flex-col gap-3">
-            <div>
-              <label className="text-ink-muted-2 text-sm block mb-1">Nom affiché</label>
+            <label className="block">
+              <span className="text-ink-muted-2 text-sm block mb-1">Nom affiché</span>
               <input
                 type="text"
                 value={diceNom}
@@ -286,10 +288,10 @@ export function AdminCasinoPanel() {
                 onBlur={() => updateConfig({ dice_nom: diceNom })}
                 className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
               />
-            </div>
+            </label>
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Icône (URL)</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Icône (URL)</span>
                 <input
                   type="text"
                   value={diceIconUrl}
@@ -298,9 +300,9 @@ export function AdminCasinoPanel() {
                   placeholder="https://…"
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Bannière (URL)</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Bannière (URL)</span>
                 <input
                   type="text"
                   value={diceBannerUrl}
@@ -309,12 +311,12 @@ export function AdminCasinoPanel() {
                   placeholder="https://…"
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
 
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Nom de l'adversaire</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Nom de l'adversaire</span>
                 <input
                   type="text"
                   value={diceOpponentName}
@@ -322,9 +324,9 @@ export function AdminCasinoPanel() {
                   onBlur={() => updateConfig({ dice_opponent_name: diceOpponentName })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Image de l'adversaire (URL)</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Image de l'adversaire (URL)</span>
                 <input
                   type="text"
                   value={diceOpponentImageUrl}
@@ -333,12 +335,12 @@ export function AdminCasinoPanel() {
                   placeholder="https://…"
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
 
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Manches max</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Manches max</span>
                 <NumberInput
                   min={1}
                   fallback={config.dice_max_rounds}
@@ -346,9 +348,9 @@ export function AdminCasinoPanel() {
                   onCommit={(v) => updateConfig({ dice_max_rounds: Math.max(1, v) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Gain initial (₽)</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Gain initial (₽)</span>
                 <NumberInput
                   min={0}
                   fallback={config.dice_initial_gain}
@@ -356,11 +358,11 @@ export function AdminCasinoPanel() {
                   onCommit={(v) => updateConfig({ dice_initial_gain: Math.max(0, v) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
             <div className="flex gap-3">
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Cible IA min</label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Cible IA min</span>
                 <NumberInput
                   min={2}
                   fallback={config.dice_ai_target_min}
@@ -368,9 +370,9 @@ export function AdminCasinoPanel() {
                   onCommit={(v) => updateConfig({ dice_ai_target_min: Math.min(v, config.dice_ai_target_max) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
-              <div className="flex-1">
-                <label className="text-ink-muted-2 text-sm block mb-1">Cible IA max</label>
+              </label>
+              <label className="block flex-1">
+                <span className="text-ink-muted-2 text-sm block mb-1">Cible IA max</span>
                 <NumberInput
                   min={2}
                   fallback={config.dice_ai_target_max}
@@ -378,7 +380,7 @@ export function AdminCasinoPanel() {
                   onCommit={(v) => updateConfig({ dice_ai_target_max: Math.max(v, config.dice_ai_target_min) })}
                   className="w-full bg-white border-2 border-ink rounded px-3 py-2 text-ink text-sm outline-none"
                 />
-              </div>
+              </label>
             </div>
 
             <div className={`p-3 rounded ${PIXEL_BORDER_SM} bg-white/60 text-xs text-ink-muted-2 flex flex-col gap-1`}>
