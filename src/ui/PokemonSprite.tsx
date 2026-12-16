@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import iconSheet from '@/assets/pokemon-icons.png'
 import { ICON_COLS, ICON_H, ICON_W, iconIndex, nationalDex } from '@/lib/sprites'
 import { cx } from './cx'
@@ -15,6 +16,8 @@ export function PokemonSprite({
   className,
   alt,
   animated = true,
+  fill,
+  fallback,
 }: {
   pokemon: SpriteSubject | null | undefined
   size?: number
@@ -25,11 +28,16 @@ export function PokemonSprite({
   alt?: string
   /** `false` : l'image du Pokédex même si un sprite animé existe (sa propre illustration). */
   animated?: boolean
+  /** Remplit la boîte du parent (100 % × 100 %) au lieu d'une taille fixe. */
+  fill?: boolean
+  /** Ce qui s'affiche quand aucune image n'existe (sinon « ? »). */
+  fallback?: ReactNode
 }) {
   const { url, remote, onLoad, onError } = useSpriteSource(pokemon, { animated, shiny })
 
-  const box = { width: size, height: size }
+  const box = fill ? { width: '100%', height: '100%' } : { width: size, height: size }
   if (!url) {
+    if (fallback !== undefined) return <>{fallback}</>
     return (
       <span
         role={alt ? 'img' : undefined}
@@ -38,7 +46,7 @@ export function PokemonSprite({
         style={box}
         className={cx('inline-flex items-center justify-center text-ink/40 font-bold shrink-0', className)}
       >
-        <span style={{ fontSize: size * 0.45 }}>?</span>
+        <span style={{ fontSize: fill ? '2rem' : size * 0.45 }}>?</span>
       </span>
     )
   }
@@ -46,8 +54,8 @@ export function PokemonSprite({
     <img
       src={url}
       alt={alt ?? ''}
-      width={size}
-      height={size}
+      width={fill ? undefined : size}
+      height={fill ? undefined : size}
       loading="lazy"
       decoding="async"
       draggable={false}

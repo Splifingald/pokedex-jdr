@@ -33,7 +33,7 @@ dans [`UI-GUIDELINES.md`](UI-GUIDELINES.md).
 | 1 | Fondations | Règles d'interface, jetons et couches, plancher de texte, Prettier / Vitest / Playwright + axe (Supabase simulé), `/kitchen-sink`, interrupteurs à trois états | ✅ |
 | 2 | Kit de composants | `src/ui/` : dialogues accessibles, boutons, champs, puces, feuilles, toasts, sprites animés et icônes | ✅ |
 | 3 | Navigation | Routes, coquille joueur (barre du haut, 5 onglets), nouvel accueil | ✅ |
-| 4 | Écrans | Pokédex, Mes Pokémon, fiche Pokémon, Sac, Carte | 🟡 Pokédex et Mes Pokémon faits |
+| 4 | Écrans | Pokédex, Mes Pokémon, fiche Pokémon, Sac, Carte | ✅ |
 | 5 | Activités | Chaque activité devient une page au même gabarit |⏳ |
 | 6 | Espace MJ | `/mj` : rail groupé, panneaux d'admin, outils de séance |⏳ |
 | 7 | Finitions | Niveaux d'animation, titres de page et focus, icônes, axe vert |⏳ |

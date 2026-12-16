@@ -1,4 +1,5 @@
 import type { PlayerPokemon, Pokemon } from '../types'
+import { PokemonSprite } from '@/ui'
 import { ownedPokemonName } from '../types'
 import { TypeBadge } from './TypeBadge'
 import { HpGauge } from './HpGauge'
@@ -38,14 +39,15 @@ export function PokemonOwnedCard({ playerPokemon, pokemon, variant, showPcBadge 
   const badgeSrc = isKo ? STATUS_ICON.ko : statusInfo.iconSrc
   const badgeTitle = isKo ? 'K.O.' : statusInfo.label
 
-  const sprite = pokemon?.image_miniature ? (
-    <img
-      src={pokemon.image_miniature}
+  // Le sprite animé de Pokédice (puis Showdown, puis l'image du Pokédex)
+  const sprite = (
+    <PokemonSprite
+      pokemon={pokemon}
+      fill
       alt={playerPokemon.pokemon_nom}
-      className={`pixelated w-full h-full object-contain ${isKo ? 'grayscale opacity-50' : ''}`}
+      className={isKo ? 'grayscale opacity-50' : ''}
+      fallback={<span className="text-ink-muted-2 text-3xl">?</span>}
     />
-  ) : (
-    <span className="text-ink-muted-2 text-3xl">?</span>
   )
 
   if (variant === 'list') {

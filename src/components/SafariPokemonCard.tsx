@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { PokemonSprite } from '@/ui'
 import type { SafariSessionPokemon, SafariGaugeArea, Pokemon, Player } from '../types'
 import { SafariGaugeIndicator } from './SafariGaugeIndicator'
 import { resolveGaugeArea } from '../lib/safari'
@@ -82,22 +83,15 @@ export function SafariPokemonCard({ sessionPokemon, pokemon, areas, capturedByPl
 
       <div className={`${spriteSize} flex items-center justify-center transition-all duration-300`}>
         {sessionPokemon.status === 'fled' ? (
-          pokemon?.image_miniature ? (
-            <img
-              src={pokemon.image_miniature}
-              alt=""
-              className="pixelated w-full h-full object-contain brightness-0"
-            />
-          ) : (
-            <span className="text-5xl">👤</span>
-          )
-        ) : pokemon?.image_miniature ? (
+          <PokemonSprite pokemon={pokemon} fill className="brightness-0" fallback={<span className="text-5xl">👤</span>} />
+        ) : pokemon ? (
           <div className="w-full h-full flex items-center justify-center" style={jumping ? { animation: 'jump-pop 0.6s ease-out 1' } : undefined}>
             <div className="w-full h-full flex items-center justify-center" style={{ animation: `idle-bob ${bobDuration}s ease-in-out ${bobDelay}s infinite` }}>
-              <img
-                src={pokemon.image_miniature}
+              <PokemonSprite
+                pokemon={pokemon}
+                fill
                 alt={sessionPokemon.pokemon_nom}
-                className="pixelated w-full h-full object-contain [filter:drop-shadow(1px_2px_1px_rgba(0,0,0,0.3))]"
+                className="[filter:drop-shadow(1px_2px_1px_rgba(0,0,0,0.3))]"
               />
             </div>
           </div>

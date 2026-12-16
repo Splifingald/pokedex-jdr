@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { PokemonSprite } from '@/ui'
 import type { Pokemon } from '../types'
 import { BUTTON_STYLE } from '../lib/buttonStyles'
 import { ConfettiRain, ConfettiBurst, Sparkles } from './ConfettiEffects'
@@ -51,18 +52,14 @@ export function EvolutionPopup({ fromSpecies, toSpecies, fromDisplayName, toDisp
         {isRevealed && <ConfettiBurst />}
         {isSparkling && <Sparkles />}
 
-        {sprite?.image_miniature ? (
-          <img
-            src={sprite.image_miniature}
-            alt=""
-            className={`relative pixelated w-full h-full object-contain transition-[filter] duration-300 ${
-              isFlashing ? 'animate-[evolution-flash_0.3s_steps(1)_infinite]' : ''
-            } ${phase === 'enter' ? 'animate-[celebrate-pop_0.3s_ease-out]' : ''}`}
-            style={!isFlashing ? { filter: 'drop-shadow(2px 4px 2px rgba(0,0,0,0.3))' } : undefined}
-          />
-        ) : (
-          <span className="text-cream text-4xl">?</span>
-        )}
+        <PokemonSprite
+          pokemon={sprite}
+          fill
+          className={`relative transition-[filter] duration-300 ${
+            isFlashing ? 'animate-[evolution-flash_0.3s_steps(1)_infinite]' : '[filter:drop-shadow(2px_4px_2px_rgba(0,0,0,0.3))]'
+          } ${phase === 'enter' ? 'animate-[celebrate-pop_0.3s_ease-out]' : ''}`}
+          fallback={<span className="text-cream text-4xl">?</span>}
+        />
       </div>
 
       {isRevealed && (

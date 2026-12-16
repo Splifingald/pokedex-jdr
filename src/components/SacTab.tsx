@@ -5,7 +5,7 @@ import { usePlayerItems } from '../hooks/usePlayerItems'
 import { ItemSearchInput } from './ItemSearchInput'
 import { ItemPopup } from './ItemPopup'
 import { NumberInput } from './NumberInput'
-import { Chip } from './Chip'
+import { EmptyState, FilterChips } from '@/ui'
 import { flyCoin } from '../lib/flyCoin'
 import { PokedollarIcon } from './PokedollarIcon'
 import { useToast } from '../context/ToastContext'
@@ -44,11 +44,12 @@ function PokedollarRow({ player, itemsByName, playerItems }: Pick<Props, 'player
       <div className="w-10 h-10 shrink-0 flex items-center justify-center">
         <PokedollarIcon imageUrl={pokedollarItem?.image_url} className="w-full h-full" fallbackClassName="text-2xl" />
       </div>
-      <span className="text-ink font-bold flex-1 min-w-0 truncate">Pokédollars</span>
-      <div className="flex items-center gap-2">
+      <span className="hidden sm:block text-ink font-bold flex-1 min-w-0 truncate">Pokédollars</span>
+      <div className="flex items-center gap-2 flex-1 sm:flex-none min-w-0">
         <button
           onClick={() => changePokedollars(pokedollars - 1)}
-          className={`w-8 h-8 rounded-md font-bold ${BUTTON_STYLE.gray}`}
+          aria-label="Retirer 1 Pokédollar"
+          className={`w-11 h-11 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
         >
           −
         </button>
@@ -56,11 +57,13 @@ function PokedollarRow({ player, itemsByName, playerItems }: Pick<Props, 'player
           min={0}
           value={pokedollars}
           onCommit={changePokedollars}
-          className="w-16 text-center bg-white border-2 border-ink rounded-md py-1 text-ink"
+          label="Pokédollars"
+          className="flex-1 sm:flex-none sm:w-24 min-w-0 min-h-[44px] text-center bg-white border-2 border-ink rounded-md py-1 text-ink"
         />
         <button
           onClick={() => changePokedollars(pokedollars + 1)}
-          className={`w-8 h-8 rounded-md font-bold ${BUTTON_STYLE.gray}`}
+          aria-label="Ajouter 1 Pokédollar"
+          className={`w-11 h-11 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
         >
           +
         </button>
@@ -137,8 +140,12 @@ export function SacTab({ player, items, itemsByName, playerItems }: Props) {
     })
   }
 
+  const categoryCount = (c: string) =>
+    c === 'Tous' ? ownedItems.length : ownedItems.filter((r) => itemsByName.get(r.item_nom)?.type === c).length
+
   return (
     <div className="flex-1 overflow-y-auto p-4">
+      <div className="max-w-5xl mx-auto">
       <div className="max-w-md mb-3.5">
         <ItemSearchInput options={items} ownedQty={ownedQty} onSelect={handleSelectItem} />
       </div>
@@ -146,26 +153,32 @@ export function SacTab({ player, items, itemsByName, playerItems }: Props) {
       <PokedollarRow player={player} itemsByName={itemsByName} playerItems={playerItems} />
 
       {categories.length > 1 && (
-        <div className="flex gap-1.5 flex-wrap mb-3.5">
-          {categories.map((c) => (
-            <Chip key={c} label={c} active={category === c} onClick={() => setCategory(c)} />
-          ))}
-        </div>
+        <FilterChips
+          className="mb-3.5"
+          label="Catégorie"
+          value={category}
+          onChange={setCategory}
+          options={categories.map((c) => ({ value: c, label: c, count: categoryCount(c) }))}
+        />
       )}
 
       {filteredItems.length === 0 ? (
-        <p className="text-tabbar-inactive text-sm text-center mt-8">
-          {ownedItems.length === 0 ? 'Ton sac est vide.' : 'Aucun objet dans cette catégorie.'}
-        </p>
+        <div className="mt-6">
+          <EmptyState tone="dark" title={ownedItems.length === 0 ? 'Ton sac est vide' : 'Rien dans cette catégorie'}>
+            {ownedItems.length === 0
+              ? 'Ajoute les objets que tu ramasses en jeu avec le champ ci-dessus.'
+              : 'Choisis une autre catégorie.'}
+          </EmptyState>
+        </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-2.5">
+        <ul className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-2.5">
           {filteredItems.map((row) => {
             const item = itemsByName.get(row.item_nom)
             return (
-              <div key={row.id} className={`${PANEL} flex items-center gap-2.5 p-2`}>
+              <li key={row.id} className={`${PANEL} flex items-center gap-2 p-2`}>
                 <button
                   onClick={() => setSelectedId(row.id)}
-                  className="flex items-center gap-2.5 flex-1 min-w-0 text-left"
+                  className="flex items-center gap-2.5 flex-1 min-w-0 min-h-[44px] text-left"
                 >
                   <div className="w-9 h-9 shrink-0 rounded-md border-2 border-ink bg-cream-secondary flex items-center justify-center overflow-hidden">
                     {item?.image_url ? (
@@ -174,7 +187,7 @@ export function SacTab({ player, items, itemsByName, playerItems }: Props) {
                       <span className="text-xl">{item ? '🎒' : '❓'}</span>
                     )}
                   </div>
-                  <span className="text-ink text-sm flex-1 truncate">{row.item_nom}</span>
+                  <span className="text-ink text-base flex-1 truncate">{row.item_nom}</span>
                 </button>
                 <button
                   onClick={() => {
@@ -182,26 +195,31 @@ export function SacTab({ player, items, itemsByName, playerItems }: Props) {
                     setQuantity(row, total)
                     logInventoryChange(row.item_nom, total - row.quantity, total, 'le Sac')
                   }}
-                  className={`w-7 h-7 rounded-md font-bold text-sm shrink-0 ${BUTTON_STYLE.gray}`}
+                  aria-label={`Retirer 1 ${row.item_nom}`}
+                  className={`w-11 h-11 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
                 >
                   −
                 </button>
-                <span className="min-w-6 text-center text-ink text-sm font-bold shrink-0">{row.quantity}</span>
+                <span className="min-w-8 text-center text-ink text-base font-bold shrink-0 tabular-nums" aria-label={`${row.quantity} ${row.item_nom}`}>
+                  {row.quantity}
+                </span>
                 <button
                   onClick={() => {
                     const total = row.quantity + 1
                     setQuantity(row, total)
                     logInventoryChange(row.item_nom, total - row.quantity, total, 'le Sac')
                   }}
-                  className={`w-7 h-7 rounded-md font-bold text-sm shrink-0 ${BUTTON_STYLE.gray}`}
+                  aria-label={`Ajouter 1 ${row.item_nom}`}
+                  className={`w-11 h-11 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
                 >
                   +
                 </button>
-              </div>
+              </li>
             )
           })}
-        </div>
+        </ul>
       )}
+      </div>
 
       {selectedRow && (
         <ItemPopup

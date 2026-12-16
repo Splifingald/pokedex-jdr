@@ -1,4 +1,5 @@
 import type { Encounter, Pokemon } from '../types'
+import { PokemonIcon } from '@/ui'
 import type { QuickPickHighlight } from '../lib/encounterQuickPick'
 
 interface Props {
@@ -19,12 +20,8 @@ export function EncounterRow({ row, pokemon, highlight = null, onSelect }: Props
       className={`${bg} border-b border-rule last:border-b-0 ${clickable ? 'cursor-pointer hover:brightness-95' : ''}`}
     >
       <td className="py-1 pr-2 w-12">
-        {pokemon?.image_miniature ? (
-          <img
-            src={pokemon.image_miniature}
-            alt={row.pokemon_nom}
-            className="pixelated w-[47px] h-[47px] object-contain"
-          />
+        {pokemon ? (
+          <PokemonIcon pokemon={pokemon} scale={1.25} alt={row.pokemon_nom} />
         ) : (
           <span className="w-[47px] h-[47px] rounded border border-ink/30 flex items-center justify-center text-ink-muted-2 text-xs">
             ?

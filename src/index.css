@@ -7,12 +7,17 @@
   --color-cream-button: #e0d8bd;
   --color-ink: #201c14;
   --color-ink-muted: #5c5540;
-  --color-ink-muted-2: #8a8362;
+  --color-ink-muted-2: #6e6849; /* 4,7:1 sur la crème (était #8a8362, 3,2:1) */
   --color-shell: #dc0a2d;
   --color-hp-green: #4caf6b;
   --color-hp-orange: #e8933d;
   --color-hp-red: #d64545;
   --color-xp-blue: #4a7fd6;
+  /* Les mêmes couleurs, assombries pour du TEXTE sur la crème (4,5:1 au moins) ; les autres restent pour les jauges. */
+  --color-hp-green-ink: #2c7343;
+  --color-hp-orange-ink: #9a5512;
+  --color-hp-red-ink: #a8322f;
+  --color-xp-blue-ink: #2f5fb0;
   /* Accent de SÉLECTION (contour du jeton actif, pastille de l'ordre du tour,
      couleur retenue dans une palette…). Volontairement bleu et non rouge : le
      rouge reste réservé au négatif (retirer, réinitialiser, camp ennemi). */

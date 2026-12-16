@@ -47,6 +47,17 @@ test.describe('coquille du joueur', () => {
     await expect(page.getByRole('region', { name: 'Équipe' })).toBeVisible()
     await expect(page.getByRole('region', { name: 'PC' })).toBeVisible()
     await page.screenshot({ path: `e2e/.shots/pokemon-${info.project.name}.png` })
+
+    // La fiche d'un Pokémon de l'équipe : l'action principale reste visible sans faire défiler
+    await page.getByRole('region', { name: 'Équipe' }).getByRole('button').first().click()
+    await expect(page).toHaveURL(/\/pokemon\/\d+$/)
+    const sheet = page.getByRole('dialog')
+    await expect(sheet.getByRole('button', { name: 'Mettre au PC' })).toBeInViewport()
+    await page.waitForTimeout(400)
+    await page.screenshot({ path: `e2e/.shots/pokemon-sheet-${info.project.name}.png` })
+    expect(await seriousAxe(page)).toEqual([])
+    await page.keyboard.press('Escape')
+    await expect(page).toHaveURL(/\/pokemon$/)
   })
 
   test("l'espace MJ est fermé aux joueurs et s'ouvre pour le MJ", async ({ page }, info) => {
@@ -55,5 +66,20 @@ test.describe('coquille du joueur', () => {
     await openAs(page, '/mj/joueurs', { gm: true })
     await expect(page.getByText('Espace MJ').first()).toBeVisible()
     await page.screenshot({ path: `e2e/.shots/mj-${info.project.name}.png` })
+  })
+})
+
+test.describe('Sac et Carte', () => {
+  test('le Sac se lit et se règle au doigt', async ({ page }, info) => {
+    await openAs(page, '/sac')
+    await expect(page.getByRole('button', { name: 'Ajouter 1 Pokédollar' })).toBeVisible()
+    await page.screenshot({ path: `e2e/.shots/sac-${info.project.name}.png` })
+    expect(await seriousAxe(page)).toEqual([])
+  })
+
+  test('la Carte sans image explique quoi faire', async ({ page }) => {
+    await openAs(page, '/carte')
+    await expect(page.getByText('Pas encore de carte')).toBeVisible()
+    expect(await seriousAxe(page)).toEqual([])
   })
 })

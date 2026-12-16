@@ -57,11 +57,7 @@ export function TeamTab({ player, pokemonList, discovered, isAdmin, pokemonByNam
   const [localId, setLocalId] = useState<number | null>(null)
   const shownId = routed ? openId : localId
   const openCard = (id: number) => (routed ? navigate(`/pokemon/${id}`) : setLocalId(id))
-  const closeCard = (afterDelete = false) => {
-    if (!routed) setLocalId(null)
-    else if (afterDelete) navigate('/pokemon', { replace: true })
-    else goBack('/pokemon')
-  }
+  const closeCard = () => (routed ? goBack('/pokemon') : setLocalId(null))
 
   const addableOptions = useMemo(
     () => pokemonList.filter((p) => isAdmin || discovered.has(p.nom)),
@@ -150,8 +146,8 @@ export function TeamTab({ player, pokemonList, discovered, isAdmin, pokemonByNam
 
   const handleDeleteOwned = async (id: number) => {
     const pp = roster.find((r) => r.id === id)
+    // La fiche se ferme d'elle-même après la confirmation (PokemonDetailSheet)
     await deleteOwnedPokemon(id)
-    closeCard(true)
     showToast(`${pp ? ownedPokemonName(pp) : 'Pokémon'} supprimé.`)
   }
 

@@ -15,11 +15,9 @@ import { XpGauge } from './XpGauge'
 import { NumberInput } from './NumberInput'
 import { ImageLightbox } from './ImageLightbox'
 import { AudioDescriptionPlayer } from './AudioDescriptionPlayer'
-import { ConfirmPopup } from './ConfirmPopup'
 import { AbilityReferencePopup } from './campaign/AbilityReferencePopup'
 import { EyeOffIcon } from './icons/EyeOffIcon'
 import { PixelIcon } from './icons/PixelIcon'
-import { CloseIcon } from './icons/CloseIcon'
 import { TrashIcon } from './icons/TrashIcon'
 import { STAT_ICON, PC_ICON, GIFT_ICON } from '../lib/icons'
 import { usePokemonHp, usePokemonStatus } from '../hooks/usePokemonVitals'
@@ -40,6 +38,8 @@ import { PIXEL_BORDER_SM } from '../lib/panelStyles'
 import { logHistoryEvent } from '../lib/historyLog'
 import { EvolutionPopup } from './EvolutionPopup'
 import { useToast } from '../context/ToastContext'
+import { Button, IconButton, PokemonSprite, Tag, useConfirm } from '@/ui'
+import { CloseIcon } from './icons/CloseIcon'
 import type { StatusId } from '../lib/status'
 
 export type DetailContext = 'home' | 'pokemon' | 'pokedex'
@@ -299,21 +299,24 @@ function OwnedVitals({
     <div className="mb-3">
       <div className="flex items-center gap-3 mb-2">
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-ink-muted-2 text-xs">PV</span>
+          <span className="text-ink-muted-2 text-xs" aria-hidden>PV</span>
           <button
             {...decrementHold}
-            className={`w-6 h-6 rounded ${PIXEL_BORDER_SM} bg-cream-button text-ink hover:brightness-105`}
+            aria-label="Retirer 1 PV"
+            className={`w-9 h-9 rounded ${PIXEL_BORDER_SM} bg-cream-button text-ink hover:brightness-105`}
           >
             −
           </button>
           <NumberInput
             value={hp}
             onCommit={handleSetHp}
+            label="Points de vie"
             className="w-14 bg-white border-2 border-ink rounded px-1 py-0.5 text-ink text-sm text-center outline-none"
           />
           <button
             {...incrementHold}
-            className={`w-6 h-6 rounded ${PIXEL_BORDER_SM} bg-cream-button text-ink hover:brightness-105`}
+            aria-label="Ajouter 1 PV"
+            className={`w-9 h-9 rounded ${PIXEL_BORDER_SM} bg-cream-button text-ink hover:brightness-105`}
           >
             +
           </button>
@@ -352,7 +355,8 @@ function OwnedVitals({
             <button
               disabled={playerPokemon.in_daycare}
               onClick={() => handleXpChange(Math.max(0, displayXp - 1))}
-              className={`w-6 h-6 rounded ${PIXEL_BORDER_SM} bg-cream-button text-ink hover:brightness-105 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100`}
+              aria-label="Retirer 1 point d'expérience"
+              className={`w-9 h-9 rounded ${PIXEL_BORDER_SM} bg-cream-button text-ink hover:brightness-105 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100`}
             >
               −
             </button>
@@ -360,12 +364,14 @@ function OwnedVitals({
               value={displayXp}
               disabled={playerPokemon.in_daycare}
               onCommit={(v) => handleXpChange(Math.max(0, v))}
-              className="w-16 bg-white border-2 border-ink rounded px-1 py-0.5 text-xp-blue font-bold text-sm text-center outline-none"
+              label="Expérience"
+              className="w-16 bg-white border-2 border-ink rounded px-1 py-0.5 text-xp-blue-ink font-bold text-sm text-center outline-none"
             />
             <button
               disabled={playerPokemon.in_daycare}
               onClick={() => handleXpChange(displayXp + 1)}
-              className={`w-6 h-6 rounded ${PIXEL_BORDER_SM} bg-cream-button text-ink hover:brightness-105 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100`}
+              aria-label="Ajouter 1 point d'expérience"
+              className={`w-9 h-9 rounded ${PIXEL_BORDER_SM} bg-cream-button text-ink hover:brightness-105 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100`}
             >
               +
             </button>
@@ -466,7 +472,19 @@ export function PokemonDetailSheet({
   onDiscover,
 }: Props) {
   const [lightboxOpen, setLightboxOpen] = useState(false)
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+  const confirm = useConfirm()
+  const askDelete = async () => {
+    if (!playerPokemon) return
+    const yes = await confirm({
+      title: `Supprimer ${nom} ?`,
+      message: `${nom} sera définitivement retiré de ton roster.`,
+      confirmLabel: 'Supprimer',
+      danger: true,
+    })
+    if (!yes) return
+    onDelete?.(playerPokemon.id)
+    onClose()
+  }
   const [abilitiesOpen, setAbilitiesOpen] = useState(context === 'home')
   const [viewingAbility, setViewingAbility] = useState<Attack | null>(null)
   const nextGiftInputRef = useRef<HTMLInputElement>(null)
@@ -522,42 +540,43 @@ export function PokemonDetailSheet({
       <div className="p-4">
         {/* En-tête */}
         <div className="flex items-center gap-3.5 mb-3">
-          <button
-            onClick={() => pokemon?.image_miniature && setLightboxOpen(true)}
-            className={`w-[76px] h-[76px] shrink-0 rounded-lg ${PIXEL_BORDER_SM} bg-cream-secondary flex items-center justify-center overflow-hidden ${pokemon?.image_miniature ? 'cursor-zoom-in' : 'cursor-default'}`}
-          >
-            {pokemon?.image_miniature ? (
-              <img src={pokemon.image_miniature} alt={nom} className="pixelated max-w-full max-h-full object-contain" />
-            ) : (
-              <span className="text-ink-muted-2 text-3xl">?</span>
-            )}
-          </button>
+          {/* Le sprite animé ; un appui ouvre l'illustration du Pokédex en grand quand il y en a une */}
+          {pokemon?.image_miniature ? (
+            <button
+              onClick={() => setLightboxOpen(true)}
+              aria-label={`Voir l'illustration de ${nom}`}
+              className={`w-[104px] h-[104px] shrink-0 rounded-[var(--radius-pixel)] ${PIXEL_BORDER_SM} bg-cream-secondary flex items-center justify-center overflow-hidden cursor-zoom-in`}
+            >
+              <PokemonSprite pokemon={pokemon} size={96} />
+            </button>
+          ) : (
+            <span
+              className={`w-[104px] h-[104px] shrink-0 rounded-[var(--radius-pixel)] ${PIXEL_BORDER_SM} bg-cream-secondary flex items-center justify-center overflow-hidden`}
+            >
+              <PokemonSprite pokemon={pokemon} size={96} />
+            </span>
+          )}
 
           <div className="flex-1 min-w-0">
-            <p className="text-xs text-ink-muted-2">
-              #{numero}
-              {isAdmin && pokemon?.cache && (
-                <span className="ml-2 text-xs bg-purple-200 text-purple-900 border border-purple-700 rounded px-1.5 py-0.5">CACHÉ</span>
-              )}
+            <p className="text-xs text-ink-muted flex items-center gap-2">
+              n° {numero}
+              {isAdmin && pokemon?.cache && <Tag tone="gm">Caché</Tag>}
             </p>
             {isOwnedContext && playerPokemon && onRename ? (
               <EditableName
                 value={nom}
                 onCommit={(v) => onRename(playerPokemon.id, v || null)}
-                className="text-[22px] leading-tight text-ink"
+                className="text-2xl leading-tight text-ink"
               />
             ) : (
-              <h2 className="text-[22px] leading-tight text-ink truncate">{nom}</h2>
+              <h2 className="text-2xl leading-tight text-ink truncate">{nom}</h2>
             )}
             {pokemon && <TypeBadge type={pokemon.type} small />}
           </div>
 
-          <button
-            onClick={onClose}
-            className={`w-8 h-8 shrink-0 rounded-md ${PIXEL_BORDER_SM} bg-cream-button text-ink text-sm`}
-          >
-            <CloseIcon className="w-4 h-4 mx-auto" />
-          </button>
+          <IconButton label="Fermer" tone="ghost" onClick={onClose} className="self-start">
+            <CloseIcon className="w-5 h-5" />
+          </IconButton>
         </div>
 
         {displayBar}
@@ -616,7 +635,7 @@ export function PokemonDetailSheet({
                 </span>
                 <div className="flex-1">
                   {pokemon.nom_talent && (
-                    <p className="text-hp-orange text-sm font-bold">{pokemon.nom_talent}</p>
+                    <p className="text-hp-orange-ink text-sm font-bold">{pokemon.nom_talent}</p>
                   )}
                   {pokemon.description_talent && (
                     <p className="text-ink-muted text-sm mt-0.5">{pokemon.description_talent}</p>
@@ -734,46 +753,41 @@ export function PokemonDetailSheet({
           )
         )}
 
-        {/* Pied de fiche — action contextuelle */}
-        <div className="mt-4 mb-1">
+        {/* Pied de fiche — l'action contextuelle, épinglée en bas de la feuille. Les enveloppes sont en `contents`
+            pour que la zone collante soit toute la fiche, pas seulement le pied. */}
+        <div className="contents">
           {isOwnedContext && playerPokemon && (
-            <div className="flex gap-2">
+            <div className="sticky bottom-0 z-10 mt-4 -mx-4 px-4 py-3 bg-cream border-t-2 border-rule flex gap-2 items-start">
               {!isNpc && playerPokemon.in_daycare ? (
-                <div className="flex-1 py-2.5 rounded-lg text-sm font-bold text-center bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a]">
-                  🏡 En pension — récupérez-le depuis la Pension Pokémon
-                </div>
+                <p className="flex-1 min-h-[48px] flex items-center justify-center text-center text-sm font-bold text-ink-muted bg-cream-secondary border-2 border-rule rounded-[var(--radius-pixel)] px-2">
+                  En pension : récupère-le depuis la Pension Pokémon
+                </p>
               ) : !isNpc && (
                 playerPokemon.in_team ? (
-                  <button
+                  <Button
+                    variant="blue"
+                    block
+                    icon={<PixelIcon src={PC_ICON} size={16} colored />}
                     onClick={() => onToggleInTeam?.(playerPokemon.id, false)}
-                    className={`flex-1 py-2.5 rounded-lg text-sm font-bold inline-flex items-center justify-center gap-1.5 ${BUTTON_STYLE.blue}`}
                   >
-                    <PixelIcon src={PC_ICON} size={16} colored /> Mettre au PC
-                  </button>
-                ) : !teamFull ? (
-                  <button
-                    onClick={() => onToggleInTeam?.(playerPokemon.id, true)}
-                    className={`flex-1 py-2.5 rounded-lg text-sm font-bold ${BUTTON_STYLE.green}`}
-                  >
-                    ⚔️ Ajouter à l'équipe
-                  </button>
+                    Mettre au PC
+                  </Button>
                 ) : (
-                  <button
-                    disabled
-                    className="flex-1 py-2.5 rounded-lg text-sm font-bold bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed"
+                  <Button
+                    variant="success"
+                    block
+                    disabled={teamFull}
+                    reason={teamFull ? 'Équipe pleine : mets d’abord un Pokémon au PC' : undefined}
+                    onClick={() => onToggleInTeam?.(playerPokemon.id, true)}
                   >
-                    Équipe pleine
-                  </button>
+                    Ajouter à l'équipe
+                  </Button>
                 )
               )}
               {onDelete && (
-                <button
-                  onClick={() => setShowDeleteConfirm(true)}
-                  title="Supprimer ce pokémon"
-                  className={`px-3.5 py-2.5 rounded-lg text-sm ${BUTTON_STYLE.gray}`}
-                >
-                  <TrashIcon className="w-4 h-4" />
-                </button>
+                <IconButton label={`Supprimer ${nom}`} onClick={askDelete}>
+                  <TrashIcon className="w-5 h-5" />
+                </IconButton>
               )}
             </div>
           )}
@@ -809,34 +823,34 @@ export function PokemonDetailSheet({
           )}
 
           {context === 'pokedex' && (isDiscovered || isAdmin) && (
-            <div className="flex flex-col gap-2">
+            <div className="contents">
               {isDiscovered && ownedCount > 0 && (
-                <p className="text-center text-xs text-[#5c8f6a]">✓ Déjà dans ton roster ({ownedCount})</p>
+                <p className="mt-4 text-center text-xs text-grass-ink">✓ Déjà dans ton roster ({ownedCount})</p>
               )}
-              {isDiscovered && onAddToRoster && (
-                <button
-                  onClick={onAddToRoster}
-                  className={`w-full py-2.5 rounded-lg text-sm font-bold ${BUTTON_STYLE.blue}`}
-                >
-                  + {teamFull ? 'Ajouter à mon PC' : 'Ajouter à mon équipe'}
-                </button>
+              {((isDiscovered && onAddToRoster) || (isAdmin && !isDiscovered && onDiscover)) && (
+                <div className="sticky bottom-0 z-10 mt-2 -mx-4 px-4 py-3 bg-cream border-t-2 border-rule flex flex-col gap-2">
+                  {isDiscovered && onAddToRoster && (
+                    <Button variant="blue" block onClick={onAddToRoster}>
+                      + {teamFull ? 'Ajouter à mon PC' : 'Ajouter à mon équipe'}
+                    </Button>
+                  )}
+                  {isAdmin && !isDiscovered && onDiscover && (
+                    <Button variant="success" block onClick={onDiscover}>
+                      ✓ Marquer comme découvert (MJ)
+                    </Button>
+                  )}
+                </div>
               )}
               {isDiscovered && !isAdmin && onUndiscover && (
-                <button
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="mt-2"
+                  icon={<EyeOffIcon className="w-4 h-4" />}
                   onClick={onUndiscover}
-                  className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs ${BUTTON_STYLE.gray}`}
                 >
-                  <EyeOffIcon className="w-3.5 h-3.5" />
                   Marquer comme non découvert
-                </button>
-              )}
-              {isAdmin && !isDiscovered && onDiscover && (
-                <button
-                  onClick={onDiscover}
-                  className={`w-full py-2.5 rounded-lg text-sm font-bold ${BUTTON_STYLE.green}`}
-                >
-                  ✓ Marquer comme découvert
-                </button>
+                </Button>
               )}
             </div>
           )}
@@ -878,16 +892,7 @@ export function PokemonDetailSheet({
         />
       )}
 
-      {showDeleteConfirm && playerPokemon && (
-        <ConfirmPopup
-          title="Supprimer ce pokémon ?"
-          message={`${nom} sera définitivement retiré de ton roster.`}
-          confirmLabel="Supprimer"
-          danger
-          onConfirm={() => { onDelete?.(playerPokemon.id); setShowDeleteConfirm(false); onClose() }}
-          onCancel={() => setShowDeleteConfirm(false)}
-        />
-      )}
+
     </SheetShell>
   )
 }

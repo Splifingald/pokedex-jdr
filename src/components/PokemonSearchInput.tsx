@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { PokemonIcon } from '@/ui'
 import type { Pokemon } from '../types'
 import { normalizeSearch } from '../lib/normalizeSearch'
 
@@ -42,9 +43,7 @@ export function PokemonSearchInput({ options, onSelect, placeholder = 'Recherche
                 onClick={() => handleSelect(p)}
                 className="w-full flex items-center gap-2 px-3 py-2 border-b border-rule last:border-b-0 hover:bg-cream-secondary transition-colors text-left"
               >
-                {p.image_miniature && (
-                  <img src={p.image_miniature} alt={p.nom} className="pixelated w-6 h-6 object-contain shrink-0" />
-                )}
+                <PokemonIcon pokemon={p} scale={1} />
                 <span className="text-ink-muted-2 text-xs shrink-0">#{p.numero}</span>
                 <span className="text-ink text-sm truncate">{p.nom}</span>
               </button>

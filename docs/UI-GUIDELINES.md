@@ -33,6 +33,14 @@ Définies une fois dans `src/index.css` (`@theme`), utilisées comme classes Tai
 
 Les couleurs des types viennent de `lib/typeColors.ts` (via `TypeBadge`), jamais recopiées.
 
+### Texte coloré sur la crème
+
+Les couleurs des jauges (`hp-green`, `hp-orange`, `hp-red`, `xp-blue`) sont trop claires pour du texte sur la crème.
+Pour du texte, prendre leur variante `-ink` (`text-hp-green-ink`…), à 4,5:1 au moins. `ink-muted-2` a été assombri
+pour la même raison. Les badges de type assombrissent leur couleur jusqu'à ce que le blanc s'y lise
+(`lib/contrast.ts`).
+
+
 ## 3. Texte
 
 - **La racine est à 130 %** (`html { font-size: 130% }`) : Jersey 25 se lit petit, toute l'app est réglée dessus.

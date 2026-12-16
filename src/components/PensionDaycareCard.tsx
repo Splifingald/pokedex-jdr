@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { PokemonSprite } from '@/ui'
 import type { Pokemon, PlayerPokemon, Player, PensionConfig } from '../types'
 import { ownedPokemonName } from '../types'
 import { getMaxXp } from '../lib/xpBonuses'
@@ -108,15 +109,12 @@ export function PensionDaycareCard({
         <button onClick={onSelect} className="absolute inset-0 z-[1] flex items-center justify-center p-1" title={ownedPokemonName(playerPokemon)}>
           <div className="w-full h-full flex items-center justify-center" style={jumping ? { animation: 'jump-pop 0.6s ease-out 1' } : undefined}>
             <div className="w-full h-full flex items-center justify-center" style={{ animation: `idle-bob ${bobDuration}s ease-in-out ${bobDelay}s infinite` }}>
-              {pokemon?.image_miniature ? (
-                <img
-                  src={pokemon.image_miniature}
-                  alt=""
-                  className="pixelated max-w-full max-h-full object-contain scale-[1.6] [filter:drop-shadow(1px_2px_1px_rgba(0,0,0,0.3))]"
-                />
-              ) : (
-                <span className="text-ink-muted-2 text-6xl">?</span>
-              )}
+              <PokemonSprite
+                pokemon={pokemon}
+                fill
+                className="scale-[1.6] [filter:drop-shadow(1px_2px_1px_rgba(0,0,0,0.3))]"
+                fallback={<span className="text-ink-muted-2 text-6xl">?</span>}
+              />
             </div>
           </div>
         </button>

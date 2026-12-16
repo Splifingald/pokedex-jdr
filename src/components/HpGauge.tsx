@@ -46,7 +46,7 @@ export function HpGauge({ current, max, onChange, showValue = true, barBorderCla
   const stopDragging = onChange ? () => { dragging.current = false } : undefined
 
   const color = pct < 20 ? 'bg-hp-red' : pct < 50 ? 'bg-hp-orange' : 'bg-hp-green'
-  const textColor = pct < 20 ? 'text-hp-red' : pct < 50 ? 'text-hp-orange' : 'text-hp-green'
+  const textColor = pct < 20 ? 'text-hp-red-ink' : pct < 50 ? 'text-hp-orange-ink' : 'text-hp-green-ink'
 
   const bar = (
     <div

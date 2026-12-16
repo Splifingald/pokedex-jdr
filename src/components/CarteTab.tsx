@@ -7,7 +7,7 @@ import { EncounterTableModal } from './EncounterTableModal'
 import { PixelIcon } from './icons/PixelIcon'
 import { CloseIcon } from './icons/CloseIcon'
 import { NAV_ICON } from '../lib/icons'
-import { BUTTON_STYLE } from '../lib/buttonStyles'
+import { Button, EmptyState, IconButton, Sheet, Tag } from '@/ui'
 
 interface Props {
   parameters: AdminParameters
@@ -214,6 +214,18 @@ export function CarteTab({ parameters, isAdmin, pokemonByName, attacksByName }: 
     if (pointers.current.size === 0) dragStateRef.current = null
   }
 
+  // Zoom aux boutons : la carte se lit aussi sans pincer ni molette (souris seule, clavier)
+  const zoomCenter = (factor: number) => {
+    const c = containerRef.current
+    if (!c) return
+    zoomTo(transformRef.current.scale * factor, c.clientWidth / 2, c.clientHeight / 2)
+  }
+  const [listOpen, setListOpen] = useState(false)
+  const sortedLocations = useMemo(
+    () => [...locations].sort((a, b) => a.titre.localeCompare(b.titre, 'fr')),
+    [locations],
+  )
+
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault()
     const rect = containerRef.current!.getBoundingClientRect()
@@ -226,8 +238,10 @@ export function CarteTab({ parameters, isAdmin, pokemonByName, attacksByName }: 
   return (
     <div className="flex-1 flex flex-col overflow-hidden relative bg-app-bg">
       {!parameters.carte_image_url ? (
-        <div className="flex-1 flex items-center justify-center text-tabbar-inactive text-sm p-6 text-center">
-          Aucune carte configurée. Ajoute un lien d'image dans Admin → Paramètres.
+        <div className="flex-1 flex items-center justify-center p-6">
+          <EmptyState tone="dark" title="Pas encore de carte">
+            {isAdmin ? "Ajoute un lien d'image dans Espace MJ › Paramètres." : 'Le MJ n’a pas encore ajouté la carte.'}
+          </EmptyState>
         </div>
       ) : (
         <div
@@ -261,8 +275,28 @@ export function CarteTab({ parameters, isAdmin, pokemonByName, attacksByName }: 
             ))}
           </div>
 
+          {/* Commandes : zoom et liste des lieux (une autre façon d'ouvrir un lieu que de toucher la carte) */}
+          <div
+            className="absolute right-3 bottom-3 z-10 flex flex-col gap-2"
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            <IconButton label="Zoomer" tone="cream" onClick={() => zoomCenter(1.4)}>
+              <span aria-hidden className="text-xl font-bold leading-none">+</span>
+            </IconButton>
+            <IconButton label="Dézoomer" tone="cream" onClick={() => zoomCenter(1 / 1.4)}>
+              <span aria-hidden className="text-xl font-bold leading-none">−</span>
+            </IconButton>
+          </div>
+          {locations.length > 0 && (
+            <div className="absolute left-3 bottom-3 z-10" onPointerDown={(e) => e.stopPropagation()}>
+              <Button size="sm" onClick={() => setListOpen(true)}>
+                Lieux ({locations.length})
+              </Button>
+            </div>
+          )}
+
           {colorMapError && (
-            <div className="absolute top-2 left-2 right-2 bg-red-900/80 border border-red-700 text-red-200 text-xs rounded px-3 py-2">
+            <div role="alert" className="absolute top-2 left-2 right-2 bg-cream border-2 border-danger text-hp-red-ink text-xs rounded px-3 py-2">
               Impossible de lire l'image des couleurs (problème CORS ou lien invalide).
             </div>
           )}
@@ -270,48 +304,59 @@ export function CarteTab({ parameters, isAdmin, pokemonByName, attacksByName }: 
       )}
 
       {selected && (
-        <div className="shrink-0 bg-cream border-t-4 border-ink rounded-t-2xl p-4 max-h-[45%] overflow-y-auto animate-[sheet-pop_0.25s_ease-out]">
+        <section
+          aria-label={`Lieu : ${selected.titre}`}
+          aria-live="polite"
+          className="shrink-0 bg-cream border-t-4 border-ink rounded-t-2xl p-4 max-h-[45%] overflow-y-auto animate-[sheet-up_0.22s_ease-out] lg:absolute lg:right-4 lg:top-4 lg:bottom-auto lg:w-[380px] lg:max-h-[70%] lg:rounded-2xl lg:border-4 lg:shadow-[var(--shadow-pixel-lg)] lg:z-20"
+        >
           <div className="flex items-center gap-2 mb-2">
-            {selected.type && (
-              <span className="text-xs bg-cream-secondary border-2 border-ink rounded px-1.5 py-0.5 text-ink-muted uppercase">
-                {selected.type}
-              </span>
-            )}
-            <h3 className="text-ink font-bold flex-1">{selected.titre}</h3>
+            {selected.type && <Tag>{selected.type}</Tag>}
+            <h2 className="text-ink text-xl font-bold flex-1 min-w-0">{selected.titre}</h2>
             {isAdmin && matchingEncounterRows.length > 0 && (
-              <button
-                onClick={() => setEncounterModalOpen(true)}
-                title="Voir la table de rencontres"
-                className={`w-7 h-7 shrink-0 rounded-md flex items-center justify-center ${BUTTON_STYLE.gray}`}
-              >
-                <PixelIcon src={NAV_ICON.rencontres!} size={16} colored className="text-ink" alt="" />
-              </button>
+              <IconButton label="Voir la table de rencontres" onClick={() => setEncounterModalOpen(true)}>
+                <PixelIcon src={NAV_ICON.rencontres!} size={20} colored className="text-ink" />
+              </IconButton>
             )}
-            <button
-              onClick={() => setSelected(null)}
-              className={`w-7 h-7 shrink-0 rounded-md text-sm font-bold ${BUTTON_STYLE.gray}`}
-            >
-              <CloseIcon className="w-4 h-4 mx-auto" />
-            </button>
+            <IconButton label="Fermer" tone="ghost" onClick={() => setSelected(null)}>
+              <CloseIcon className="w-5 h-5" />
+            </IconButton>
           </div>
           {selected.image_url && (
-            <button
-              onClick={() => setViewerOpen(true)}
-              className={`mb-2 px-3 py-1.5 rounded-md text-xs font-bold ${BUTTON_STYLE.blue}`}
-            >
-              🖼 Voir l'image
-            </button>
+            <Button size="sm" variant="blue" className="mb-2" onClick={() => setViewerOpen(true)}>
+              Voir l'image du lieu
+            </Button>
           )}
           {selected.description && (
             <p className="text-ink-muted text-sm whitespace-pre-wrap">{selected.description}</p>
           )}
           {isAdmin && selected.admin_description && (
             <div className="mt-3 pt-3 border-t-2 border-rule">
-              <p className="text-gm text-xs font-bold mb-1">🛠 Description admin</p>
+              <p className="text-gm text-xs font-bold mb-1">Note du MJ</p>
               <p className="text-ink-muted text-sm whitespace-pre-wrap">{selected.admin_description}</p>
             </div>
           )}
-        </div>
+        </section>
+      )}
+
+      {listOpen && (
+        <Sheet title="Lieux de la carte" onClose={() => setListOpen(false)}>
+          <ul className="flex flex-col gap-1.5 p-4 pt-2">
+            {sortedLocations.map((loc) => (
+              <li key={loc.id}>
+                <button
+                  onClick={() => {
+                    setSelected(loc)
+                    setListOpen(false)
+                  }}
+                  className="w-full min-h-[48px] flex items-center gap-2 px-3 rounded-[var(--radius-pixel)] border-2 border-ink bg-cream-secondary text-left text-ink"
+                >
+                  <span className="flex-1 font-bold truncate">{loc.titre}</span>
+                  {loc.type && <Tag>{loc.type}</Tag>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Sheet>
       )}
 
       {viewerOpen && selected?.image_url && (

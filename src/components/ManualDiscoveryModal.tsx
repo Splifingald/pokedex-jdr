@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { PokemonSprite } from '@/ui'
 import type { Pokemon } from '../types'
 import { BUTTON_STYLE } from '../lib/buttonStyles'
 import { normalizeSearch } from '../lib/normalizeSearch'
@@ -108,13 +109,7 @@ export function ManualDiscoveryModal({ pokemon, discovered, onDiscover, onClose 
 
         {result === 'found' && foundPokemon && (
           <div className="bg-cream-secondary border-2 border-ink rounded-lg p-4 text-center">
-            {foundPokemon.image_miniature && (
-              <img
-                src={foundPokemon.image_miniature}
-                alt={foundPokemon.nom}
-                className="w-16 h-16 object-contain mx-auto mb-2 pixelated"
-              />
-            )}
+            <PokemonSprite pokemon={foundPokemon} size={96} className="mx-auto mb-2" fallback={null} />
             <p className="text-ink-muted-2 text-xs mb-0.5">#{foundPokemon.numero}</p>
             <p className="text-ink font-bold">{foundPokemon.nom}</p>
             <p className="text-ink-muted-2 text-xs mb-4">{foundPokemon.type}</p>
