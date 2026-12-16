@@ -11,47 +11,24 @@ import { RoamingPokemonSprite } from './RoamingPokemonSprite'
 import { setAttractTarget, setGlobalDragActive, clampToBounds, type RoamPos } from '../hooks/useRoamPosition'
 import { PokemonDetailSheet } from './PokemonDetailSheet'
 import { GiftPopup, type GiftReward } from './GiftPopup'
-import { CasinoPopup } from './CasinoPopup'
-import { MiniGamesPopup } from './MiniGamesPopup'
-import { MiningPopup } from './MiningPopup'
-import { PensionPopup } from './PensionPopup'
-import { SafariPopup } from './SafariPopup'
-import { AutoBattlePopup } from './AutoBattlePopup'
-import { PvpPopup } from './PvpPopup'
-import { ChatPopup } from './chat/ChatPopup'
-import { useChatMessages } from '../hooks/useChatMessages'
-import { useChatUnread } from '../hooks/useChatUnread'
-import { CHAT_ICON } from '../lib/icons'
-import { useMinigamesConfig } from '../hooks/useMinigamesConfig'
-import { useMinigamesPlayerState } from '../hooks/useMinigamesPlayerState'
-import { useCasinoConfig } from '../hooks/useCasinoConfig'
-import { useCasinoPlayerState } from '../hooks/useCasinoPlayerState'
-import { useMiningConfig } from '../hooks/useMiningConfig'
-import { useMiningPlayerState } from '../hooks/useMiningPlayerState'
-import { useAutoBattleConfig } from '../hooks/useAutoBattleConfig'
-import { useAutoBattlePlayerState } from '../hooks/useAutoBattlePlayerState'
-import { useSafariConfig } from '../hooks/useSafariConfig'
-import { useSafariPlayerState } from '../hooks/useSafariPlayerState'
-import { useTicketRegen, useSafariTicketRegen } from '../hooks/useTicketRegen'
-import { TICKET_CASINO_ITEM_NAME, TICKET_TREMPETTE_ITEM_NAME, TICKET_MINING_ITEM_NAME, TICKET_AUTOBATTLE_ITEM_NAME, BERRY_SAFARI_ITEM_NAME, BALL_SAFARI_ITEM_NAME } from '../types'
-import { hasAnyMinigameAvailable } from '../lib/magikarpGame'
-import { BUTTON_STYLE } from '../lib/buttonStyles'
-import { PIXEL_BORDER_SM } from '../lib/panelStyles'
 import { PixelIcon } from './icons/PixelIcon'
-import { PHOTO_ICON, CASINO_MASCOT_ICON, MINIGAMES_ICON, MINING_ICON, PENSION_ICON, SAFARI_ICON, AUTOBATTLE_ICON, PVP_ICON, DISPLAYER_ICON } from '../lib/icons'
+import { PHOTO_ICON, DISPLAYER_ICON } from '../lib/icons'
+import type { Activity } from '../app/useActivities'
+import { linkClick, usePath } from '../app/router'
+import { Button, Tag, cx } from '@/ui'
 import { isGiftReady, resolveLootboxForSpecies, drawLootboxReward, randomNextGiftAt, maybeResetGiftTimerOnEntry } from '../lib/gifting'
 import { logHistoryEvent } from '../lib/historyLog'
 
 interface Props {
   player: Player | null
-  players: Player[]
   isAdmin: boolean
   pokemonByName: Map<string, Pokemon>
-  discoveredPokemon: Set<string>
   attacksByName: Map<string, Attack>
   itemsByName: Map<string, Item>
   playerItems: ReturnType<typeof usePlayerItems>
   evolutionsByPokemonNom: Map<string, PokemonEvolution[]>
+  /** Les activités ouvertes à ce joueur, avec leur état (app/useActivities). */
+  activities: Activity[]
   canScan: boolean
   onScan: () => void
   onRequestLogin: () => void
@@ -73,24 +50,13 @@ const homeBgStyle = (url: string): React.CSSProperties => ({
   backgroundRepeat: 'no-repeat',
 })
 
-export function HomeTab({ player, players, isAdmin, pokemonByName, discoveredPokemon, attacksByName, itemsByName, playerItems, evolutionsByPokemonNom, canScan, onScan, onRequestLogin, onlineAvailable, onOpenOnline }: Props) {
-  const { roster, updateXp, updateNickname, evolvePokemon, toggleInTeam, setNextGiftAt, addMove, removeMove, deleteOwnedPokemon, markEggRevealSeen } = usePlayerPokemon(player?.id ?? null)
+export function HomeTab({ player, isAdmin, pokemonByName, attacksByName, itemsByName, playerItems, evolutionsByPokemonNom, activities, canScan, onScan, onRequestLogin, onlineAvailable, onOpenOnline }: Props) {
+  const { roster, updateXp, updateNickname, evolvePokemon, toggleInTeam, setNextGiftAt, addMove, removeMove, deleteOwnedPokemon } = usePlayerPokemon(player?.id ?? null)
   const { pokedollars, addItems, setPokedollars } = playerItems
   const { parameters } = useAdminParameters()
   const { backgrounds } = useDisplayAssets()
   const { lootboxes, lootboxItems, speciesAssignments } = useGiftLootboxes()
-  const { config: minigamesConfig } = useMinigamesConfig()
-  const { config: casinoConfig } = useCasinoConfig()
-  const { config: miningConfig } = useMiningConfig()
-  const { config: autoBattleConfig } = useAutoBattleConfig()
-  const { config: safariConfig } = useSafariConfig()
   const { showToast } = useToast()
-
-  const { state: minigamesTicketState, updateState: updateMinigamesTicketState } = useMinigamesPlayerState(player?.id ?? null)
-  const { state: casinoTicketState, updateState: updateCasinoTicketState } = useCasinoPlayerState(player?.id ?? null)
-  const { state: miningTicketState, updateState: updateMiningTicketState } = useMiningPlayerState(player?.id ?? null)
-  const { state: autoBattleTicketState, updateState: updateAutoBattleTicketState } = useAutoBattlePlayerState(player?.id ?? null)
-  const { state: safariTicketState, updateState: updateSafariTicketState } = useSafariPlayerState(player?.id ?? null)
 
   const sceneRef = useRef<HTMLDivElement>(null)
   const [selectedId, setSelectedId] = useState<number | null>(null)
@@ -102,53 +68,6 @@ export function HomeTab({ player, players, isAdmin, pokemonByName, discoveredPok
   const [jumpingId, setJumpingId] = useState<number | null>(null)
   const [giftPokemonId, setGiftPokemonId] = useState<number | null>(null)
   const [giftReward, setGiftReward] = useState<GiftReward | null>(null)
-  const [showCasino, setShowCasino] = useState(false)
-  const [showMiniGames, setShowMiniGames] = useState(false)
-  const [showMining, setShowMining] = useState(false)
-  const [showPension, setShowPension] = useState(false)
-  const [showSafari, setShowSafari] = useState(false)
-  const [showAutoBattle, setShowAutoBattle] = useState(false)
-  const [showPvp, setShowPvp] = useState(false)
-  const [showChat, setShowChat] = useState(false)
-  const chat = useChatMessages()
-  const { unreadCount, markSeen } = useChatUnread(chat.messages, player?.id ?? null)
-
-  // Régénération des tickets/ressources de mini-jeux en tâche de fond : dès
-  // que l'app est ouverte et le jeu débloqué, sans avoir besoin d'ouvrir son
-  // popup (les popups eux-mêmes n'affichent plus que le compte à rebours).
-  const minigamesTicketCount = playerItems.inventory.find((r) => r.item_nom === TICKET_TREMPETTE_ITEM_NAME)?.quantity ?? 0
-  const casinoTicketCount = playerItems.inventory.find((r) => r.item_nom === TICKET_CASINO_ITEM_NAME)?.quantity ?? 0
-  const miningTicketCount = playerItems.inventory.find((r) => r.item_nom === TICKET_MINING_ITEM_NAME)?.quantity ?? 0
-  const autoBattleTicketCount = playerItems.inventory.find((r) => r.item_nom === TICKET_AUTOBATTLE_ITEM_NAME)?.quantity ?? 0
-  const safariBerryCount = playerItems.inventory.find((r) => r.item_nom === BERRY_SAFARI_ITEM_NAME)?.quantity ?? 0
-  const safariBallCount = playerItems.inventory.find((r) => r.item_nom === BALL_SAFARI_ITEM_NAME)?.quantity ?? 0
-
-  useTicketRegen(
-    !!player && parameters.feature_minijeux_enabled && !!minigamesTicketState,
-    player?.id ?? 0, TICKET_TREMPETTE_ITEM_NAME, minigamesTicketCount,
-    minigamesTicketState?.next_ticket_at ?? null, minigamesConfig, playerItems, updateMinigamesTicketState
-  )
-  useTicketRegen(
-    !!player && (casinoConfig.slots_enabled || casinoConfig.dice_enabled) && !!casinoTicketState,
-    player?.id ?? 0, TICKET_CASINO_ITEM_NAME, casinoTicketCount,
-    casinoTicketState?.next_ticket_at ?? null, casinoConfig, playerItems, updateCasinoTicketState
-  )
-  useTicketRegen(
-    !!player && parameters.feature_mining_enabled && !!miningTicketState,
-    player?.id ?? 0, TICKET_MINING_ITEM_NAME, miningTicketCount,
-    miningTicketState?.next_ticket_at ?? null, miningConfig, playerItems, updateMiningTicketState
-  )
-  useTicketRegen(
-    !!player && parameters.feature_autobattle_enabled && !!autoBattleTicketState,
-    player?.id ?? 0, TICKET_AUTOBATTLE_ITEM_NAME, autoBattleTicketCount,
-    autoBattleTicketState?.next_ticket_at ?? null, autoBattleConfig, playerItems, updateAutoBattleTicketState
-  )
-  useSafariTicketRegen(
-    !!player && parameters.feature_safari_enabled && !!safariTicketState,
-    player?.id ?? 0, BERRY_SAFARI_ITEM_NAME, BALL_SAFARI_ITEM_NAME, safariBerryCount, safariBallCount,
-    safariTicketState?.next_berry_at ?? null, safariTicketState?.next_ball_at ?? null, safariConfig, playerItems, updateSafariTicketState
-  )
-
   // Recalcul périodique de "maintenant" pour détecter les cadeaux devenus prêts
   // pendant que l'app reste ouverte — pas de compte à rebours affiché, juste
   // une réévaluation silencieuse toutes les 30s.
@@ -341,9 +260,12 @@ export function HomeTab({ player, players, isAdmin, pokemonByName, discoveredPok
   }, [])
 
   return (
+    <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
     <div
       ref={sceneRef}
-      className="flex-1 relative overflow-hidden"
+      role="group"
+      aria-label="Ton équipe se promène (touche le décor pour l'appeler)"
+      className="relative overflow-hidden h-[42dvh] min-h-[240px] max-h-[420px] lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1 shrink-0 border-b-4 lg:border-b-0 lg:border-r-4 border-ink"
       style={homeBgStyle(parameters.accueil_image_url?.trim() || backgrounds[0]?.image_url || DEFAULT_ACCUEIL_IMAGE_URL)}
       // Seul un appui sur le décor lui-même appelle l'équipe : sur un sprite ou
       // un widget, l'événement porte une autre cible et remonte simplement ici.
@@ -376,137 +298,34 @@ export function HomeTab({ player, players, isAdmin, pokemonByName, discoveredPok
       {/* États vides */}
       {!player ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-          <p className={`text-grass-ink text-sm bg-cream/90 px-4 py-2.5 rounded-lg ${PIXEL_BORDER_SM}`}>
+          <p className="text-grass-ink text-base bg-cream/90 px-4 py-2.5 rounded-lg border-2 border-ink">
             Connecte-toi pour voir ton équipe.
           </p>
-          <button
-            onClick={onRequestLogin}
-            className={`px-4 py-2 rounded-lg text-sm font-bold ${BUTTON_STYLE.green}`}
-          >
-            👤 Se connecter
-          </button>
+          <Button variant="success" onClick={onRequestLogin}>
+            Se connecter
+          </Button>
         </div>
       ) : team.length === 0 ? (
         <div className="absolute inset-0 flex items-center justify-center">
-          <p className={`text-grass-ink text-sm bg-cream/90 px-4 py-2.5 rounded-lg ${PIXEL_BORDER_SM}`}>
-            Aucun Pokémon dans l'équipe.
-          </p>
+          <div className="flex flex-col items-center gap-2 bg-cream/90 px-4 py-3 rounded-lg border-2 border-ink text-grass-ink">
+            <p className="text-base">Aucun Pokémon dans l'équipe.</p>
+            <a href="/pokemon" onClick={linkClick('/pokemon')} className="text-sm font-bold underline">
+              Choisir dans mes Pokémon
+            </a>
+          </div>
         </div>
       ) : null}
 
-      {/* Chat global : bouton flottant en bas à gauche, visible uniquement connecté */}
-      {player && parameters.feature_chat_enabled && (
-        <button
-          onClick={() => { setShowChat(true); markSeen() }}
-          title="Chat"
-          className="absolute left-2 sm:left-3 bottom-3 z-[35] w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-[3px] border-ink bg-gradient-to-br from-[#3ea0e0] to-[#0f4a7a] flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
-        >
-          <img src={CHAT_ICON} alt="Chat" className="pixelated w-6 h-6 sm:w-9 sm:h-9 object-contain" />
-          {unreadCount > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 min-w-[24px] h-[24px] px-1.5 rounded-full bg-hp-red border-2 border-ink text-white text-sm font-bold flex items-center justify-center">
-              {unreadCount > 9 ? '9+' : unreadCount}
-            </span>
-          )}
-        </button>
-      )}
+    </div>
 
-      {/* Écran partagé : bouton libellé en bas à droite, en face du chat. Apparaît
-          et disparaît en direct — il suit « Mode En ligne » (Admin → Paramètres),
-          dont le hook est abonné au temps réel : personne n'a à recharger. */}
-      {onlineAvailable && (
-        <button
-          onClick={onOpenOnline}
-          title="Ouvrir l'écran partagé dans un nouvel onglet"
-          className="absolute right-2 sm:right-3 bottom-3 z-[35] flex items-center gap-2 px-2.5 py-2 rounded-[var(--radius-pixel)] border-2 sm:border-[3px] border-ink bg-gradient-to-br from-hp-orange to-[#8a4a0f] text-cream text-sm font-bold shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
-        >
-          <img src={DISPLAYER_ICON} alt="" className="pixelated w-6 h-6 sm:w-8 sm:h-8 object-contain" />
-          Afficher l'écran
-        </button>
-      )}
-
-      {/* Widgets épinglés à droite : plus petits sur mobile (~70%), en grille de
-          6 lignes max par colonne sur PC (colonne suivante au-delà) */}
-      <div className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-[35] flex flex-col sm:grid sm:grid-flow-col sm:grid-rows-6 items-center gap-2 sm:gap-3">
-        {player && parameters.feature_minijeux_enabled && hasAnyMinigameAvailable(minigamesConfig, roster) && (
-          <button
-            onClick={() => setShowMiniGames(true)}
-            title="Mini-Jeux"
-            className="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-[3px] border-ink bg-gradient-to-br from-[#2f8fd6] to-[#0f3f7a] flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
-          >
-            <img src={MINIGAMES_ICON} alt="Mini-Jeux" className="pixelated w-6 h-6 sm:w-9 sm:h-9 object-contain" />
-          </button>
-        )}
-
-        {player && (casinoConfig.slots_enabled || casinoConfig.dice_enabled) && (
-          <button
-            onClick={() => setShowCasino(true)}
-            title="Casino"
-            className="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-[3px] border-ink bg-gradient-to-br from-[#e0293f] to-[#7a0f1f] flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
-          >
-            <img src={CASINO_MASCOT_ICON} alt="Casino" className="pixelated w-6 h-6 sm:w-9 sm:h-9 object-contain" />
-          </button>
-        )}
-
-        {player && parameters.feature_mining_enabled && (
-          <button
-            onClick={() => setShowMining(true)}
-            title="Fouille"
-            className="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-[3px] border-ink bg-gradient-to-br from-[#c98a3e] to-[#6b4a1f] flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
-          >
-            <img src={MINING_ICON} alt="Fouille" className="pixelated w-6 h-6 sm:w-9 sm:h-9 object-contain" />
-          </button>
-        )}
-
-        {player && parameters.feature_pension_enabled && (
-          <button
-            onClick={() => setShowPension(true)}
-            title="Pension Pokémon"
-            className="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-[3px] border-ink bg-gradient-to-br from-[#7ec98f] to-[#2f6b3f] flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
-          >
-            <img src={PENSION_ICON} alt="Pension Pokémon" className="pixelated w-6 h-6 sm:w-9 sm:h-9 object-contain" />
-          </button>
-        )}
-
-        {player && parameters.feature_safari_enabled && (
-          <button
-            onClick={() => setShowSafari(true)}
-            title="Safari"
-            className="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-[3px] border-ink bg-gradient-to-br from-[#e0a83e] to-[#8a5a1f] flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
-          >
-            <img src={SAFARI_ICON} alt="Safari" className="pixelated w-6 h-6 sm:w-9 sm:h-9 object-contain" />
-          </button>
-        )}
-
-        {player && parameters.feature_autobattle_enabled && (
-          <button
-            onClick={() => setShowAutoBattle(true)}
-            title="Combat Auto"
-            className="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-[3px] border-ink bg-gradient-to-br from-[#8a3ee0] to-[#3f0f7a] flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
-          >
-            <img src={AUTOBATTLE_ICON} alt="Combat Auto" className="pixelated w-6 h-6 sm:w-9 sm:h-9 object-contain" />
-          </button>
-        )}
-
-        {player && parameters.feature_pvp_enabled && (
-          <button
-            onClick={() => setShowPvp(true)}
-            title="Défi PvP"
-            className="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-[3px] border-ink bg-gradient-to-br from-[#e03e8a] to-[#7a0f4a] flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
-          >
-            <img src={PVP_ICON} alt="Défi PvP" className="pixelated w-6 h-6 sm:w-9 sm:h-9 object-contain" />
-          </button>
-        )}
-
-        {canScan && (
-          <button
-            onClick={onScan}
-            title="Scanner un Pokémon"
-            className="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-[3px] border-ink bg-gradient-to-br from-hp-orange to-hp-red text-white flex items-center justify-center shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
-          >
-            <PixelIcon src={PHOTO_ICON} size={24} alt="Scanner un Pokémon" colored className="sm:!w-[34px] sm:!h-[34px]" />
-          </button>
-        )}
-      </div>
+    <HomePanel
+      player={player}
+      activities={activities}
+      canScan={canScan}
+      onScan={onScan}
+      onlineAvailable={onlineAvailable}
+      onOpenOnline={onOpenOnline}
+    />
 
       {selected && (
         <PokemonDetailSheet
@@ -545,110 +364,103 @@ export function HomeTab({ player, players, isAdmin, pokemonByName, discoveredPok
         />
       )}
 
-      {showCasino && player && (
-        <CasinoPopup
-          player={player}
-          playerItems={playerItems}
-          pokedollarImageUrl={itemsByName.get(POKEDOLLAR_ITEM_NAME)?.image_url}
-          onClose={() => setShowCasino(false)}
-        />
-      )}
-
-      {showMiniGames && player && (
-        <MiniGamesPopup
-          player={player}
-          playerItems={playerItems}
-          roster={roster}
-          updateXp={updateXp}
-          pokemonByName={pokemonByName}
-          evolutionsByPokemonNom={evolutionsByPokemonNom}
-          itemsByName={itemsByName}
-          pokedollarImageUrl={itemsByName.get(POKEDOLLAR_ITEM_NAME)?.image_url}
-          onRequestPokemonDetail={(id) => { setShowMiniGames(false); setSelectedElevated(false); setSelectedId(id) }}
-          onClose={() => setShowMiniGames(false)}
-        />
-      )}
-
-      {showMining && player && (
-        <MiningPopup
-          player={player}
-          playerItems={playerItems}
-          itemsByName={itemsByName}
-          pokedollarImageUrl={itemsByName.get(POKEDOLLAR_ITEM_NAME)?.image_url}
-          onClose={() => setShowMining(false)}
-        />
-      )}
-
-      {showPension && player && (
-        <PensionPopup
-          player={player}
-          roster={roster}
-          pokemonByName={pokemonByName}
-          itemsByName={itemsByName}
-          evolutionsByPokemonNom={evolutionsByPokemonNom}
-          onRequestPokemonDetail={(id) => { setShowPension(false); setSelectedElevated(false); setSelectedId(id) }}
-          onMarkEggSeen={markEggRevealSeen}
-          onClose={() => setShowPension(false)}
-        />
-      )}
-
-      {showSafari && player && (
-        <SafariPopup
-          player={player}
-          playerItems={playerItems}
-          itemsByName={itemsByName}
-          pokedollarImageUrl={itemsByName.get(POKEDOLLAR_ITEM_NAME)?.image_url}
-          onRequestPokemonDetail={(id) => { setSelectedElevated(true); setSelectedId(id) }}
-          onClose={() => setShowSafari(false)}
-        />
-      )}
-
-      {showAutoBattle && player && (
-        <AutoBattlePopup
-          player={player}
-          players={players}
-          playerItems={playerItems}
-          roster={roster}
-          pokemonByName={pokemonByName}
-          discoveredPokemon={discoveredPokemon}
-          attacksByName={attacksByName}
-          itemsByName={itemsByName}
-          evolutionsByPokemonNom={evolutionsByPokemonNom}
-          pokedollarImageUrl={itemsByName.get(POKEDOLLAR_ITEM_NAME)?.image_url}
-          onRequestPokemonDetail={(id) => { setShowAutoBattle(false); setSelectedElevated(false); setSelectedId(id) }}
-          onClose={() => setShowAutoBattle(false)}
-          isAdmin={isAdmin}
-        />
-      )}
-
-      {showPvp && player && (
-        <PvpPopup
-          player={player}
-          players={players}
-          roster={roster}
-          pokemonByName={pokemonByName}
-          attacksByName={attacksByName}
-          isAdmin={isAdmin}
-          onClose={() => setShowPvp(false)}
-        />
-      )}
-
-      {showChat && player && (
-        <ChatPopup
-          player={player}
-          players={players}
-          chat={chat}
-          inventory={playerItems.inventory}
-          roster={roster}
-          pokemonByName={pokemonByName}
-          discoveredPokemon={discoveredPokemon}
-          attacksByName={attacksByName}
-          itemsByName={itemsByName}
-          maxMessageLength={parameters.chat_max_message_length}
-          spamLimitPerMinute={parameters.chat_spam_limit_per_minute}
-          onClose={() => setShowChat(false)}
-        />
-      )}
     </div>
+  )
+}
+
+/**
+ * Sous la scène (à sa droite sur PC) : les activités en cartes, chacune avec une ligne d'état vivante, puis le
+ * scan, l'action principale de l'accueil.
+ */
+function HomePanel({
+  player,
+  activities,
+  canScan,
+  onScan,
+  onlineAvailable,
+  onOpenOnline,
+}: {
+  player: Player | null
+  activities: Activity[]
+  canScan: boolean
+  onScan: () => void
+  onlineAvailable: boolean
+  onOpenOnline: () => void
+}) {
+  const path = usePath()
+  return (
+    <section
+      aria-labelledby="home-activities"
+      className="flex flex-col gap-3 p-4 lg:w-[400px] lg:shrink-0 lg:overflow-y-auto bg-app-bg"
+    >
+      {canScan && (
+        <Button variant="primary" size="lg" block onClick={onScan} icon={<PixelIcon src={PHOTO_ICON} size={26} colored />}>
+          Scanner un Pokémon
+        </Button>
+      )}
+      <h2 id="home-activities" className="text-cream text-xl font-bold mt-1">
+        Activités
+      </h2>
+      {!player ? (
+        <p className="text-cream/80 text-base">Connecte-toi pour jouer aux activités de la campagne.</p>
+      ) : activities.length === 0 && !onlineAvailable ? (
+        <p className="text-cream/80 text-base">Aucune activité ouverte pour l'instant : le MJ les ouvrira au fil de la campagne.</p>
+      ) : (
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+          {activities.map((a) => {
+            const href = `/activites/${a.id}`
+            return (
+              <li key={a.id}>
+                <a
+                  href={href}
+                  onClick={linkClick(href)}
+                  aria-current={path === href ? 'page' : undefined}
+                  className={cx(
+                    'flex items-center gap-3 min-h-[72px] p-2.5 pr-3 rounded-[var(--radius-pixel)] border-[3px] bg-cream text-ink shadow-[var(--shadow-pixel)]',
+                    'active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform',
+                    a.ready ? 'border-gold' : 'border-ink',
+                  )}
+                >
+                  <span className={cx('w-12 h-12 shrink-0 rounded-full border-2 border-ink flex items-center justify-center bg-gradient-to-br', a.tint)}>
+                    <img src={a.icon} alt="" className="pixelated w-8 h-8 object-contain" />
+                  </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-lg font-bold leading-tight truncate">{a.name}</span>
+                      {a.gmOnly && <Tag tone="gm">MJ seul</Tag>}
+                    </span>
+                    <span className={cx('block text-sm leading-tight truncate', a.ready ? 'text-[#7a5a00] font-bold' : 'text-ink-muted')}>
+                      {a.status}
+                    </span>
+                  </span>
+                  {a.ready && <Tag tone="gold">Prêt</Tag>}
+                  <svg aria-hidden viewBox="0 0 16 16" className="w-4 h-4 shrink-0 text-ink-muted" fill="currentColor">
+                    <path d="M5 2h2v2h2v2h2v4H9v2H7v2H5v-2h2v-2h2V6H7V4H5V2Z" />
+                  </svg>
+                </a>
+              </li>
+            )
+          })}
+          {onlineAvailable && (
+            <li>
+              <button
+                type="button"
+                onClick={onOpenOnline}
+                className="w-full flex items-center gap-3 min-h-[72px] p-2.5 pr-3 rounded-[var(--radius-pixel)] border-[3px] border-ink bg-cream text-ink shadow-[var(--shadow-pixel)] text-left active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              >
+                <span className="w-12 h-12 shrink-0 rounded-full border-2 border-ink flex items-center justify-center bg-gradient-to-br from-[#e8933d] to-[#8a4a0f]">
+                  <img src={DISPLAYER_ICON} alt="" className="pixelated w-8 h-8 object-contain" />
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-lg font-bold leading-tight">Écran partagé</span>
+                  <span className="block text-sm text-ink-muted leading-tight">S'ouvre dans un nouvel onglet</span>
+                </span>
+                <span aria-hidden className="text-ink-muted">↗</span>
+              </button>
+            </li>
+          )}
+        </ul>
+      )}
+    </section>
   )
 }

@@ -18,6 +18,8 @@ interface SheetProps {
   /** Largeur du panneau sur PC. */
   wide?: boolean
   className?: string
+  /** La feuille a sa propre adresse : le Retour du téléphone change de page (voir useDialog). */
+  routed?: boolean
 }
 
 /**
@@ -25,8 +27,8 @@ interface SheetProps {
  * plus, poignée, ✕), sur PC c'est un panneau ancré à droite sur toute la hauteur. Le corps défile, la tête et le pied
  * restent en place.
  */
-export function Sheet({ onClose, title, hideTitle, head, footer, children, wide, className }: SheetProps) {
-  const ref = useDialog<HTMLDivElement>(onClose)
+export function Sheet({ onClose, title, hideTitle, head, footer, children, wide, className, routed }: SheetProps) {
+  const ref = useDialog<HTMLDivElement>(onClose, { routed })
   const titleId = useId()
   return (
     <Portal>

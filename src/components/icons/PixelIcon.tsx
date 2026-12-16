@@ -13,8 +13,9 @@ export function PixelIcon({ src, size = 20, alt = '', className = '', colored = 
   if (colored) {
     return (
       <span
-        role="img"
-        aria-label={alt}
+        role={alt ? 'img' : undefined}
+        aria-label={alt || undefined}
+        aria-hidden={alt ? undefined : true}
         className={`shrink-0 inline-block ${className}`}
         style={{
           width: size,

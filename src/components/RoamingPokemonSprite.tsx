@@ -4,6 +4,7 @@ import { useRoamPosition, setGlobalDragActive, subscribeGlobalDrag, subscribeAtt
 import { usePokemonHp } from '../hooks/usePokemonVitals'
 import { getMaxHp } from '../lib/maxHp'
 import { warmSpriteAlpha, isOpaqueAt } from '../lib/spriteAlpha'
+import { useSpriteSource } from '@/ui'
 import { PixelIcon } from './icons/PixelIcon'
 import { GIFT_ICON } from '../lib/icons'
 import { HpGauge } from './HpGauge'
@@ -59,7 +60,9 @@ export function RoamingPokemonSprite({ playerPokemon, pokemon, index, isJumping,
   // CE bouton, une fois `pointer-events` restauré) ne doit rien déclencher.
   const suppressClickRef = useRef(false)
 
-  const imageSrc = pokemon?.image_miniature
+  // Le sprite animé de Pokédice (puis Showdown, puis l'image du Pokédex), comme partout ailleurs.
+  const sprite = useSpriteSource(pokemon)
+  const imageSrc = sprite.url
   useEffect(() => {
     if (imageSrc) warmSpriteAlpha(imageSrc)
   }, [imageSrc])
@@ -365,15 +368,19 @@ export function RoamingPokemonSprite({ playerPokemon, pokemon, index, isJumping,
               <PixelIcon src={GIFT_ICON} size={64} />
             </span>
           )}
-          {pokemon?.image_miniature ? (
+          {imageSrc ? (
             // w-full h-full (et pas max-w/max-h) : l'image est agrandie pour remplir
             // la boîte même si son fichier source est plus petit
             <img
               ref={imgRef}
-              src={pokemon.image_miniature}
+              src={imageSrc}
               alt={playerPokemon.pokemon_nom}
               draggable={false}
-              onLoad={() => warmSpriteAlpha(pokemon.image_miniature)}
+              onLoad={() => {
+                sprite.onLoad()
+                warmSpriteAlpha(imageSrc)
+              }}
+              onError={sprite.onError}
               className={`pixelated w-full h-full object-contain [filter:drop-shadow(2px_4px_2px_rgba(0,0,0,0.3))] ${isKo ? 'grayscale opacity-50' : ''}`}
             />
           ) : (

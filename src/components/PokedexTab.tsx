@@ -1,15 +1,12 @@
 import { useState, useMemo, useRef, useEffect } from 'react'
 import type { Pokemon, Attack, PlayerPokemon, PokemonEvolution } from '../types'
-import { Chip } from './Chip'
 import { TypeBadge } from './TypeBadge'
-import { DiscoveryModal } from './DiscoveryModal'
 import { PokemonDetailSheet } from './PokemonDetailSheet'
 import { normalizeSearch } from '../lib/normalizeSearch'
-import { BUTTON_STYLE } from '../lib/buttonStyles'
-import { PANEL, PIXEL_BORDER_SM } from '../lib/panelStyles'
 import { PixelIcon } from './icons/PixelIcon'
-import { CloseIcon } from './icons/CloseIcon'
 import { NAV_ICON, PHOTO_ICON } from '../lib/icons'
+import { goBack, navigate } from '@/app/router'
+import { BottomDock, Button, EmptyState, FilterChips, IconButton, PokemonIcon, SearchField, Tag, useConfirm } from '@/ui'
 
 type SortKey = 'numero' | 'type' | 'alpha'
 type LayoutKey = 'grid' | 'list'
@@ -33,12 +30,18 @@ interface Props {
   canScan: boolean
   onScan: () => void
   onManualDiscover: () => void
-  /** Numéro à ouvrir/centrer automatiquement (après un scan réussi) */
-  autoOpenNumero?: string | null
-  onAutoOpenHandled?: () => void
+  /** La fiche ouverte vient de l'adresse (`/pokedex/025`) : le bouton retour du téléphone la ferme. */
+  openNumero: string | null
 }
 
-const SORT_LABELS: Record<SortKey, string> = { numero: '#', type: 'Type', alpha: 'A-Z' }
+const SORT_OPTIONS: { value: SortKey; label: string }[] = [
+  { value: 'numero', label: 'N°' },
+  { value: 'type', label: 'Type' },
+  { value: 'alpha', label: 'A-Z' },
+]
+
+const openEntry = (p: Pokemon, replace = false) =>
+  navigate(`/pokedex/${encodeURIComponent(p.numero)}`, { replace })
 
 export function PokedexTab({
   pokemon,
@@ -56,15 +59,13 @@ export function PokedexTab({
   canScan,
   onScan,
   onManualDiscover,
-  autoOpenNumero,
-  onAutoOpenHandled,
+  openNumero,
 }: Props) {
   const [search, setSearch] = useState('')
   const [typeFilter, setTypeFilter] = useState('')
   const [sortKey, setSortKey] = useState<SortKey>('numero')
   const [layout, setLayout] = useState<LayoutKey>('grid')
-  const [selected, setSelected] = useState<Pokemon | null>(null)
-  const [pendingDiscovery, setPendingDiscovery] = useState<Pokemon | null>(null)
+  const confirm = useConfirm()
 
   const cellRefs = useRef(new Map<string, HTMLButtonElement>())
 
@@ -73,13 +74,15 @@ export function PokedexTab({
     return [...new Set(visible.map((p) => p.type))].sort()
   }, [pokemon, isAdmin])
 
+  const ownedNames = useMemo(() => new Set(roster.map((r) => r.pokemon_nom)), [roster])
+
   const filteredPokemon = useMemo(() => {
     const hasFilter = search !== '' || typeFilter !== ''
+    const q = normalizeSearch(search)
     const list = pokemon.filter((p) => {
       // Hors admin : caché non découvert → toujours invisible
       // Hors admin + filtre actif : non découvert → invisible (recherche sur découverts seulement)
       if (!isAdmin && !discovered.has(p.nom) && (p.cache || hasFilter)) return false
-      const q = normalizeSearch(search)
       if (q && !normalizeSearch(p.nom).includes(q) && !p.numero.includes(q)) return false
       if (typeFilter && p.type !== typeFilter) return false
       return true
@@ -104,234 +107,283 @@ export function PokedexTab({
   }, [pokemon, search, typeFilter, sortKey, isAdmin, discovered])
 
   const visibleCount = pokemon.filter((p) => !p.cache || isAdmin || discovered.has(p.nom)).length
+  const discoveredCount = pokemon.filter((p) => discovered.has(p.nom)).length
+  const progress = visibleCount ? Math.round((discoveredCount / visibleCount) * 100) : 0
 
-  // Ouverture automatique après un scan réussi : sélectionne la fiche et centre la grille dessus
+  // La fiche ouverte se déduit de l'adresse ; elle suit les rechargements de données.
+  const selected = openNumero ? pokemon.find((p) => p.numero === openNumero) ?? null : null
+  const selectedRevealed = selected && (isAdmin || discovered.has(selected.nom))
+
+  // Centre la case de la fiche ouverte (après un scan, un lien ou une découverte)
   useEffect(() => {
-    if (!autoOpenNumero) return
-    const raf = requestAnimationFrame(() => {
-      const target = pokemon.find((p) => p.numero === autoOpenNumero)
-      if (target) {
-        setSearch('')
-        setTypeFilter('')
-        setSelected(target)
-        requestAnimationFrame(() => {
-          cellRefs.current.get(autoOpenNumero)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-        })
-      }
-      onAutoOpenHandled?.()
-    })
+    if (!openNumero) return
+    const raf = requestAnimationFrame(() =>
+      cellRefs.current.get(openNumero)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }),
+    )
     return () => cancelAnimationFrame(raf)
-  }, [autoOpenNumero]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [openNumero])
 
-  // Garde la fiche sélectionnée synchronisée si les données rechargent
-  const syncedSelected = useMemo(
-    () => (selected ? pokemon.find((p) => p.id === selected.id) ?? selected : null),
-    [selected, pokemon]
-  )
+  const ownedCount = selected ? roster.filter((r) => r.pokemon_nom === selected.nom).length : 0
 
-  const ownedCount = syncedSelected ? roster.filter((r) => r.pokemon_nom === syncedSelected.nom).length : 0
+  const askDiscovery = async (p: Pokemon) => {
+    const yes = await confirm({
+      title: 'As-tu découvert ce Pokémon ?',
+      message: `Pokémon n° ${p.numero}. Réponds oui seulement si tu l'as vraiment rencontré en jeu.`,
+      confirmLabel: 'Oui !',
+      cancelLabel: 'Non',
+    })
+    if (!yes) return
+    await onDiscover(p)
+    openEntry(p)
+  }
 
-  const handleDiscoveryConfirm = async () => {
-    if (!pendingDiscovery) return
-    await onDiscover(pendingDiscovery)
-    setSelected(pendingDiscovery)
-    setPendingDiscovery(null)
+  const onPick = (p: Pokemon) => (isAdmin || discovered.has(p.nom) ? openEntry(p) : askDiscovery(p))
+
+  const setCellRef = (numero: string) => (el: HTMLButtonElement | null) => {
+    if (el) cellRefs.current.set(numero, el)
+    else cellRefs.current.delete(numero)
   }
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden relative">
-      {/* En-tête fixe */}
-      <div className="shrink-0 px-4 pt-3 pb-2">
-        <div className="flex justify-end mb-2">
-          <span className="text-xs text-[#9a9cba]">{discovered.size} / {visibleCount} découverts</span>
+      {/* En-tête fixe : progression, recherche, tri */}
+      <div className="shrink-0 px-4 pt-3 pb-2 flex flex-col gap-2.5 max-w-5xl w-full mx-auto">
+        <div>
+          <div className="flex items-baseline justify-between text-xs text-cream-secondary">
+            <span>Progression du Pokédex</span>
+            <span>
+              <strong className="text-cream">{discoveredCount}</strong> / {visibleCount} découverts
+            </span>
+          </div>
+          <div
+            role="progressbar"
+            aria-label="Pokémon découverts"
+            aria-valuemin={0}
+            aria-valuemax={visibleCount}
+            aria-valuenow={discoveredCount}
+            className="mt-1 h-2.5 rounded-full border-2 border-ink bg-night-2 overflow-hidden"
+          >
+            <div className="h-full bg-hp-green" style={{ width: `${progress}%` }} />
+          </div>
         </div>
 
-        <div className="flex gap-2 mb-2.5">
-          <div className="relative flex-1">
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher un Pokémon…"
-              className={`w-full px-3 py-2 rounded-lg ${PIXEL_BORDER_SM} bg-cream text-ink text-sm placeholder-ink-muted-2 outline-none`}
-            />
-            {search && (
-              <button
-                onClick={() => setSearch('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted-2 hover:text-ink"
-              >
-                <CloseIcon className="w-4 h-4" />
-              </button>
-            )}
-          </div>
+        <div className="flex gap-2">
+          <SearchField
+            value={search}
+            onChange={setSearch}
+            label="Rechercher un Pokémon"
+            placeholder="Nom ou numéro…"
+            className="flex-1 min-w-0"
+          />
           {availableTypes.length > 0 && (
-            <select
-              value={typeFilter}
-              onChange={(e) => setTypeFilter(e.target.value)}
-              className={`shrink-0 max-w-[7.5rem] px-2 py-2 rounded-lg ${PIXEL_BORDER_SM} bg-cream text-ink text-sm outline-none`}
-            >
-              <option value="">Tous types</option>
-              {availableTypes.map((t) => (
-                <option key={t} value={t}>{t}</option>
-              ))}
-            </select>
+            <label className="shrink-0">
+              <span className="sr-only">Filtrer par type</span>
+              <select
+                value={typeFilter}
+                onChange={(e) => setTypeFilter(e.target.value)}
+                className="min-h-[44px] max-w-[8.5rem] px-2 rounded-[var(--radius-pixel)] bg-white/70 border-2 border-ink text-ink text-base"
+              >
+                <option value="">Tous types</option>
+                {availableTypes.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </label>
           )}
         </div>
 
-        <div className="flex gap-1.5 flex-wrap items-center">
-          {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
-            <Chip key={k} label={SORT_LABELS[k]} active={sortKey === k} onClick={() => setSortKey(k)} />
-          ))}
-          <button
+        <div className="flex gap-2 items-center justify-between">
+          <FilterChips options={SORT_OPTIONS} value={sortKey} onChange={setSortKey} label="Trier par" />
+          <IconButton
+            label={layout === 'grid' ? 'Afficher en liste' : 'Afficher en grille'}
+            tone="dark"
             onClick={() => setLayout((l) => (l === 'grid' ? 'list' : 'grid'))}
-            title={layout === 'grid' ? 'Vue liste' : 'Vue grille'}
-            className={`px-2.5 py-1 rounded-md text-sm ${BUTTON_STYLE.gray}`}
           >
-            {layout === 'grid' ? '☰' : '▦'}
-          </button>
+            <span aria-hidden className="text-lg leading-none">
+              {layout === 'grid' ? '☰' : '▦'}
+            </span>
+          </IconButton>
         </div>
       </div>
 
       {/* Grille défilante */}
-      <div className="flex-1 overflow-y-auto px-4 pt-1 pb-24">
-        {filteredPokemon.length === 0 ? (
-          <p className="text-tabbar-inactive text-sm text-center mt-8">Aucun Pokémon trouvé.</p>
-        ) : layout === 'grid' ? (
-          <div className="grid gap-2.5" style={{ gridTemplateColumns: POKEDEX_GRID_COLS }}>
-            {filteredPokemon.map((p) => {
-              const isDiscovered = discovered.has(p.nom)
-              const revealed = isAdmin || isDiscovered
-              const owned = roster.some((r) => r.pokemon_nom === p.nom)
-              return (
-                <button
-                  key={p.id}
-                  ref={(el) => {
-                    if (el) cellRefs.current.set(p.numero, el)
-                    else cellRefs.current.delete(p.numero)
-                  }}
-                  onClick={() => (revealed ? setSelected(p) : setPendingDiscovery(p))}
-                  className="flex flex-col items-center gap-1"
-                >
-                  {revealed ? (
-                    <div className={`relative w-full aspect-square rounded-md ${PIXEL_BORDER_SM} bg-cream flex items-center justify-center overflow-hidden shadow-[var(--shadow-pixel-sm)]`}>
-                      {p.image_miniature ? (
-                        <img
-                          src={p.image_miniature}
-                          alt={p.nom}
-                          className={`pixelated w-full h-full object-contain ${isAdmin && !isDiscovered ? 'grayscale opacity-60' : ''}`}
-                        />
-                      ) : (
-                        <span className="text-ink-muted-2 text-2xl">?</span>
-                      )}
+      <div className="flex-1 overflow-y-auto px-4 pt-1">
+        <div className="max-w-5xl mx-auto">
+          {filteredPokemon.length === 0 ? (
+            <div className="mt-6">
+              <EmptyState
+                tone="dark"
+                title="Aucun Pokémon trouvé"
+                action={
+                  search || typeFilter ? (
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        setSearch('')
+                        setTypeFilter('')
+                      }}
+                    >
+                      Effacer les filtres
+                    </Button>
+                  ) : undefined
+                }
+              >
+                {search || typeFilter
+                  ? 'La recherche ne porte que sur les Pokémon déjà découverts.'
+                  : 'Le Pokédex est vide pour le moment.'}
+              </EmptyState>
+            </div>
+          ) : layout === 'grid' ? (
+            <ul className="grid gap-2.5" style={{ gridTemplateColumns: POKEDEX_GRID_COLS }}>
+              {filteredPokemon.map((p) => {
+                const isDiscovered = discovered.has(p.nom)
+                const revealed = isAdmin || isDiscovered
+                const owned = ownedNames.has(p.nom)
+                const current = p.numero === openNumero
+                return (
+                  <li key={p.id}>
+                    <button
+                      ref={setCellRef(p.numero)}
+                      onClick={() => onPick(p)}
+                      aria-label={revealed ? `${p.nom}, n° ${p.numero}` : `Pokémon inconnu n° ${p.numero}`}
+                      aria-current={current || undefined}
+                      className="w-full flex flex-col items-center gap-1 group"
+                    >
+                      <span
+                        className={`relative w-full aspect-square rounded-[var(--radius-pixel)] border-2 flex items-center justify-center overflow-hidden shadow-[var(--shadow-pixel-sm)] transition-transform group-hover:-translate-y-0.5 ${
+                          revealed ? 'bg-cream' : 'bg-night-2 opacity-80'
+                        } ${current ? 'border-select outline-3 outline-select' : 'border-ink'}`}
+                      >
+                        {revealed ? (
+                          <PokemonIcon
+                            pokemon={p}
+                            scale={2}
+                            className={isAdmin && !isDiscovered ? 'grayscale opacity-60' : ''}
+                          />
+                        ) : (
+                          <span aria-hidden className="text-tabbar-inactive text-2xl">
+                            ?
+                          </span>
+                        )}
+                        {owned && (
+                          <span className="absolute top-1 right-1" title="Dans ton roster">
+                            <PixelIcon src={NAV_ICON.equipe!} size={16} colored />
+                          </span>
+                        )}
+                        {isAdmin && p.cache && (
+                          <Tag tone="gm" className="absolute top-1 left-1">
+                            Caché
+                          </Tag>
+                        )}
+                      </span>
+                      <span className="text-xs text-cream-secondary leading-tight text-center w-full truncate">
+                        {revealed ? p.nom : `n° ${p.numero}`}
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {filteredPokemon.map((p) => {
+                const isDiscovered = discovered.has(p.nom)
+                const revealed = isAdmin || isDiscovered
+                const owned = ownedNames.has(p.nom)
+                return (
+                  <li key={p.id}>
+                    <button
+                      ref={setCellRef(p.numero)}
+                      onClick={() => onPick(p)}
+                      aria-current={p.numero === openNumero || undefined}
+                      className={`w-full min-h-[56px] flex items-center gap-2.5 p-2 text-left rounded-[var(--radius-pixel)] border-2 border-ink shadow-[var(--shadow-pixel-sm)] ${
+                        revealed ? 'bg-cream' : 'bg-night-2'
+                      }`}
+                    >
+                      <span className="w-14 shrink-0 flex items-center justify-center">
+                        {revealed ? (
+                          <PokemonIcon
+                            pokemon={p}
+                            scale={1.25}
+                            className={isAdmin && !isDiscovered ? 'grayscale opacity-60' : ''}
+                          />
+                        ) : (
+                          <span aria-hidden className="text-tabbar-inactive text-xl">
+                            ?
+                          </span>
+                        )}
+                      </span>
+                      <span className={`text-xs shrink-0 ${revealed ? 'text-ink-muted' : 'text-tabbar-inactive'}`}>
+                        n° {p.numero}
+                      </span>
+                      <span
+                        className={`flex-1 text-base font-bold truncate ${revealed ? 'text-ink' : 'text-tabbar-inactive'}`}
+                      >
+                        {revealed ? p.nom : '???'}
+                      </span>
+                      {isAdmin && p.cache && <Tag tone="gm">Caché</Tag>}
                       {owned && (
-                        <span className="absolute top-1 right-1 text-hp-red" title="Dans ton roster">
-                          <PixelIcon src={NAV_ICON.equipe!} size={16} colored />
+                        <span className="shrink-0" title="Dans ton roster">
+                          <PixelIcon src={NAV_ICON.equipe!} size={18} colored />
                         </span>
                       )}
-                      {isAdmin && p.cache && (
-                        <span className="absolute top-1 left-1 text-xs bg-purple-200 text-purple-900 border border-purple-700 rounded px-1">C</span>
-                      )}
-                    </div>
-                  ) : (
-                    <div className={`w-full aspect-square rounded-md ${PIXEL_BORDER_SM} bg-night-2 flex items-center justify-center opacity-75`}>
-                      <span className="text-[#5a5c78] text-2xl">?</span>
-                    </div>
-                  )}
-                  <span className="text-xs text-[#9a9cba]">#{p.numero}</span>
-                </button>
-              )
-            })}
-          </div>
-        ) : (
-          <div className="flex flex-col gap-2">
-            {filteredPokemon.map((p) => {
-              const isDiscovered = discovered.has(p.nom)
-              const revealed = isAdmin || isDiscovered
-              const owned = roster.some((r) => r.pokemon_nom === p.nom)
-              return (
-                <button
-                  key={p.id}
-                  ref={(el) => {
-                    if (el) cellRefs.current.set(p.numero, el)
-                    else cellRefs.current.delete(p.numero)
-                  }}
-                  onClick={() => (revealed ? setSelected(p) : setPendingDiscovery(p))}
-                  className={`${PANEL} flex items-center gap-2.5 p-2 text-left w-full ${!isDiscovered && !isAdmin ? 'opacity-75' : ''}`}
+                      {revealed && <TypeBadge type={p.type} small />}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+
+          {/* Scanner + découverte manuelle : l'action qui termine l'écran, épinglée en bas */}
+          <BottomDock className="mt-3">
+            <div className="flex gap-2">
+              {canScan && (
+                <Button
+                  variant="primary"
+                  size="lg"
+                  block
+                  icon={<PixelIcon src={PHOTO_ICON} size={22} alt="" colored />}
+                  onClick={onScan}
                 >
-                  <div className={`w-11 h-11 shrink-0 rounded-md border-2 border-ink flex items-center justify-center overflow-hidden ${revealed ? 'bg-cream-secondary' : 'bg-night-2'}`}>
-                    {revealed && p.image_miniature ? (
-                      <img
-                        src={p.image_miniature}
-                        alt={p.nom}
-                        className={`pixelated w-full h-full object-contain ${isAdmin && !isDiscovered ? 'grayscale opacity-60' : ''}`}
-                      />
-                    ) : (
-                      <span className={`text-xl ${revealed ? 'text-ink-muted-2' : 'text-[#5a5c78]'}`}>?</span>
-                    )}
-                  </div>
-                  <span className="text-xs text-ink-muted-2 shrink-0">#{p.numero}</span>
-                  <span className="flex-1 text-ink text-sm font-bold truncate">
-                    {revealed ? p.nom : '???'}
-                    {isAdmin && p.cache && (
-                      <span className="ml-2 text-xs bg-purple-200 text-purple-900 border border-purple-700 rounded px-1 align-middle">C</span>
-                    )}
-                  </span>
-                  {owned && (
-                    <span className="shrink-0 text-hp-red" title="Dans ton roster">
-                      <PixelIcon src={NAV_ICON.equipe!} size={18} colored />
-                    </span>
-                  )}
-                  {revealed && <TypeBadge type={p.type} small />}
-                </button>
-              )
-            })}
-          </div>
-        )}
+                  Scanner un Pokémon
+                </Button>
+              )}
+              <Button
+                size="lg"
+                onClick={onManualDiscover}
+                aria-label="Ajouter un Pokémon à la main"
+                title="Ajouter un Pokémon à la main"
+                block={!canScan}
+              >
+                {canScan ? '+' : '+ Ajouter un Pokémon'}
+              </Button>
+            </div>
+          </BottomDock>
+        </div>
       </div>
 
-      {/* Boutons flottants : scanner + découverte manuelle */}
-      <div className="absolute left-4 right-4 bottom-4 flex gap-2">
-        {canScan && (
-          <button
-            onClick={onScan}
-            className="flex-1 py-3 rounded-lg border-2 border-ink bg-shell text-white font-bold text-sm shadow-[var(--shadow-pixel)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all flex items-center justify-center gap-2"
-          >
-            <PixelIcon src={PHOTO_ICON} size={22} alt="" colored />
-            Ajouter un Pokémon
-          </button>
-        )}
-        <button
-          onClick={onManualDiscover}
-          title="Ajouter un pokémon manuellement"
-          className={`shrink-0 w-12 rounded-lg text-xl font-bold ${BUTTON_STYLE.gray}`}
-        >
-          +
-        </button>
-      </div>
-
-      {pendingDiscovery && (
-        <DiscoveryModal
-          numero={pendingDiscovery.numero}
-          onConfirm={handleDiscoveryConfirm}
-          onCancel={() => setPendingDiscovery(null)}
-        />
-      )}
-
-      {syncedSelected && (
+      {selected && selectedRevealed && (
         <PokemonDetailSheet
           context="pokedex"
-          pokemon={syncedSelected}
+          routed
+          pokemon={selected}
           attacksByName={attacksByName}
           pokemonByName={pokemonByName}
           evolutionsByPokemonNom={evolutionsByPokemonNom}
           isAdmin={isAdmin}
-          isDiscovered={discovered.has(syncedSelected.nom)}
+          isDiscovered={discovered.has(selected.nom)}
           teamFull={teamFull}
           ownedCount={ownedCount}
-          onAddToRoster={canAddToRoster ? () => onAddToRoster(syncedSelected) : undefined}
-          onUndiscover={() => { onUndiscover(syncedSelected); setSelected(null) }}
-          onDiscover={() => onDiscover(syncedSelected)}
-          onClose={() => setSelected(null)}
+          onAddToRoster={canAddToRoster ? () => onAddToRoster(selected) : undefined}
+          onUndiscover={() => {
+            onUndiscover(selected)
+            navigate('/pokedex', { replace: true })
+          }}
+          onDiscover={() => onDiscover(selected)}
+          onClose={() => goBack('/pokedex')}
         />
       )}
     </div>

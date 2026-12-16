@@ -5,7 +5,7 @@
 [functions]
   directory = "netlify/functions"
 
-# L'app n'a pas de routeur ; /display est géré côté client dans main.tsx.
+# Les adresses de l'app (/pokedex/025, /mj/joueurs…) sont lues côté client (src/app/router.ts).
 [[redirects]]
   from = "/display"
   to = "/index.html"
@@ -13,6 +13,13 @@
 
 [[redirects]]
   from = "/battle"
+  to = "/index.html"
+  status = 200
+
+# Tout le reste : la page de l'app. Une règle à 200 non forcée ne s'applique pas aux fichiers qui existent
+# (assets, sw.js, manifest), ni aux fonctions Netlify.
+[[redirects]]
+  from = "/*"
   to = "/index.html"
   status = 200
 

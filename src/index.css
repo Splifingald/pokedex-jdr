@@ -442,7 +442,9 @@ html, body, #root {
 }
 
 /* Focus visible au clavier partout, même sur les anciens composants (docs/UI-GUIDELINES.md §7). */
-:focus-visible {
+/* Les cibles de focus posées par le code (titre de page, dialogue : tabindex="-1") n'ont pas d'anneau : seul ce
+   qu'on atteint au clavier en a un. */
+:focus-visible:not([tabindex='-1']) {
   outline: 3px solid var(--color-select);
   outline-offset: 2px;
 }

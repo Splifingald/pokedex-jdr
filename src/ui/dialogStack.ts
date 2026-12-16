@@ -6,6 +6,8 @@ interface Entry {
   id: number
   el: HTMLElement
   close: () => void
+  /** Ouvert par l'adresse (`/pokedex/025`) : c'est le routeur qui le ferme au Retour, pas la pile. */
+  routed: boolean
 }
 
 const stack: Entry[] = []
@@ -31,7 +33,7 @@ function onPopState() {
     return
   }
   const top = stack.at(-1)
-  if (top && !isOurState(top.id)) top.close()
+  if (top && !top.routed && !isOurState(top.id)) top.close()
 }
 
 function onKeyDown(e: KeyboardEvent) {
@@ -72,15 +74,25 @@ function listen() {
 }
 
 /** Ouvre un dialogue ; renvoie de quoi le retirer de la pile (sans rappeler `close`). */
-export function pushDialog(el: HTMLElement, close: () => void): () => void {
+export function pushDialog(el: HTMLElement, close: () => void, { routed = false } = {}): () => void {
   listen()
   const id = nextId++
   const opener = document.activeElement as HTMLElement | null
+  if (routed) {
+    stack.push({ id, el, close, routed })
+    syncInert()
+    return () => {
+      const i = stack.findIndex((s) => s.id === id)
+      if (i >= 0) stack.splice(i, 1)
+      syncInert()
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true })
+    }
+  }
   // Une entrée laissée par un dialogue qui vient de se fermer (ou par le double montage de StrictMode) est
   // réutilisée plutôt qu'empilée : l'historique garde une entrée par dialogue réellement ouvert.
   const cur = (history.state as { dialog?: number } | null)?.dialog
   const dangling = cur !== undefined && !stack.some((s) => s.id === cur)
-  stack.push({ id, el, close })
+  stack.push({ id, el, close, routed })
   if (dangling) history.replaceState({ ...(history.state ?? {}), dialog: id }, '')
   else history.pushState({ ...(history.state ?? {}), dialog: id }, '')
   syncInert()

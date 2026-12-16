@@ -1,29 +1,7 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
 import iconSheet from '@/assets/pokemon-icons.png'
-import {
-  currentHostIndex,
-  hostFailed,
-  ICON_COLS,
-  ICON_H,
-  ICON_W,
-  iconIndex,
-  nationalDex,
-  onHostChange,
-  SPRITE_HOSTS,
-  SPRITE_PATIENCE_MS,
-  spriteUrl,
-} from '@/lib/sprites'
+import { ICON_COLS, ICON_H, ICON_W, iconIndex, nationalDex } from '@/lib/sprites'
 import { cx } from './cx'
-
-interface SpriteSubject {
-  numero?: string | null
-  nom?: string
-  image_miniature?: string | null
-}
-
-function useHostIndex() {
-  return useSyncExternalStore(onHostChange, () => currentHostIndex(), () => 0)
-}
+import { useSpriteSource, type SpriteSubject } from './useSpriteSource'
 
 /**
  * Un Pokémon qui est le sujet de l'écran (fiche, équipe, scène) : son sprite animé de Pokédice, puis de Showdown,
@@ -48,33 +26,7 @@ export function PokemonSprite({
   /** `false` : l'image du Pokédex même si un sprite animé existe (sa propre illustration). */
   animated?: boolean
 }) {
-  const dex = animated ? nationalDex(pokemon?.numero) : null
-  const first = useHostIndex()
-  // Sources essayées pour CE Pokémon : on avance d'un cran à chaque échec ; tout repart de zéro quand le Pokémon
-  // change (comparé pendant le rendu plutôt que dans un effet, pour ne pas afficher un rendu périmé).
-  const subject = `${dex}|${pokemon?.image_miniature ?? ''}|${shiny ? 1 : 0}`
-  const [try_, setTry] = useState({ subject, step: 0, loaded: false })
-  if (try_.subject !== subject) setTry({ subject, step: 0, loaded: false })
-  const step = try_.subject === subject ? try_.step : 0
-  const loaded = try_.subject === subject && try_.loaded
-  const setStep = (f: (s: number) => number) => setTry((t) => ({ ...t, step: f(t.step), loaded: false }))
-  const setLoaded = (v: boolean) => setTry((t) => ({ ...t, loaded: v }))
-  const hostIndex = first + step
-  const url =
-    dex !== null && hostIndex < SPRITE_HOSTS.length
-      ? spriteUrl(dex, SPRITE_HOSTS[hostIndex], shiny)
-      : pokemon?.image_miniature || null
-  const remote = dex !== null && hostIndex < SPRITE_HOSTS.length
-
-  // Une source qui tarde plus de 4 s compte comme un échec (et envoie tout le monde à la suivante).
-  useEffect(() => {
-    if (!remote || loaded) return
-    const t = window.setTimeout(() => {
-      hostFailed(hostIndex)
-      setTry((t) => ({ ...t, step: t.step + 1 }))
-    }, SPRITE_PATIENCE_MS)
-    return () => clearTimeout(t)
-  }, [remote, loaded, hostIndex])
+  const { url, remote, onLoad, onError } = useSpriteSource(pokemon, { animated, shiny })
 
   const box = { width: size, height: size }
   if (!url) {
@@ -99,11 +51,8 @@ export function PokemonSprite({
       loading="lazy"
       decoding="async"
       draggable={false}
-      onLoad={() => setLoaded(true)}
-      onError={() => {
-        if (remote) hostFailed(hostIndex)
-        setStep((s) => s + 1)
-      }}
+      onLoad={onLoad}
+      onError={onError}
       style={{ ...box, filter: silhouette ? 'brightness(0) opacity(0.55)' : undefined }}
       className={cx('object-contain shrink-0 select-none', remote && 'pixelated', className)}
     />

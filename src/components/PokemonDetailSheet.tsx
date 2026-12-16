@@ -59,6 +59,8 @@ interface Props {
   onClose: () => void
   /** Passe au-dessus des popups z-50 (ex : ouvert depuis une table de rencontres déjà en popup) */
   elevated?: boolean
+  /** La fiche a sa propre adresse (`/pokedex/025`, `/pokemon/12`). */
+  routed?: boolean
   /** Boutons "affichage" (DisplayControlBar), fournis uniquement depuis ReferenceDispatcher */
   displayBar?: ReactNode
 
@@ -440,6 +442,7 @@ export function PokemonDetailSheet({
   isAdmin = false,
   onClose,
   elevated = false,
+  routed = false,
   displayBar,
   teamFull = false,
   isNpc = false,
@@ -515,7 +518,7 @@ export function PokemonDetailSheet({
   )
 
   return (
-    <SheetShell onClose={onClose} elevated={elevated}>
+    <SheetShell onClose={onClose} elevated={elevated} routed={routed} label={pokemon ? `Fiche de ${pokemon.nom}` : 'Fiche Pokémon'}>
       <div className="p-4">
         {/* En-tête */}
         <div className="flex items-center gap-3.5 mb-3">

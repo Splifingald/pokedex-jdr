@@ -64,6 +64,16 @@ export default defineConfig({
             },
           },
           {
+            // Les sprites animés (copie Cloudflare de Pokédice, puis Showdown) : ils ne changent jamais.
+            urlPattern: /\/sprites\/gen5(ani)?\/[^/]+\.(gif|png)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'showdown-sprites',
+              expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 90 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             urlPattern: /\/website_icons\/.*\.png$/i,
             handler: 'CacheFirst',
             options: {

@@ -10,17 +10,23 @@ import { peekHp, restoreVitals } from '../lib/pokemonVitals'
 import { logHistoryEvent } from '../lib/historyLog'
 import { getMaxHp } from '../lib/maxHp'
 import { maybeResetGiftTimerOnEntry } from '../lib/gifting'
-import { BUTTON_STYLE } from '../lib/buttonStyles'
-import { Chip } from './Chip'
+import { goBack, navigate } from '@/app/router'
+import { Button, EmptyState, FilterChips, LoadingBlock, PageHead, useConfirm } from '@/ui'
 import { PokemonOwnedCard } from './PokemonOwnedCard'
 import { PokemonSearchInput } from './PokemonSearchInput'
 import { PokemonDetailSheet } from './PokemonDetailSheet'
 import { PixelIcon } from './icons/PixelIcon'
 import { STAT_ICON } from '../lib/icons'
 
-type SortKey = 'numero' | 'type' | 'alpha' | 'equipe'
+type SortKey = 'numero' | 'type' | 'alpha'
 
-const SORT_LABELS: Record<SortKey, string> = { numero: '#', type: 'Type', alpha: 'A-Z', equipe: 'Équipe' }
+const SORT_OPTIONS: { value: SortKey; label: string }[] = [
+  { value: 'numero', label: 'N°' },
+  { value: 'type', label: 'Type' },
+  { value: 'alpha', label: 'A-Z' },
+]
+
+const GRID_COLS = 'repeat(auto-fill, minmax(max(150px, 11.5%), 1fr))'
 
 interface Props {
   player: Player
@@ -32,17 +38,30 @@ interface Props {
   itemsByName: Map<string, Item>
   playerItems: ReturnType<typeof usePlayerItems>
   evolutionsByPokemonNom: Map<string, PokemonEvolution[]>
+  /**
+   * La fiche ouverte vient de l'adresse (`/pokemon/12`) : le bouton retour du téléphone la ferme. Sans cette prop
+   * (l'équipe d'un joueur vue depuis l'espace MJ), la fiche reste un état local.
+   */
+  openId?: number | null
 }
 
-export function TeamTab({ player, pokemonList, discovered, isAdmin, pokemonByName, attacksByName, itemsByName, playerItems, evolutionsByPokemonNom }: Props) {
+export function TeamTab({ player, pokemonList, discovered, isAdmin, pokemonByName, attacksByName, itemsByName, playerItems, evolutionsByPokemonNom, openId }: Props) {
   const { roster, loading, addOwnedPokemon, updateXp, updateNickname, evolvePokemon, toggleInTeam, setNextGiftAt, addMove, removeMove, deleteOwnedPokemon } = usePlayerPokemon(player.id)
   const { parameters } = useAdminParameters()
   const { lootboxes, speciesAssignments } = useGiftLootboxes()
   const { showToast } = useToast()
+  const confirm = useConfirm()
 
-  const [selectedId, setSelectedId] = useState<number | null>(null)
   const [sortKey, setSortKey] = useState<SortKey>('numero')
-  const [confirmingDeleteAll, setConfirmingDeleteAll] = useState(false)
+  const routed = openId !== undefined
+  const [localId, setLocalId] = useState<number | null>(null)
+  const shownId = routed ? openId : localId
+  const openCard = (id: number) => (routed ? navigate(`/pokemon/${id}`) : setLocalId(id))
+  const closeCard = (afterDelete = false) => {
+    if (!routed) setLocalId(null)
+    else if (afterDelete) navigate('/pokemon', { replace: true })
+    else goBack('/pokemon')
+  }
 
   const addableOptions = useMemo(
     () => pokemonList.filter((p) => isAdmin || discovered.has(p.nom)),
@@ -66,15 +85,18 @@ export function TeamTab({ player, pokemonList, discovered, isAdmin, pokemonByNam
       })
     } else if (sortKey === 'alpha') {
       list.sort((a, b) => ownedPokemonName(a).localeCompare(ownedPokemonName(b), 'fr'))
-    } else if (sortKey === 'equipe') {
-      list.sort((a, b) => (b.in_team ? 1 : 0) - (a.in_team ? 1 : 0) || byNumero(a, b))
     } else {
       list.sort(byNumero)
     }
     return list
   }, [roster, sortKey, player.is_npc, pokemonByName])
 
-  const selected = roster.find((r) => r.id === selectedId) ?? null
+  const selected = shownId !== null ? roster.find((r) => r.id === shownId) ?? null : null
+
+  // Trois rayons, dans l'ordre où le joueur s'en sert : l'équipe, la pension, le PC
+  const inTeam = sortedRoster.filter((pp) => pp.in_team)
+  const inDaycare = sortedRoster.filter((pp) => !pp.in_team && pp.in_daycare)
+  const inPc = sortedRoster.filter((pp) => !pp.in_team && !pp.in_daycare)
 
   const handleAddOwned = async (p: Pokemon) => {
     const inTeam = !teamFull
@@ -129,18 +151,44 @@ export function TeamTab({ player, pokemonList, discovered, isAdmin, pokemonByNam
   const handleDeleteOwned = async (id: number) => {
     const pp = roster.find((r) => r.id === id)
     await deleteOwnedPokemon(id)
-    setSelectedId(null)
+    closeCard(true)
     showToast(`${pp ? ownedPokemonName(pp) : 'Pokémon'} supprimé.`)
   }
 
   const handleDeleteAll = async () => {
+    const yes = await confirm({
+      title: `Supprimer les ${roster.length} Pokémon de ${player.name} ?`,
+      message: "L'équipe, le PC et la pension seront vidés. Cette action ne s'annule pas.",
+      confirmLabel: 'Tout supprimer',
+      danger: true,
+    })
+    if (!yes) return
     for (const pp of roster) {
       await deleteOwnedPokemon(pp.id)
     }
-    setSelectedId(null)
-    setConfirmingDeleteAll(false)
     showToast('Équipe entièrement supprimée.')
   }
+
+  const renderGroup = (title: string, list: PlayerPokemon[], aside?: string) =>
+    list.length > 0 && (
+      <section className="mb-5" aria-label={title}>
+        <PageHead title={title} as="h2" aside={aside && <span className="text-xs text-cream-secondary">{aside}</span>} />
+        <ul className="grid gap-2.5 mt-2" style={{ gridTemplateColumns: GRID_COLS }}>
+          {list.map((pp) => (
+            <li key={pp.id}>
+              <PokemonOwnedCard
+                playerPokemon={pp}
+                pokemon={pokemonByName.get(pp.pokemon_nom)}
+                variant="grid"
+                showPcBadge={false}
+                showDaycareBadge={false}
+                onClick={() => openCard(pp.id)}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
 
   const handleRestoreAll = () => {
     // Un seul passage : restoreVitals met à jour l'affichage tout de suite et
@@ -165,82 +213,58 @@ export function TeamTab({ player, pokemonList, discovered, isAdmin, pokemonByNam
 
   return (
     <div className="flex-1 overflow-y-auto p-4">
-      <div className="mb-4">
+      <div className="max-w-5xl mx-auto">
+      <div className="mb-3">
         <PokemonSearchInput
           options={addableOptions}
           onSelect={handleAddOwned}
-          placeholder="Ajouter un pokémon…"
+          placeholder="Ajouter un Pokémon…"
         />
       </div>
 
-      {/* Tri + disposition + soin */}
-      <div className="flex items-center gap-1.5 flex-wrap mb-3.5">
-        {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
-          <Chip key={k} label={SORT_LABELS[k]} active={sortKey === k} onClick={() => setSortKey(k)} />
-        ))}
+      {/* Tri + soin */}
+      <div className="flex items-center gap-2 flex-wrap mb-4">
+        <FilterChips options={SORT_OPTIONS} value={sortKey} onChange={setSortKey} label="Trier par" />
         <span className="flex-1" />
-        <span className="text-[#9a9cba] text-xs">
-          Équipe : {player.is_npc ? team.length : `${team.length} / ${parameters.max_team_size}`}
-        </span>
         {sortedRoster.length > 0 && (
-          <button
+          <Button
+            size="sm"
+            variant="success"
             onClick={handleRestoreAll}
-            className={`text-xs px-2.5 py-1 rounded-md font-bold inline-flex items-center gap-1 ${BUTTON_STYLE.green}`}
+            icon={<PixelIcon src={STAT_ICON.hp} size={14} colored />}
           >
-            <PixelIcon src={STAT_ICON.hp} size={12} colored /> Tout soigner
-          </button>
-        )}
-        {isAdmin && sortedRoster.length > 0 && (
-          confirmingDeleteAll ? (
-            <span className="inline-flex items-center gap-1.5">
-              <span className="text-xs text-ink">Tout supprimer ?</span>
-              <button
-                onClick={handleDeleteAll}
-                className={`text-xs px-2.5 py-1 rounded-md font-bold ${BUTTON_STYLE.red}`}
-              >
-                Confirmer
-              </button>
-              <button
-                onClick={() => setConfirmingDeleteAll(false)}
-                className={`text-xs px-2.5 py-1 rounded-md font-bold ${BUTTON_STYLE.gray}`}
-              >
-                Annuler
-              </button>
-            </span>
-          ) : (
-            <button
-              onClick={() => setConfirmingDeleteAll(true)}
-              className={`text-xs px-2.5 py-1 rounded-md font-bold ${BUTTON_STYLE.red}`}
-            >
-              Tout supprimer
-            </button>
-          )
+            Tout soigner
+          </Button>
         )}
       </div>
 
       {loading ? (
-        <p className="text-tabbar-inactive text-sm">Chargement…</p>
+        <LoadingBlock tone="dark" />
       ) : sortedRoster.length === 0 ? (
-        <p className="text-tabbar-inactive text-sm">Aucun Pokémon possédé.</p>
+        <EmptyState tone="dark" title="Aucun Pokémon pour l'instant">
+          Ajoute un Pokémon que tu as capturé avec le champ ci-dessus.
+        </EmptyState>
       ) : (
-        <div className="grid gap-2.5" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(max(150px, 11.5%), 1fr))' }}>
-          {sortedRoster.map((pp) => (
-            <PokemonOwnedCard
-              key={pp.id}
-              playerPokemon={pp}
-              pokemon={pokemonByName.get(pp.pokemon_nom)}
-              variant="grid"
-              showPcBadge={!player.is_npc && !pp.in_team && !pp.in_daycare}
-              showDaycareBadge={pp.in_daycare}
-              onClick={() => setSelectedId(pp.id)}
-            />
-          ))}
+        <>
+          {renderGroup('Équipe', inTeam, player.is_npc ? `${team.length}` : `${team.length} / ${parameters.max_team_size}`)}
+          {renderGroup('Pension', inDaycare, `${inDaycare.length}`)}
+          {!player.is_npc && renderGroup('PC', inPc, `${inPc.length}`)}
+        </>
+      )}
+
+      {isAdmin && sortedRoster.length > 0 && (
+        <div className="mt-6 pt-4 border-t-2 border-night-3">
+          <Button size="sm" variant="danger" onClick={handleDeleteAll}>
+            Tout supprimer (MJ)
+          </Button>
         </div>
       )}
+      </div>
 
       {selected && (
         <PokemonDetailSheet
           context="pokemon"
+          routed={routed}
           pokemon={pokemonByName.get(selected.pokemon_nom)}
           playerPokemon={selected}
           attacksByName={attacksByName}
@@ -260,7 +284,7 @@ export function TeamTab({ player, pokemonList, discovered, isAdmin, pokemonByNam
           evolutionsByPokemonNom={evolutionsByPokemonNom}
           playerItems={playerItems}
           onEvolve={evolvePokemon}
-          onClose={() => setSelectedId(null)}
+          onClose={() => closeCard()}
         />
       )}
     </div>

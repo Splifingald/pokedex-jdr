@@ -15,51 +15,49 @@ import { useAdminParameters } from './hooks/useAdminParameters'
 import { useGiftLootboxes } from './hooks/useGiftLootboxes'
 import { useCasinoConfig } from './hooks/useCasinoConfig'
 import { useMinigamesPlayerState } from './hooks/useMinigamesPlayerState'
+import { useChatMessages } from './hooks/useChatMessages'
+import { useChatUnread } from './hooks/useChatUnread'
 import { useToast } from './context/ToastContext'
 import type { Pokemon } from './types'
 import { POKEDOLLAR_ITEM_NAME } from './types'
 import { maybeResetGiftTimerOnEntry } from './lib/gifting'
 import { logHistoryEvent } from './lib/historyLog'
-import { AdminTab } from './components/AdminTab'
-import { TypeChartTab } from './components/TypeChartTab'
-import { AdminAttacksPanel } from './components/AdminAttacksPanel'
-import { RencontresTab } from './components/RencontresTab'
 import { ManualDiscoveryModal } from './components/ManualDiscoveryModal'
 import { ScannerModal } from './components/ScannerModal'
-import { TabBar, type TabId } from './components/TabBar'
 import { LoginModal } from './components/LoginModal'
 import { HomeTab } from './components/HomeTab'
 import { PokedexTab } from './components/PokedexTab'
 import { TeamTab } from './components/TeamTab'
 import { SacTab } from './components/SacTab'
 import { CarteTab } from './components/CarteTab'
-import { PokedollarChip } from './components/PokedollarChip'
 import { SettingsPopup } from './components/SettingsPopup'
 import { PlayerProfilePopup } from './components/PlayerProfilePopup'
 import { NotificationPromptModal } from './components/NotificationPromptModal'
-import { PixelIcon } from './components/icons/PixelIcon'
 import { usePushNotifications } from './hooks/usePushNotifications'
 import { isMobileDevice } from './lib/pushNotifications'
-import { useUnsavedChangesGuard } from './context/UnsavedChangesContext'
-import { PANEL_LG, PIXEL_BORDER_SM } from './lib/panelStyles'
-import { SETTINGS_ICON } from './lib/icons'
+import { featureOpen } from './lib/features'
+import { navigate, segments, usePath } from './app/router'
+import { NavBar, TopBar, type NavId, type NavItem } from './app/Shell'
+import { usePageTitle } from './app/pageTitle'
+import { ACTIVITY_TITLES, useActivities } from './app/useActivities'
+import { ActivityScreen } from './app/ActivityScreen'
+import { ChatScreen } from './app/ChatScreen'
+import { DiscoveryCelebration } from './app/DiscoveryCelebration'
+import { EmptyState, LoadingBlock, Button } from './ui'
 
-const CampagneTab = lazy(() => import('./components/campaign/CampagneTab').then((m) => ({ default: m.CampagneTab })))
+const GmSpace = lazy(() => import('./app/GmSpace').then((m) => ({ default: m.GmSpace })))
 
-const TAB_TITLES: Record<TabId, string> = {
-  accueil: 'ACCUEIL',
-  pokedex: 'POKÉDEX',
-  equipe: 'MES POKÉMON',
-  sac: 'SAC',
-  carte: 'CARTE',
-  attaques: 'CAPACITÉS',
-  types: 'TABLE DES TYPES',
-  rencontres: 'RENCONTRES',
-  campagne: 'JOURNAL DE CAMPAGNE',
-  admin: 'ADMIN',
+const NAV_TITLES: Record<NavId, string> = {
+  accueil: 'Accueil',
+  pokedex: 'Pokédex',
+  pokemon: 'Mes Pokémon',
+  sac: 'Sac',
+  carte: 'Carte',
 }
 
 export default function App() {
+  const path = usePath()
+  const [first, second] = segments(path)
   const { pokemon, discovered, discoverPokemon, undiscoverPokemon, refetch } = usePokemon()
   const { byName: attacksByName, refetch: refetchAttacks } = useAttacks()
   const { player, players, playersLoading, login, logout, updatePlayer } = usePlayerContext()
@@ -71,15 +69,17 @@ export default function App() {
   const { lootboxes, speciesAssignments } = useGiftLootboxes()
   const { config: casinoConfig } = useCasinoConfig()
   const { state: minigamesPlayerState } = useMinigamesPlayerState(player?.id ?? null)
-  const notificationsAvailable = parameters.feature_gifting_enabled ||
+  const notificationsAvailable =
+    parameters.feature_gifting_enabled ||
     ((casinoConfig.slots_enabled || casinoConfig.dice_enabled) && casinoConfig.ticket_full_notify_enabled)
   const { showToast } = useToast()
-  const { guardedNavigate } = useUnsavedChangesGuard()
   const push = usePushNotifications(player?.id ?? null)
+  const [isAdmin, setIsAdmin] = useState(() => sessionStorage.getItem('adminMode') === 'true')
+  const open = (key: Parameters<typeof featureOpen>[1]) => featureOpen(parameters, key, isAdmin)
 
-  // Invitation à activer les notifications à l'ouverture, tant qu'elles ne le sont pas
-  // (uniquement sur mobile ; rien à proposer si le navigateur les a bloquées,
-  // si elles sont déjà actives, ou si la PWA n'est pas installée sur iOS).
+  // Invitation à activer les notifications à l'ouverture, tant qu'elles ne le sont pas (uniquement sur mobile ;
+  // rien à proposer si le navigateur les a bloquées, si elles sont déjà actives, ou si la PWA n'est pas installée
+  // sur iOS).
   const [notifPromptDismissed, setNotifPromptDismissed] = useState(false)
   const showNotifPrompt =
     !notifPromptDismissed &&
@@ -91,56 +91,40 @@ export default function App() {
     push.ready &&
     push.permission !== 'denied' &&
     !push.subscribed
-  const [isAdmin, setIsAdmin] = useState(() => sessionStorage.getItem('adminMode') === 'true')
-  const [showSettings, setShowSettings] = useState(false)
+  const [showMenu, setShowMenu] = useState(false)
   const [showProfile, setShowProfile] = useState(false)
   const [showManualModal, setShowManualModal] = useState(false)
   const [showScannerModal, setShowScannerModal] = useState(false)
   const [showLoginModal, setShowLoginModal] = useState(false)
-  const [activeTab, setActiveTab] = useState<TabId>('accueil')
 
-  // Mode En ligne.
+  // Mode En ligne. L'écran partagé s'ouvre dans un SECOND onglet, à côté du Pokédex : ça suppose un grand écran.
+  // Au téléphone on ne propose donc rien — le joueur y garde son sac et sa fiche, le plateau est sur l'écran de la
+  // table. Cible nommée : recliquer réutilise l'onglet déjà ouvert.
   const online = useOnlineState()
-  const onlineEnabled = parameters.feature_online_enabled
+  const onlineEnabled = open('online')
   const [sessionDismissed, setSessionDismissed] = useState(false)
-  // L'écran partagé s'ouvre dans un SECOND onglet, à côté du Pokédex : ça
-  // suppose un grand écran. Au téléphone on ne propose donc rien — le joueur y
-  // garde son sac et sa fiche, le plateau est sur l'écran de la table.
   const [isMobile] = useState(() => isMobileDevice())
+  const openOnlineTab = () => {
+    window.open('/display', 'pokedex-online')
+  }
+  const showSessionAnnouncement = onlineEnabled && !sessionDismissed && shouldShowSessionAnnouncement(online.state)
 
-  // L'écran partagé vit dans son propre onglet. Cible nommée : recliquer
-  // réutilise l'onglet déjà ouvert au lieu d'en empiler un nouveau.
-  // /display et /battle rendent le même écran ; on ouvre /display, le mode
-  // affichage étant celui par défaut.
-  const openOnlineTab = () => { window.open('/display', 'pokedex-online') }
+  // Le chat vit dans la barre du haut (avec son compteur) et sur sa propre page.
+  const chat = useChatMessages()
+  const { unreadCount, markSeen } = useChatUnread(chat.messages, player?.id ?? null)
+  const chatOpen = !!player && open('chat')
 
-  // Aucune invitation à l'ouverture d'une bataille : c'est le bouton
-  // « Afficher l'écran » de l'accueil qui sert de porte d'entrée, sans voler le
-  // focus à quelqu'un en pleine consultation de son sac.
-  const showSessionAnnouncement =
-    onlineEnabled && !sessionDismissed && shouldShowSessionAnnouncement(online.state)
+  const activities = useActivities({ player, isGm: isAdmin, parameters, roster, playerItems })
 
-  // Chorégraphie post-découverte : célébration puis ouverture auto dans le Pokédex
+  // Chorégraphie post-découverte : célébration puis ouverture de la fiche dans le Pokédex.
   const [celebration, setCelebration] = useState<Pokemon | null>(null)
-  const [autoOpenNumero, setAutoOpenNumero] = useState<string | null>(null)
   const celebrationTimer = useRef<number | undefined>(undefined)
   useEffect(() => () => clearTimeout(celebrationTimer.current), [])
 
-  // Si l'onglet actif devient invisible (déconnexion, sortie du mode admin, fonctionnalité désactivée), on revient à l'accueil
-  useEffect(() => {
-    if ((activeTab === 'equipe' || activeTab === 'sac') && !player) setActiveTab('accueil')
-    if ((activeTab === 'admin' || activeTab === 'attaques' || activeTab === 'types' || activeTab === 'rencontres' || activeTab === 'campagne') && !isAdmin) setActiveTab('accueil')
-    if (activeTab === 'pokedex' && !parameters.feature_pokedex_enabled) setActiveTab('accueil')
-    if (activeTab === 'equipe' && !parameters.feature_pokemon_enabled) setActiveTab('accueil')
-    if (activeTab === 'sac' && !parameters.feature_inventory_enabled) setActiveTab('accueil')
-    if (activeTab === 'carte' && !parameters.feature_map_enabled) setActiveTab('accueil')
-  }, [activeTab, player, isAdmin, parameters])
-
   const pokemonByName = useMemo(() => new Map(pokemon.map((p) => [p.nom, p])), [pokemon])
 
-  // Reprise unique des PV/statuts encore stockés dans le localStorage de cet
-  // appareil (avant leur passage en base avec le mode En ligne). Ne s'exécute
-  // qu'une fois par appareil et n'écrase jamais une valeur déjà en base.
+  // Reprise unique des PV/statuts encore stockés dans le localStorage de cet appareil (avant leur passage en base
+  // avec le mode En ligne). Ne s'exécute qu'une fois par appareil et n'écrase jamais une valeur déjà en base.
   useEffect(() => {
     if (roster.length === 0 || pokemon.length === 0) return
     void backfillVitalsFromLocalStorage(roster, (pp) => getMaxHp(pp, pokemonByName.get(pp.pokemon_nom)))
@@ -172,11 +156,11 @@ export default function App() {
         setNextGiftAt,
       })
     }
-    showToast(`${p.nom} ajouté ${inTeam ? "à l'équipe" : 'au PC'} !`)
+    showToast(`${p.nom} ajouté ${inTeam ? "à l'équipe" : 'au PC'} !`, 'success')
   }
 
-  // Attribué au joueur actuellement connecté sur cet appareil (discovered_pokemon
-  // est campagne-wide, sans player_id) — si personne n'est connecté, on ne log pas.
+  // Attribué au joueur actuellement connecté sur cet appareil (discovered_pokemon est campagne-wide, sans
+  // player_id) — si personne n'est connecté, on ne log pas.
   const logPokedexDiscovery = (p: Pokemon) => {
     if (!player) return
     void logHistoryEvent('pokedex', 'pokedex_add', player.id, { pokemon_nom: p.nom, total: discovered.size + 1 })
@@ -189,187 +173,90 @@ export default function App() {
     clearTimeout(celebrationTimer.current)
     celebrationTimer.current = window.setTimeout(() => {
       setCelebration(null)
-      if (parameters.feature_pokedex_enabled) {
-        setActiveTab('pokedex')
-        setAutoOpenNumero(p.numero)
-      }
+      if (open('pokedex')) navigate(`/pokedex/${encodeURIComponent(p.numero)}`)
     }, 1300)
   }
 
   const handleAdminLogout = () => {
     sessionStorage.removeItem('adminMode')
     setIsAdmin(false)
+    if (first === 'mj') navigate('/', { replace: true })
   }
 
-  const canScan = parameters.feature_pokedex_enabled && parameters.feature_photo_capture_enabled
+  const canScan = open('pokedex') && open('photo_capture')
 
-  const tabBarProps = {
-    activeTab,
-    onTabChange: (tab: TabId) => guardedNavigate(() => setActiveTab(tab)),
-    showPokedexTab: parameters.feature_pokedex_enabled,
-    showTeamTab: !!player && parameters.feature_pokemon_enabled,
-    showSacTab: !!player && parameters.feature_inventory_enabled,
-    showCarteTab: parameters.feature_map_enabled,
-    showAttacksTab: isAdmin,
-    showTypesTab: isAdmin,
-    showRencontresTab: isAdmin,
-    showCampagneTab: isAdmin,
-    showAdminTab: isAdmin,
+  const navItems: NavItem[] = [
+    { id: 'pokedex', label: 'Pokédex', path: '/pokedex', visible: open('pokedex') },
+    { id: 'pokemon', label: 'Pokémon', path: '/pokemon', visible: !!player && open('pokemon') },
+    { id: 'accueil', label: 'Accueil', path: '/', visible: true },
+    { id: 'sac', label: 'Sac', path: '/sac', visible: !!player && open('inventory') },
+    { id: 'carte', label: 'Carte', path: '/carte', visible: open('map') },
+  ]
+
+  // Quelle page ? Une adresse inconnue, ou une page fermée (déconnexion, fonctionnalité éteinte), mène à l'accueil.
+  const nav: NavId | null =
+    first === undefined
+      ? 'accueil'
+      : first === 'pokedex' && open('pokedex')
+        ? 'pokedex'
+        : first === 'pokemon' && player && open('pokemon')
+          ? 'pokemon'
+          : first === 'sac' && player && open('inventory')
+            ? 'sac'
+            : first === 'carte' && open('map')
+              ? 'carte'
+              : first === 'activites' || first === 'chat'
+                ? 'accueil'
+                : null
+  const activity = first === 'activites' ? activities.find((a) => a.id === second) : undefined
+  const isGmRoute = first === 'mj' && isAdmin
+  const known = nav !== null && (first !== 'activites' || !!activity) && (first !== 'chat' || chatOpen)
+  // Une adresse qui ne mène nulle part (ou plus) revient à l'accueil, une fois les données chargées.
+  const ready = !playersLoading
+  useEffect(() => {
+    if (!ready || isGmRoute) return
+    if (!known) navigate('/', { replace: true, force: true })
+  }, [ready, known, isGmRoute])
+
+  const title = activity
+    ? activity.name
+    : first === 'chat'
+      ? 'Chat'
+      : first === 'activites'
+        ? (ACTIVITY_TITLES[second ?? ''] ?? 'Accueil')
+        : NAV_TITLES[nav ?? 'accueil']
+  usePageTitle(isGmRoute ? 'Espace MJ' : title)
+
+  const onImportSuccess = () => {
+    refetch()
+    refetchAttacks()
+    refetchItems()
+    refetchEvolutions()
   }
 
-  return (
-    <div className="relative flex flex-col h-full bg-app-bg">
-      {/* En-tête persistant */}
-      <header
-        className="shrink-0 flex items-center gap-2.5 px-3.5 pb-2.5 bg-shell border-b-4 border-ink shadow-[0_4px_0_rgba(0,0,0,0.35)]"
-        style={{ paddingTop: 'calc(0.625rem + var(--safe-top))' }}
-      >
-        <div className="w-5 h-5 rounded-full bg-[#7fd6ff] border-[3px] border-cream shadow-[0_0_6px_#7fd6ff] shrink-0" />
-        <h1 className="flex-1 min-w-0 text-lg text-cream tracking-wide [text-shadow:2px_2px_0_rgba(0,0,0,0.35)] truncate">
-          {TAB_TITLES[activeTab]}
-        </h1>
-        {player && (
-          <PokedollarChip
-            amount={playerItems.pokedollars}
-            imageUrl={itemsByName.get(POKEDOLLAR_ITEM_NAME)?.image_url}
-          />
-        )}
-        <button
-          onClick={() => setShowSettings(true)}
-          title="Paramètres"
-          className={`w-8 h-8 shrink-0 rounded-lg ${PIXEL_BORDER_SM} bg-black/20 flex items-center justify-center`}
-        >
-          <PixelIcon src={SETTINGS_ICON} size={20} alt="Paramètres" />
-        </button>
-      </header>
-
-      {/* Bouton profil : avatar du joueur connecté, sous l'en-tête (accueil uniquement) */}
-      {player && activeTab === 'accueil' && (
-        <button
-          onClick={() => setShowProfile(true)}
-          title="Profil"
-          className="absolute right-3 z-20 w-10 h-10 rounded-full overflow-hidden border-[3px] border-ink shadow-[var(--shadow-pixel)]"
-          style={{
-            backgroundColor: player.color,
-            top: 'calc(0.625rem + var(--safe-top) + 2.5rem + 0.625rem + 0.5rem)',
-          }}
-        >
-          {player.image_url && (
-            <img src={player.image_url} alt={player.name} className="w-full h-full object-cover" />
-          )}
-        </button>
-      )}
-
-      {/* Corps : barre latérale (desktop) + contenu */}
-      <div className="flex flex-1 overflow-hidden">
-        <TabBar {...tabBarProps} variant="side" />
-
-        <main className="flex-1 flex flex-col overflow-hidden">
-          {activeTab === 'accueil' && (
-            <HomeTab
-              player={player}
-              players={players}
-              isAdmin={isAdmin}
-              pokemonByName={pokemonByName}
-              discoveredPokemon={discovered}
-              attacksByName={attacksByName}
-              itemsByName={itemsByName}
-              playerItems={playerItems}
-              evolutionsByPokemonNom={evolutionsByPokemonNom}
-              canScan={canScan}
-              onScan={() => setShowScannerModal(true)}
-              onRequestLogin={() => setShowLoginModal(true)}
-              onlineAvailable={onlineEnabled && !isMobile}
-              onOpenOnline={openOnlineTab}
-            />
-          )}
-
-          {activeTab === 'pokedex' && parameters.feature_pokedex_enabled && (
-            <PokedexTab
-              pokemon={pokemon}
-              discovered={discovered}
-              isAdmin={isAdmin}
-              attacksByName={attacksByName}
-              pokemonByName={pokemonByName}
-              evolutionsByPokemonNom={evolutionsByPokemonNom}
-              roster={roster}
-              teamFull={teamFull}
-              canAddToRoster={!!player}
-              onAddToRoster={handleAddToRoster}
-              onDiscover={async (p) => { await discoverPokemon(p.nom); logPokedexDiscovery(p) }}
-              onUndiscover={(p) => undiscoverPokemon(p.nom)}
-              canScan={canScan}
-              onScan={() => setShowScannerModal(true)}
-              onManualDiscover={() => setShowManualModal(true)}
-              autoOpenNumero={autoOpenNumero}
-              onAutoOpenHandled={() => setAutoOpenNumero(null)}
-            />
-          )}
-
-          {activeTab === 'equipe' && player && parameters.feature_pokemon_enabled && (
-            <TeamTab
-              player={player}
-              pokemonList={pokemon}
-              discovered={discovered}
-              isAdmin={isAdmin}
-              pokemonByName={pokemonByName}
-              attacksByName={attacksByName}
-              itemsByName={itemsByName}
-              playerItems={playerItems}
-              evolutionsByPokemonNom={evolutionsByPokemonNom}
-            />
-          )}
-
-          {activeTab === 'sac' && player && parameters.feature_inventory_enabled && (
-            <SacTab player={player} items={items} itemsByName={itemsByName} playerItems={playerItems} />
-          )}
-
-          {activeTab === 'carte' && parameters.feature_map_enabled && (
-            <CarteTab parameters={parameters} isAdmin={isAdmin} pokemonByName={pokemonByName} attacksByName={attacksByName} />
-          )}
-
-          {activeTab === 'attaques' && isAdmin && (
-            <div className="flex-1 overflow-y-auto p-4">
-              <AdminAttacksPanel />
-            </div>
-          )}
-
-          {activeTab === 'types' && isAdmin && (
-            <TypeChartTab />
-          )}
-
-          {activeTab === 'rencontres' && isAdmin && (
-            <RencontresTab pokemonByName={pokemonByName} attacksByName={attacksByName} isAdmin={isAdmin} />
-          )}
-
-          {activeTab === 'campagne' && isAdmin && (
-            <Suspense fallback={<div className="flex-1 flex items-center justify-center text-ink-muted">Chargement…</div>}>
-              <CampagneTab pokemonByName={pokemonByName} attacksByName={attacksByName} />
-            </Suspense>
-          )}
-
-          {activeTab === 'admin' && isAdmin && (
-            <AdminTab
-              onImportSuccess={() => { refetch(); refetchAttacks(); refetchItems(); refetchEvolutions() }}
-            />
-          )}
-        </main>
-      </div>
-
-      {/* Barre d'onglets basse (mobile) */}
-      <TabBar {...tabBarProps} variant="bottom" />
-
-      {/* Modals */}
-      {showSettings && (
+  const dialogs = (
+    <>
+      {showMenu && (
         <SettingsPopup
           player={player}
           isAdmin={isAdmin}
           notificationsAvailable={notificationsAvailable}
-          onRequestLogin={() => { setShowSettings(false); setShowLoginModal(true) }}
+          onRequestLogin={() => {
+            setShowMenu(false)
+            setShowLoginModal(true)
+          }}
+          onOpenProfile={() => {
+            setShowMenu(false)
+            setShowProfile(true)
+          }}
           onLogout={logout}
-          onAdminSuccess={() => { setIsAdmin(true); setShowSettings(false); setActiveTab('admin') }}
+          onAdminSuccess={() => {
+            setIsAdmin(true)
+            setShowMenu(false)
+            navigate('/mj')
+          }}
           onAdminLogout={handleAdminLogout}
-          onClose={() => setShowSettings(false)}
+          onClose={() => setShowMenu(false)}
         />
       )}
 
@@ -380,7 +267,10 @@ export default function App() {
           parameters={parameters}
           onUpdate={updatePlayer}
           magikarpHighScore={minigamesPlayerState?.magikarp_high_score ?? 0}
-          onLogout={() => { logout(); setShowProfile(false) }}
+          onLogout={() => {
+            logout()
+            setShowProfile(false)
+          }}
           onClose={() => setShowProfile(false)}
         />
       )}
@@ -390,7 +280,10 @@ export default function App() {
           players={players}
           loading={playersLoading}
           isAdmin={isAdmin}
-          onSelect={(p) => { login(p); setShowLoginModal(false) }}
+          onSelect={(p) => {
+            login(p)
+            setShowLoginModal(false)
+          }}
           onClose={() => setShowLoginModal(false)}
         />
       )}
@@ -417,9 +310,12 @@ export default function App() {
         <NotificationPromptModal
           loading={push.loading}
           onEnable={() => {
-            void push.enable().then((ok) => {
-              if (!ok) showToast('Notifications non activées.')
-            }).finally(() => setNotifPromptDismissed(true))
+            void push
+              .enable()
+              .then((ok) => {
+                if (!ok) showToast('Notifications non activées.')
+              })
+              .finally(() => setNotifPromptDismissed(true))
           }}
           onClose={() => setNotifPromptDismissed(true)}
         />
@@ -429,23 +325,172 @@ export default function App() {
         <SessionAnnouncementModal state={online.state} onClose={() => setSessionDismissed(true)} />
       )}
 
-      {/* Célébration de découverte */}
-      {celebration && (
-        <div className="fixed inset-0 z-[60] bg-[rgba(255,215,94,0.25)] flex items-center justify-center">
-          <div className={`${PANEL_LG} px-6 py-4 text-center animate-[celebrate-pop_0.4s_ease-out]`}>
-            <div className="text-2xl mb-1">✨</div>
-            {celebration.image_miniature && (
-              <img
-                src={celebration.image_miniature}
-                alt={celebration.nom}
-                className="pixelated h-16 mx-auto mb-1 object-contain"
-              />
-            )}
-            <div className="text-sm text-ink">Nouveau Pokémon découvert !</div>
-            <div className="text-xl text-ink">{celebration.nom}</div>
-          </div>
-        </div>
-      )}
+      {celebration && <DiscoveryCelebration pokemon={celebration} />}
+    </>
+  )
+
+  if (isGmRoute) {
+    return (
+      <>
+        <Suspense fallback={<LoadingBlock tone="dark" />}>
+          <GmSpace
+            section={second}
+            sub={segments(path)[2]}
+            player={player}
+            pokemonByName={pokemonByName}
+            attacksByName={attacksByName}
+            onImportSuccess={onImportSuccess}
+            onOpenMenu={() => setShowMenu(true)}
+          />
+        </Suspense>
+        {dialogs}
+      </>
+    )
+  }
+
+  const backTo = first === 'activites' || first === 'chat' ? '/' : undefined
+
+  return (
+    <div className="relative flex flex-col h-full bg-app-bg">
+      <a
+        href="#contenu"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-[var(--z-toast)] focus:left-2 focus:top-2 focus:bg-cream focus:text-ink focus:px-3 focus:py-2 focus:rounded-md"
+      >
+        Aller au contenu
+      </a>
+      <TopBar
+        title={title}
+        back={backTo}
+        player={player}
+        pokedollars={playerItems.pokedollars}
+        pokedollarImageUrl={itemsByName.get(POKEDOLLAR_ITEM_NAME)?.image_url}
+        showWallet={!!player && open('inventory')}
+        chat={chatOpen ? { unread: first === 'chat' ? 0 : unreadCount } : null}
+        gm={isAdmin}
+        onOpenMenu={() => setShowMenu(true)}
+        onLogin={() => setShowLoginModal(true)}
+      />
+
+      <div className="flex flex-1 min-h-0">
+        <NavBar items={navItems} active={nav} variant="side" />
+
+        <main id="contenu" className="flex-1 min-w-0 flex flex-col overflow-hidden">
+          {first === undefined && (
+            <HomeTab
+              player={player}
+              isAdmin={isAdmin}
+              pokemonByName={pokemonByName}
+              attacksByName={attacksByName}
+              itemsByName={itemsByName}
+              playerItems={playerItems}
+              evolutionsByPokemonNom={evolutionsByPokemonNom}
+              activities={activities}
+              canScan={canScan}
+              onScan={() => setShowScannerModal(true)}
+              onRequestLogin={() => setShowLoginModal(true)}
+              onlineAvailable={onlineEnabled && !isMobile}
+              onOpenOnline={openOnlineTab}
+            />
+          )}
+
+          {nav === 'pokedex' && (
+            <PokedexTab
+              pokemon={pokemon}
+              discovered={discovered}
+              isAdmin={isAdmin}
+              attacksByName={attacksByName}
+              pokemonByName={pokemonByName}
+              evolutionsByPokemonNom={evolutionsByPokemonNom}
+              roster={roster}
+              teamFull={teamFull}
+              canAddToRoster={!!player}
+              onAddToRoster={handleAddToRoster}
+              onDiscover={async (p) => {
+                await discoverPokemon(p.nom)
+                logPokedexDiscovery(p)
+              }}
+              onUndiscover={(p) => undiscoverPokemon(p.nom)}
+              canScan={canScan}
+              onScan={() => setShowScannerModal(true)}
+              onManualDiscover={() => setShowManualModal(true)}
+              openNumero={second ?? null}
+            />
+          )}
+
+          {nav === 'pokemon' && player && (
+            <TeamTab
+              player={player}
+              pokemonList={pokemon}
+              discovered={discovered}
+              isAdmin={isAdmin}
+              pokemonByName={pokemonByName}
+              attacksByName={attacksByName}
+              itemsByName={itemsByName}
+              playerItems={playerItems}
+              evolutionsByPokemonNom={evolutionsByPokemonNom}
+              openId={second ? Number(second) : null}
+            />
+          )}
+
+          {nav === 'sac' && player && (
+            <SacTab player={player} items={items} itemsByName={itemsByName} playerItems={playerItems} />
+          )}
+
+          {nav === 'carte' && (
+            <CarteTab
+              parameters={parameters}
+              isAdmin={isAdmin}
+              pokemonByName={pokemonByName}
+              attacksByName={attacksByName}
+            />
+          )}
+
+          {first === 'activites' && player && activity && (
+            <ActivityScreen
+              id={activity.id}
+              player={player}
+              players={players}
+              isAdmin={isAdmin}
+              roster={roster}
+              discoveredPokemon={discovered}
+              pokemonByName={pokemonByName}
+              attacksByName={attacksByName}
+              itemsByName={itemsByName}
+              playerItems={playerItems}
+              evolutionsByPokemonNom={evolutionsByPokemonNom}
+            />
+          )}
+
+          {first === 'chat' && player && chatOpen && (
+            <ChatScreen
+              player={player}
+              players={players}
+              chat={chat}
+              inventory={playerItems.inventory}
+              roster={roster}
+              pokemonByName={pokemonByName}
+              discoveredPokemon={discovered}
+              attacksByName={attacksByName}
+              itemsByName={itemsByName}
+              maxMessageLength={parameters.chat_max_message_length}
+              spamLimitPerMinute={parameters.chat_spam_limit_per_minute}
+              onSeen={markSeen}
+            />
+          )}
+
+          {!known && ready && (
+            <EmptyState
+              tone="dark"
+              title="Cette page n'existe pas (ou plus)."
+              action={<Button onClick={() => navigate('/')}>Retour à l'accueil</Button>}
+            />
+          )}
+        </main>
+      </div>
+
+      <NavBar items={navItems} active={nav} variant="bottom" />
+
+      {dialogs}
     </div>
   )
 }
