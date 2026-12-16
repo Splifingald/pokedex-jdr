@@ -38,7 +38,7 @@ export function AutoBattleHealEffect({ amount, animKey }: Props) {
         />
       ))}
       <div className="absolute inset-x-0 top-0 flex items-center justify-center" style={{ opacity: 0, animation: 'damage-number-pop 1.69s ease-out 0.13s forwards' }}>
-        <span className="text-2xl font-bold text-[#2f8f4f] [text-shadow:0_2px_0_rgba(255,255,255,0.5)]">+{amount} PV</span>
+        <span className="text-2xl font-bold text-hp-green-ink [text-shadow:0_2px_0_rgba(255,255,255,0.5)]">+{amount} PV</span>
       </div>
     </div>
   )

@@ -59,7 +59,7 @@ export function InfoButton({ onClick, label = 'Comment ça marche ?', className 
       type="button"
       onClick={onClick}
       className={cx(
-        'inline-flex items-center gap-2 min-h-[44px] px-3 rounded-[var(--radius-pixel)] text-sm font-bold text-[#2f5f9e]',
+        'inline-flex items-center gap-2 min-h-[44px] px-3 rounded-[var(--radius-pixel)] text-sm font-bold text-xp-blue-ink',
         'bg-[#e3eefa] border-2 border-[#9fc0e6] hover:bg-[#d6e6f8] focus-visible:outline-3 focus-visible:outline-select',
         className,
       )}

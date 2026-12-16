@@ -126,7 +126,7 @@ export function PvpChallengeBanner({ challenge, defenderPlayer, pokemonByName, a
                 {attackerSpecies?.image_miniature && (
                   <img src={attackerSpecies.image_miniature} alt="" className="pixelated w-9 h-9 shrink-0 self-center object-contain" />
                 )}
-                <span className={`shrink-0 self-center font-bold ${won ? 'text-[#2f8f4e]' : 'text-hp-red'}`}>
+                <span className={`shrink-0 self-center font-bold ${won ? 'text-hp-green-ink' : 'text-hp-red'}`}>
                   {won ? `${a.duration_turns} tour${a.duration_turns === 1 ? '' : 's'}` : `${a.defender_hp_remaining}PV`}
                 </span>
                 {isAdmin && (

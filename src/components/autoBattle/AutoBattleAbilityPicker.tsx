@@ -91,7 +91,7 @@ export function AutoBattleAbilityPicker({ playerPokemon, opponentSpecies, oppone
                 ineligible
                   ? 'opacity-40 grayscale cursor-not-allowed'
                   : isSelected
-                    ? 'border-2 border-ink bg-[#f0e08f] shadow-none translate-x-[2px] translate-y-[2px] transition-all'
+                    ? 'border-2 border-ink bg-gold-pale shadow-none translate-x-[2px] translate-y-[2px] transition-all'
                     : BUTTON_STYLE.gray
               }`}
             >

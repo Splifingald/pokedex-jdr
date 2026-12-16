@@ -228,7 +228,7 @@ export function MagikarpGame({
 
               <div className="absolute bottom-3 left-3 right-3 h-2.5 rounded-full bg-white/30 overflow-hidden">
                 <div
-                  className="h-full bg-[#ffd85e] transition-[width] duration-100 ease-linear"
+                  className="h-full bg-gold transition-[width] duration-100 ease-linear"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>

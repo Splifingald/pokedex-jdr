@@ -219,7 +219,7 @@ function SectionList({ currentId, onPick }: { currentId: string; onPick?: () => 
                     }}
                     className={cx(
                       'flex items-center gap-2 min-h-[48px] px-4 border-l-[3px]',
-                      on ? 'border-gold bg-white/10 text-cream' : 'border-transparent text-[#c9cbe8] hover:text-cream hover:bg-white/5',
+                      on ? 'border-gold bg-white/10 text-cream' : 'border-transparent text-cream-secondary hover:text-cream hover:bg-white/5',
                     )}
                   >
                     <span className="w-6 flex justify-center shrink-0">

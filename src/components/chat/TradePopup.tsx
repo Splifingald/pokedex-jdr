@@ -597,7 +597,7 @@ export function TradePopup({ player, players, inventory, roster, itemsByName, po
               <button
                 onClick={handleSubmit}
                 disabled={!canSubmit || submitting}
-                className={`w-full px-4 py-2.5 rounded-lg text-sm font-bold ${canSubmit && !submitting ? BUTTON_STYLE.green : 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed'}`}
+                className={`w-full px-4 py-2.5 rounded-lg text-sm font-bold ${canSubmit && !submitting ? BUTTON_STYLE.green : 'bg-night-3 text-tabbar-inactive border-2 border-ink-muted cursor-not-allowed'}`}
               >
                 Demander l'échange
               </button>
@@ -621,7 +621,7 @@ export function TradePopup({ player, players, inventory, roster, itemsByName, po
                         onClick={handleAccept}
                         disabled={submitting || (existingTrade.kind === 'pokemon' && effectiveSelfPokemonId == null)}
                         className={`w-full px-4 py-2.5 rounded-lg text-sm font-bold ${
-                          !submitting && (existingTrade.kind === 'item' || effectiveSelfPokemonId != null) ? BUTTON_STYLE.green : 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed'
+                          !submitting && (existingTrade.kind === 'item' || effectiveSelfPokemonId != null) ? BUTTON_STYLE.green : 'bg-night-3 text-tabbar-inactive border-2 border-ink-muted cursor-not-allowed'
                         }`}
                       >
                         Accepter l'échange

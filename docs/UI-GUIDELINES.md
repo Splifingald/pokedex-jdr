@@ -83,11 +83,15 @@ Tout composant du kit est sur `/kitchen-sink` (dev seulement), dans tous ses ét
 | `Skeleton` | Un contenu qui charge | Remplace « Chargement… » |
 | `PokemonSprite` | Un Pokémon sujet de l'écran (fiche, équipe, scène) | Sprite **animé** (gen5ani) de la copie de Pokédice, puis Showdown, puis `image_miniature` ; silhouette |
 | `PokemonIcon` | Un Pokémon dans une grille ou une liste | Icône de menu tirée d'un atlas unique (une requête pour tout le Pokédex) |
+| `Overlay` | Le fond d'un ancien popup qu'on garde tel quel | Même comportement de dialogue que `Sheet` ; sans `onClose`, il attend une réponse (Échap et Retour ne le ferment pas). Pour un nouvel écran, prendre `Sheet` ou `Modal` |
+| `useSpriteSource` | Un écran qui dessine lui-même le sprite (la scène de l'accueil) | Même ordre de sources que `PokemonSprite` |
+| `FeatureSwitch` (`components/admin/`) | L'interrupteur d'une fonctionnalité dans l'espace MJ | Off / MJ seul / Tous ; prévient si la migration manque |
 | `Toast` (`useToast`) | Un mot sur ce qui vient de se passer | Info et succès partent seuls (≥ 4 s, attendent sous le doigt) ; une erreur reste jusqu'à son ✕ |
 
-**Comportement des dialogues** (`src/ui/useDialog.ts`, utilisé par `Sheet`, `Modal`) : le focus entre, **Tab reste
+**Comportement des dialogues** (`src/ui/useDialog.ts`, utilisé par `Sheet`, `Modal`, `Overlay` et la fiche Pokémon) : le focus entre, **Tab reste
 dedans**, **la page derrière est inerte**, **Échap ferme le dialogue du dessus seulement**, le focus revient à ce qui
-l'a ouvert, et **le bouton Retour du téléphone ferme le dialogue** au lieu de quitter l'app.
+l'a ouvert, et **le bouton Retour du téléphone ferme le dialogue** au lieu de quitter l'app. Une fiche qui a sa
+propre adresse (`/pokedex/025`) est `routed` : c'est le changement d'adresse qui la ferme.
 
 ## 6. Mise en page
 
@@ -100,11 +104,15 @@ l'a ouvert, et **le bouton Retour du téléphone ferme le dialogue** au lieu de 
   l'avatar du dresseur (→ son menu : profil, réglages, notifications, plein écran, espace MJ).
 - **L'accueil** : la scène avec l'équipe qui se promène en haut, puis **les activités** en cartes (icône, nom, une
   ligne d'état vivante : « 3 tickets », « Œuf prêt ! »), puis le scan, l'action principale.
-- **Les activités sont des pages** (Casino, Mini-jeux, Fouille, Pension, Safari, Combat auto, Défi PvP) : même
-  gabarit (`ActivityPage`), un retour vers l'accueil, la bannière, le contenu, INFO au pied.
-- **Liste et détail côte à côte sur PC, une feuille au téléphone** (Pokédex, Mes Pokémon, Sac).
-- **L'espace MJ** (`/mj`) est un espace à part : un rail groupé (Séance, Référence, Jeu, Activités, Suivi), jamais
-  des onglets mêlés à ceux des joueurs.
+- **Les activités sont des pages** (`/activites/<id>` : Casino, Mini-jeux, Fouille, Pension, Safari, Combat auto,
+  Défi PvP) : elles prennent la place du contenu sous la barre du haut (retour vers l'accueil) ; carte crème
+  centrée sur PC, plein écran au téléphone ; règles derrière INFO au pied. Le chat garde sa vue plein écran (elle
+  suit le clavier du téléphone) mais a son adresse, `/chat`.
+- **La fiche d'un Pokémon** monte du bas au téléphone et s'ancre à droite sur PC, par-dessus la liste ; son action
+  principale reste épinglée en bas.
+- **L'espace MJ** (`/mj`) est un espace à part : un rail groupé (Séance, Référence, Jeu, Activités), une liste des
+  sections au téléphone, jamais des onglets mêlés à ceux des joueurs.
+- **Hors ligne**, un bandeau le dit sous la barre du haut.
 - Marges de page 16 px, écarts 8–12 px entre cartes.
 - **Cibles tactiles ≥ 44 px** au téléphone.
 - **Une seule action rouge par écran**, à portée de pouce.
@@ -127,7 +135,7 @@ Un seul endroit décide de la quantité d'animation : `src/lib/motion.ts`.
 | Niveau | Qui | Ce qui joue |
 |---|---|---|
 | `full` | Par défaut | Tout |
-| `calm` | Le réglage « réduire les animations » du système, ou Réglages → Animations | Pas de secousse, pas de flash, l'équipe de l'accueil reste immobile, les célébrations sont un simple fondu |
+| `calm` | Le réglage « réduire les animations » du système, ou Réglages → Animations | Les animations CSS sont ramenées à 1 ms (`html[data-motion='calm']`) et l'équipe de l'accueil ne se promène plus (`useRoamPosition`) |
 
 - Feuilles : montée en 220 ms. Barres de PV : 700 ms. Pression d'un bouton : il s'enfonce sur son ombre.
 - Pas de flash d'écran plus de 3 fois par seconde.

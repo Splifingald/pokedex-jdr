@@ -10,7 +10,7 @@ export function PokedollarChip({ amount, imageUrl }: Props) {
   return (
     <div
       id="pokedollar-chip"
-      className="flex items-center gap-1 bg-black/25 border-2 border-ink rounded-full px-2.5 py-1 text-[#ffd75e] text-sm font-bold shrink-0"
+      className="flex items-center gap-1 bg-black/25 border-2 border-ink rounded-full px-2.5 py-1 text-gold text-sm font-bold shrink-0"
     >
       <PokedollarIcon imageUrl={imageUrl} className="w-4 h-4" fallbackClassName="" />
       <span>{amount}</span>

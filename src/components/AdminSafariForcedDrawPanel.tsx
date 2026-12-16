@@ -113,7 +113,7 @@ export function AdminSafariForcedDrawPanel() {
           </div>
 
           <div className="flex items-center justify-between">
-            <p className={`text-xs font-bold ${complete ? 'text-[#2f6b3f]' : 'text-ink-muted-2'}`}>
+            <p className={`text-xs font-bold ${complete ? 'text-hp-green-ink' : 'text-ink-muted-2'}`}>
               {complete
                 ? '✓ Tirage forcé prêt — utilisé dès la prochaine création de session, puis effacé automatiquement.'
                 : `${entries.length}/3 slots définis — les 3 doivent être remplis pour que le tirage forcé s'applique.`}

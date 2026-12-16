@@ -274,7 +274,7 @@ export function ChatPopup({ player, players, chat, inventory, roster, pokemonByN
             <button
               onClick={handleSend}
               disabled={!canSend}
-              className={`px-4 py-2 rounded-lg text-sm font-bold shrink-0 ${canSend ? BUTTON_STYLE.blue : 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed'}`}
+              className={`px-4 py-2 rounded-lg text-sm font-bold shrink-0 ${canSend ? BUTTON_STYLE.blue : 'bg-night-3 text-tabbar-inactive border-2 border-ink-muted cursor-not-allowed'}`}
             >
               Envoyer
             </button>

@@ -351,13 +351,13 @@ export function ScannerModal({ pokemon, discovered, onDiscover, onClose }: Props
           )}
 
           <div className="text-center">
-            <p className="text-[#9a9cba] text-sm">#{found.numero}</p>
+            <p className="text-cream-secondary text-sm">#{found.numero}</p>
             <h2 className="text-cream text-3xl">{found.nom}</h2>
           </div>
 
           {alreadyDiscovered ? (
             <div className="text-center mt-2">
-              <p className="text-[#ffd75e] text-sm mb-4">
+              <p className="text-gold text-sm mb-4">
                 Ce Pokémon a déjà été découvert !
               </p>
               <button

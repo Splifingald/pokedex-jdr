@@ -194,7 +194,7 @@ export function AdminChatPanel() {
           <button
             onClick={handleSend}
             disabled={!npc || !text.trim() || overLimit || sending}
-            className={`px-4 py-2 rounded-lg text-sm font-bold ${npc && text.trim() && !overLimit && !sending ? BUTTON_STYLE.blue : 'bg-night-3 text-ink-muted border-2 border-[#6a6a6a] cursor-not-allowed'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-bold ${npc && text.trim() && !overLimit && !sending ? BUTTON_STYLE.blue : 'bg-night-3 text-ink-muted border-2 border-ink-muted cursor-not-allowed'}`}
           >
             Envoyer
           </button>

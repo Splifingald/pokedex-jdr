@@ -79,7 +79,7 @@ export function PvpAbilityLoadoutPicker({
         <button onClick={onBack} className={`text-xs px-2 py-1 rounded font-bold ${BUTTON_STYLE.gray}`}>← Retour</button>
         <h4 className="text-ink text-base font-bold flex-1">Choisis ta boucle de capacités</h4>
       </div>
-      <span className={`self-start text-xs font-bold px-2 py-1 rounded-full shrink-0 ${selected.length >= loadoutMax ? 'bg-[#f0e08f] text-ink' : 'bg-cream-secondary text-ink-muted-2'}`}>
+      <span className={`self-start text-xs font-bold px-2 py-1 rounded-full shrink-0 ${selected.length >= loadoutMax ? 'bg-gold-pale text-ink' : 'bg-cream-secondary text-ink-muted-2'}`}>
         {selected.length} / {loadoutMax}
       </span>
 

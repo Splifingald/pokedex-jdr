@@ -389,7 +389,7 @@ function OwnedVitals({
                 className={`py-3 rounded-lg text-sm font-bold inline-flex items-center justify-center gap-2 ${
                   opt.clickable && !playerPokemon.in_daycare
                     ? BUTTON_STYLE.yellow
-                    : 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed'
+                    : 'bg-night-3 text-tabbar-inactive border-2 border-ink-muted cursor-not-allowed'
                 }`}
               >
                 {opt.conditionItem?.image_url ? (
@@ -419,7 +419,7 @@ function OwnedVitals({
             onClick={handleRandomEvolveClick}
             title={playerPokemon.in_daycare ? "Ne peut pas évoluer tant qu'il est à la pension" : undefined}
             className={`mt-1 py-3 rounded-lg text-sm font-bold ${
-              playerPokemon.in_daycare ? 'bg-night-3 text-tabbar-inactive border-2 border-[#6a6a6a] cursor-not-allowed' : BUTTON_STYLE.yellow
+              playerPokemon.in_daycare ? 'bg-night-3 text-tabbar-inactive border-2 border-ink-muted cursor-not-allowed' : BUTTON_STYLE.yellow
             }`}
           >
             ✨ ÉCLOSION !

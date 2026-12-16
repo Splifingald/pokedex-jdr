@@ -73,7 +73,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             onClick={() => t.tone !== 'error' && dismiss(t.id)}
             className={`pointer-events-auto w-full flex items-center gap-2 pl-4 pr-1 min-h-[48px] rounded-[var(--radius-pixel)] border-2 shadow-[var(--shadow-pixel)] text-sm font-bold animate-[toast-in_0.18s_ease-out] ${
               t.tone === 'error'
-                ? 'bg-[#f6d0d0] border-hp-red text-[#5a1414]'
+                ? 'bg-[#f6d0d0] border-hp-red text-hp-red-ink'
                 : t.tone === 'success'
                   ? 'bg-[#d6f0dc] border-hp-green text-grass-ink'
                   : 'bg-cream border-ink text-ink'

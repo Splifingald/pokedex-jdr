@@ -188,7 +188,7 @@ export function ChapterEditor({
         </button>
         <DoneToggle done={chapter.done} onToggle={() => onUpdate(chapter.id, { done: !chapter.done })} />
         <span className="flex-1" />
-        {dirty && <span className="text-xs text-[#ffd75e] font-bold">● Non enregistré</span>}
+        {dirty && <span className="text-xs text-gold font-bold">● Non enregistré</span>}
         <button onClick={handleSave} className={`text-sm rounded px-3 py-1.5 font-bold inline-flex items-center gap-1.5 ${BUTTON_STYLE.green}`}>
           <PixelIcon src={SAVE_ICON} size={16} />
           Enregistrer

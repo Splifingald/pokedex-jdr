@@ -123,7 +123,7 @@ export function PensionPlacementList({
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <span className={`text-xs font-bold ${remaining > 0 ? 'text-[#2f6b3f]' : 'text-ink-muted-2'}`}>
+                <span className={`text-xs font-bold ${remaining > 0 ? 'text-hp-green-ink' : 'text-ink-muted-2'}`}>
                   {remaining > 0
                     ? formatXpCapTimeframe(remaining, pensionConfig.tick_xp_amount, applicable.tickIntervalMs)
                     : 'Plafond de la pension déjà atteint'}

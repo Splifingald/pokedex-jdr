@@ -132,7 +132,7 @@ export function PensionDaycareCard({
               Récupérer
             </button>
           ) : (
-            <p className="text-xs font-bold text-center text-[#2f6b3f]">✅ Prêt</p>
+            <p className="text-xs font-bold text-center text-hp-green-ink">✅ Prêt</p>
           )
         ) : (
           <button onClick={onSelect} className="w-full">

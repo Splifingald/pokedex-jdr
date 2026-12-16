@@ -230,7 +230,7 @@ export function AutoBattlePokemonPicker({ roster, pokemonByName, attacksByName, 
                 onClick={() => (requireLaunch ? setSelected(pp) : onSelect(pp))}
                 className={`${PANEL} flex items-stretch gap-2.5 p-2 text-left ${
                   selected?.id === pp.id
-                    ? 'border-2 border-ink bg-[#f0e08f] shadow-none translate-x-[2px] translate-y-[2px] transition-all'
+                    ? 'border-2 border-ink bg-gold-pale shadow-none translate-x-[2px] translate-y-[2px] transition-all'
                     : BUTTON_STYLE.gray
                 }`}
               >
@@ -278,7 +278,7 @@ export function AutoBattlePokemonPicker({ roster, pokemonByName, attacksByName, 
                               e.preventDefault(); e.stopPropagation(); showTalentInfo(key, lines, e.currentTarget)
                             }}
                             className={`inline-flex items-center gap-1 max-w-full px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer ${PIXEL_BORDER_SM} ${
-                              talentTip?.key === key ? 'bg-[#f0e08f]' : 'bg-cream'
+                              talentTip?.key === key ? 'bg-gold-pale' : 'bg-cream'
                             } text-ink`}
                           >
                             <PixelIcon src={STAT_ICON.talent} size={12} colored />

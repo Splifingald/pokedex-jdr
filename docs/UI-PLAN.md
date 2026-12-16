@@ -36,7 +36,7 @@ dans [`UI-GUIDELINES.md`](UI-GUIDELINES.md).
 | 4 | Écrans | Pokédex, Mes Pokémon, fiche Pokémon, Sac, Carte | ✅ |
 | 5 | Activités | Chaque activité devient une page au même gabarit | ✅ |
 | 6 | Espace MJ | `/mj` : rail groupé, panneaux d'admin, outils de séance | ✅ |
-| 7 | Finitions | Niveaux d'animation, titres de page et focus, icônes, axe vert |⏳ |
+| 7 | Finitions | Niveaux d'animation, titres de page et focus, dialogues, hors ligne, axe vert | ✅ |
 
 ## Mise en place
 
@@ -51,3 +51,16 @@ dans [`UI-GUIDELINES.md`](UI-GUIDELINES.md).
 
 - `npm test` : les règles pures (`src/**/*.test.ts`).
 - `npm run e2e` : les écrans, contre un Supabase simulé (`e2e/mock.ts`), au téléphone et sur PC, avec axe.
+- `e2e/shell.spec.ts` : coquille, Pokédex, Mes Pokémon, fiche, Sac, Carte, activités, interrupteurs du MJ (axe).
+- `e2e/gm-sweep.spec.ts` : les 21 sections de l'espace MJ s'ouvrent sans erreur ni problème axe sérieux.
+- `e2e/layout.spec.ts` : pas de défilement de côté à 360 / 390 / 768 / 1280 px, bandeau hors ligne, mode calme.
+
+## Ce qui reste (connu)
+
+- **Pas d'interrupteur ancienne / nouvelle interface** : la refonte se teste sur la branche (aperçu Netlify) avant
+  d'être fusionnée. Les interrupteurs à trois états sont, eux, en place pour les fonctionnalités.
+- 48 couleurs écrites en dur restent (teintes ponctuelles : fonds pâles de succès / erreur, dégradés de bannières).
+- Des emojis servent encore d'icônes dans certains écrans d'activité et de l'espace MJ.
+- Les anciens popups gardent leur allure (`Overlay`) ; seuls leur comportement et leur accessibilité ont changé.
+- En plein combat (Combat auto, Défi PvP), la flèche retour reste disponible ; l'ancien popup cachait sa croix.
+- `npx eslint .` : 144 problèmes, tous antérieurs à la refonte (146 au départ, surtout `set-state-in-effect`).

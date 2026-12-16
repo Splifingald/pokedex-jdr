@@ -429,7 +429,7 @@ function HomePanel({
                       <span className="text-lg font-bold leading-tight truncate">{a.name}</span>
                       {a.gmOnly && <Tag tone="gm">MJ seul</Tag>}
                     </span>
-                    <span className={cx('block text-sm leading-tight truncate', a.ready ? 'text-[#7a5a00] font-bold' : 'text-ink-muted')}>
+                    <span className={cx('block text-sm leading-tight truncate', a.ready ? 'text-gm-ink font-bold' : 'text-ink-muted')}>
                       {a.status}
                     </span>
                   </span>
@@ -448,7 +448,7 @@ function HomePanel({
                 onClick={onOpenOnline}
                 className="w-full flex items-center gap-3 min-h-[72px] p-2.5 pr-3 rounded-[var(--radius-pixel)] border-[3px] border-ink bg-cream text-ink shadow-[var(--shadow-pixel)] text-left active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
               >
-                <span className="w-12 h-12 shrink-0 rounded-full border-2 border-ink flex items-center justify-center bg-gradient-to-br from-[#e8933d] to-[#8a4a0f]">
+                <span className="w-12 h-12 shrink-0 rounded-full border-2 border-ink flex items-center justify-center bg-gradient-to-br from-hp-orange to-[#8a4a0f]">
                   <img src={DISPLAYER_ICON} alt="" className="pixelated w-8 h-8 object-contain" />
                 </span>
                 <span className="flex-1 min-w-0">

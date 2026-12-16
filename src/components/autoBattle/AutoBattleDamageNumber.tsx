@@ -21,7 +21,7 @@ export function AutoBattleDamageNumber({ damage, animKey, superEffective = false
       style={{ animation: 'damage-number-pop 1.69s ease-out forwards' }}
     >
       {superEffective && (
-        <span className="text-[#ffd85e] text-xs font-bold whitespace-nowrap [text-shadow:0_1px_2px_rgba(0,0,0,0.7)]">
+        <span className="text-gold text-xs font-bold whitespace-nowrap [text-shadow:0_1px_2px_rgba(0,0,0,0.7)]">
           Super Efficace !
         </span>
       )}

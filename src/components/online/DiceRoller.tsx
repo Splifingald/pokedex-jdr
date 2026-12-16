@@ -59,7 +59,7 @@ export function DiceRoller({ onRoll }: Props) {
                   onClick={() => roll(sides)}
                   onMouseEnter={() => setHovered(sides)}
                   title={`Lancer un D${sides}`}
-                  className={`w-14 rounded flex flex-col items-center justify-center py-1 text-hp-orange hover:text-[#f5b366] active:translate-x-[1px] active:translate-y-[1px] transition-all ${hovered === sides ? 'bg-cream-secondary' : ''}`}
+                  className={`w-14 rounded flex flex-col items-center justify-center py-1 text-hp-orange hover:text-gold-pale active:translate-x-[1px] active:translate-y-[1px] transition-all ${hovered === sides ? 'bg-cream-secondary' : ''}`}
                 >
                   <DiceIcon sides={sides} size={40} />
                   <span className="text-ink text-xs font-bold leading-none mt-0.5">D{sides}</span>

@@ -64,7 +64,7 @@ export function PvpChampionBanner({
                 <span className="flex-1 min-w-[7rem] text-ink text-[18px] font-extrabold tracking-wide truncate">
                   {championPlayer?.name ?? 'Joueur inconnu'}
                 </span>
-                <span className="shrink-0 ml-auto text-xs font-bold text-[#7a5c0a] bg-gold-pale border border-[#b8860b]/40 rounded-full px-2.5 py-0.5">
+                <span className="shrink-0 ml-auto text-xs font-bold text-gm-ink bg-gold-pale border border-[#b8860b]/40 rounded-full px-2.5 py-0.5">
                   {formatChampionSince(champion.created_at, now)}
                 </span>
               </div>
@@ -100,7 +100,7 @@ export function PvpChampionBanner({
                     <button
                       onClick={onPlay}
                       disabled={!viewerHasOwnChallenge}
-                      className="px-5 py-2.5 rounded-lg text-base font-extrabold border-2 border-ink text-[#4a3708] shadow-[var(--shadow-pixel-sm)] hover:brightness-105 active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100"
+                      className="px-5 py-2.5 rounded-lg text-base font-extrabold border-2 border-ink text-gm-ink shadow-[var(--shadow-pixel-sm)] hover:brightness-105 active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100"
                       style={{ background: 'linear-gradient(160deg, #fff3c4, #f0d478 45%, #d4a72c 100%)' }}
                     >
                       ⚔️ Défier

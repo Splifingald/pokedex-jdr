@@ -20,6 +20,7 @@ import {
   Sheet,
   Skeleton,
   Tag,
+  Overlay,
 } from '@/ui'
 import { CloseIcon } from '@/components/icons/CloseIcon'
 import { AUDIENCE_LABEL, type Audience } from '@/lib/features'
@@ -31,7 +32,7 @@ export function KitchenSink() {
   const [seg, setSeg] = useState<'grille' | 'liste'>('grille')
   const [aud, setAud] = useState<Audience>('admin')
   const [q, setQ] = useState('')
-  const [open, setOpen] = useState<null | 'sheet' | 'modal' | 'confirm' | 'rules'>(null)
+  const [open, setOpen] = useState<null | 'sheet' | 'modal' | 'confirm' | 'rules' | 'overlay'>(null)
   const mons = [
     { numero: '025', nom: 'Pikachu' },
     { numero: '006', nom: 'Dracaufeu' },
@@ -161,6 +162,7 @@ export function KitchenSink() {
           <Button onClick={() => setOpen('sheet')}>Sheet</Button>
           <Button onClick={() => setOpen('modal')}>Modal</Button>
           <Button onClick={() => setOpen('confirm')}>Confirm</Button>
+          <Button onClick={() => setOpen('overlay')}>Overlay</Button>
           <Button onClick={() => showToast('Pikachu ajouté à l’équipe !')}>Toast info</Button>
           <Button onClick={() => showToast('Objet ajouté.', 'success')}>Toast succès</Button>
           <Button onClick={() => showToast('Impossible d’enregistrer.', 'error')}>Toast erreur</Button>
@@ -183,6 +185,18 @@ export function KitchenSink() {
             ))}
           </div>
         </Sheet>
+      )}
+      {open === 'overlay' && (
+        <Overlay
+          label="Un ancien popup"
+          onClose={() => setOpen(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+        >
+          <div className="bg-cream border-[3px] border-ink rounded-[var(--radius-pixel)] max-w-xs w-full p-6 text-ink">
+            <p className="mb-4">Un ancien popup, gardé tel quel, avec le comportement des dialogues.</p>
+            <Button onClick={() => setOpen(null)}>Fermer</Button>
+          </div>
+        </Overlay>
       )}
       {open === 'modal' && (
         <Modal title="Une décision" onClose={() => setOpen(null)} footer={<Button onClick={() => setOpen(null)}>OK</Button>}>
