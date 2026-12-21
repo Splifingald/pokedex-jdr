@@ -23,6 +23,7 @@ import { BUTTON_STYLE } from '../lib/buttonStyles'
 import { PixelIcon } from './icons/PixelIcon'
 import { PVP_ICON } from '../lib/icons'
 import { logHistoryEvent } from '../lib/historyLog'
+import { useActivityLock } from '@/app/activityLock'
 
 type View =
   | 'list'
@@ -86,6 +87,8 @@ export function PvpPopup({ player, players, roster, pokemonByName, attacksByName
   const playersById = useMemo(() => new Map(players.map((p) => [p.id, p])), [players])
 
   const [view, setView] = useState<View>('list')
+  // Une attaque lancée (pile ou face compris) se joue jusqu'au bout, comme quand le popup cachait sa croix
+  useActivityLock(view === 'attack-coin-toss' || view === 'attack-battle')
   const [postSelectedPokemon, setPostSelectedPokemon] = useState<PlayerPokemon | null>(null)
   // Contrôlé ici (pas dans PvpAbilityLoadoutPicker) pour survivre à un
   // aller-retour vers l'écran "Tester" (view 'trial'), qui démonte le picker.

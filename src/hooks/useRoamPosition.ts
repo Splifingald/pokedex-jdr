@@ -29,8 +29,10 @@ function sceneSizePx(container: HTMLElement | null): { width: number; height: nu
 // jamais laisser le sprite dépasser les bords de la scène.
 function halfSizePct(container: HTMLElement | null): { halfW: number; halfH: number } {
   const { width: sceneW, height: sceneH } = sceneSizePx(container)
+  // Mêmes formules que la boîte du sprite (RoamingPokemonSprite : min(304px, 80cqw) × min(304px, 55cqh)), mesurées
+  // sur la scène elle-même et plus sur la fenêtre : la scène n'occupe plus tout l'écran.
   const spriteW = Math.min(304, sceneW * 0.8)
-  const spriteH = Math.min(304, sceneH * 0.45)
+  const spriteH = Math.min(304, sceneH * 0.55)
   return { halfW: (spriteW / Math.max(1, sceneW)) * 50, halfH: (spriteH / Math.max(1, sceneH)) * 50 }
 }
 

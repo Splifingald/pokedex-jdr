@@ -174,7 +174,7 @@ export function SettingsPopup({ player, isAdmin, notificationsAvailable, onReque
         </Group>
 
         {player && (
-          <div className="px-4 pt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2">
+          <div className="px-4 pt-4 grid grid-cols-1 min-[440px]:grid-cols-2 gap-2">
             <Button size="sm" onClick={onRequestLogin}>
               Changer de dresseur
             </Button>

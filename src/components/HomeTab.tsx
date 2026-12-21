@@ -265,7 +265,7 @@ export function HomeTab({ player, isAdmin, pokemonByName, attacksByName, itemsBy
       ref={sceneRef}
       role="group"
       aria-label="Ton équipe se promène (touche le décor pour l'appeler)"
-      className="relative overflow-hidden h-[42dvh] min-h-[240px] max-h-[420px] lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1 shrink-0 border-b-4 lg:border-b-0 lg:border-r-4 border-ink"
+      className="relative overflow-hidden [container-type:size] h-[42dvh] min-h-[240px] max-h-[420px] lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1 shrink-0 border-b-4 lg:border-b-0 lg:border-r-4 border-ink"
       style={homeBgStyle(parameters.accueil_image_url?.trim() || backgrounds[0]?.image_url || DEFAULT_ACCUEIL_IMAGE_URL)}
       // Seul un appui sur le décor lui-même appelle l'équipe : sur un sprite ou
       // un widget, l'événement porte une autre cible et remonte simplement ici.

@@ -42,6 +42,7 @@ import { usePageTitle } from './app/pageTitle'
 import { OfflineBanner } from './app/OfflineBanner'
 import { ACTIVITY_TITLES, useActivities } from './app/useActivities'
 import { ActivityScreen } from './app/ActivityScreen'
+import { useIsActivityLocked } from './app/activityLock'
 import { ChatScreen } from './app/ChatScreen'
 import { DiscoveryCelebration } from './app/DiscoveryCelebration'
 import { EmptyState, LoadingBlock, Button } from './ui'
@@ -58,6 +59,7 @@ const NAV_TITLES: Record<NavId, string> = {
 
 export default function App() {
   const path = usePath()
+  const activityLocked = useIsActivityLocked()
   const [first, second] = segments(path)
   const { pokemon, discovered, discoverPokemon, undiscoverPokemon, refetch } = usePokemon()
   const { byName: attacksByName, refetch: refetchAttacks } = useAttacks()
@@ -370,11 +372,12 @@ export default function App() {
         gm={isAdmin}
         onOpenMenu={() => setShowMenu(true)}
         onLogin={() => setShowLoginModal(true)}
+        locked={activityLocked}
       />
       <OfflineBanner />
 
       <div className="flex flex-1 min-h-0">
-        <NavBar items={navItems} active={nav} variant="side" />
+        {!activityLocked && <NavBar items={navItems} active={nav} variant="side" />}
 
         <main id="contenu" className="flex-1 min-w-0 flex flex-col overflow-hidden">
           {first === undefined && (
@@ -490,7 +493,7 @@ export default function App() {
         </main>
       </div>
 
-      <NavBar items={navItems} active={nav} variant="bottom" />
+      {!activityLocked && <NavBar items={navItems} active={nav} variant="bottom" />}
 
       {dialogs}
     </div>

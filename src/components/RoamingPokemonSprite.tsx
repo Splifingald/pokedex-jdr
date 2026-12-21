@@ -356,7 +356,7 @@ export function RoamingPokemonSprite({ playerPokemon, pokemon, index, isJumping,
         {/* Couche flottement continu — conteneur transparent : simple zone cliquable,
             le Pokémon semble se déplacer librement dans la prairie */}
         <div
-          className="relative w-[304px] h-[304px] max-w-[80vw] max-h-[45vh] flex items-center justify-center"
+          className="relative w-[min(304px,80cqw)] h-[min(304px,55cqh)] flex items-center justify-center"
           style={{ animation: `idle-bob ${bobDuration}s ease-in-out ${bobDelay}s infinite` }}
         >
           {hasGift && (

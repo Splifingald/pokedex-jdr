@@ -154,7 +154,7 @@ export function AdminParametersPanel() {
       {loading ? (
         <p className="text-ink-muted-2 text-sm">Chargement…</p>
       ) : (
-        <div className="columns-1 md:columns-3 gap-4">
+        <div className="columns-1 md:columns-2 2xl:columns-3 gap-4">
           {/* Pokémon */}
           <div className={CARD}>
             <p className={CARD_TITLE}>Pokémon</p>

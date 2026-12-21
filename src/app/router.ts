@@ -8,8 +8,19 @@ import { useSyncExternalStore, type MouseEvent } from 'react'
 const listeners = new Set<() => void>()
 const emit = () => listeners.forEach((l) => l())
 let guard: ((go: () => void) => void) | null = null
+/** Une partie en cours (activityLock.ts) retient le joueur sur cette adresse : ni lien, ni bouton Retour. */
+let lockedPath: string | null = null
 
-if (typeof window !== 'undefined') window.addEventListener('popstate', emit)
+if (typeof window !== 'undefined')
+  window.addEventListener('popstate', () => {
+    // Retour pendant une partie : on remet l'adresse de la partie (les dialogues, posés à la même adresse, se
+    // ferment toujours normalement).
+    if (lockedPath && currentPath() !== lockedPath) {
+      history.pushState({ inApp: true }, '', lockedPath)
+      return
+    }
+    emit()
+  })
 
 const subscribe = (l: () => void) => {
   listeners.add(l)
@@ -27,7 +38,13 @@ export function setNavigationGuard(g: ((go: () => void) => void) | null) {
   guard = g
 }
 
+/** Retient (ou libère) le joueur sur l'adresse actuelle, le temps d'une partie. */
+export function setNavigationLock(locked: boolean) {
+  lockedPath = locked ? currentPath() : null
+}
+
 export function navigate(path: string, { replace = false, force = false } = {}) {
+  if (lockedPath && !force && path !== lockedPath) return
   const go = () => {
     if (path === currentPath() && !replace) return
     // `inApp` : cette entrée a été posée par l'app, un retour reste donc dans l'app (voir goBack).

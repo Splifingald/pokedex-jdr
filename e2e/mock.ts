@@ -37,8 +37,12 @@ export async function mockSupabase(page: Page, overrides: Record<string, unknown
 }
 
 /** Ouvre l'app connecté en tant que Sacha (et en MJ si demandé). */
-export async function openAs(page: Page, path = '/', { gm = false, player = true } = {}) {
-  await mockSupabase(page)
+export async function openAs(
+  page: Page,
+  path = '/',
+  { gm = false, player = true, tables = {} as Record<string, unknown[]> } = {},
+) {
+  await mockSupabase(page, tables)
   await page.addInitScript(
     ({ gm, player }) => {
       if (player) localStorage.setItem('currentPlayerId', '1')

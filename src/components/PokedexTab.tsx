@@ -14,6 +14,29 @@ type LayoutKey = 'grid' | 'list'
 // Colonnes fluides : taille mini fixe, et jusqu'à 8 colonnes sur grand écran
 export const POKEDEX_GRID_COLS = 'repeat(auto-fill, minmax(max(96px, 11.5%), 1fr))'
 
+/**
+ * La vignette d'un Pokémon dans le Pokédex : l'image du Pokédex (`image_miniature`), qui remplit sa case comme
+ * avant la refonte ; l'icône de menu seulement quand le Pokédex n'a pas d'image.
+ */
+function DexThumb({ pokemon, dim, small }: { pokemon: Pokemon; dim?: boolean; small?: boolean }) {
+  const [broken, setBroken] = useState(false)
+  const dimCls = dim ? 'grayscale opacity-60' : ''
+  if (pokemon.image_miniature && !broken) {
+    return (
+      <img
+        src={pokemon.image_miniature}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        onError={() => setBroken(true)}
+        className={`pixelated object-contain ${small ? 'w-12 h-12' : 'w-full h-full p-1'} ${dimCls}`}
+      />
+    )
+  }
+  return <PokemonIcon pokemon={pokemon} scale={small ? 1.25 : 2.5} className={dimCls} />
+}
+
 interface Props {
   pokemon: Pokemon[]
   discovered: Set<string>
@@ -257,11 +280,7 @@ export function PokedexTab({
                         } ${current ? 'border-select outline-3 outline-select' : 'border-ink'}`}
                       >
                         {revealed ? (
-                          <PokemonIcon
-                            pokemon={p}
-                            scale={2}
-                            className={isAdmin && !isDiscovered ? 'grayscale opacity-60' : ''}
-                          />
+                          <DexThumb pokemon={p} dim={isAdmin && !isDiscovered} />
                         ) : (
                           <span aria-hidden className="text-tabbar-inactive text-2xl">
                             ?
@@ -304,11 +323,7 @@ export function PokedexTab({
                     >
                       <span className="w-14 shrink-0 flex items-center justify-center">
                         {revealed ? (
-                          <PokemonIcon
-                            pokemon={p}
-                            scale={1.25}
-                            className={isAdmin && !isDiscovered ? 'grayscale opacity-60' : ''}
-                          />
+                          <DexThumb pokemon={p} dim={isAdmin && !isDiscovered} small />
                         ) : (
                           <span aria-hidden className="text-tabbar-inactive text-xl">
                             ?

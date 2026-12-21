@@ -14,6 +14,7 @@ import { CASINO_ICON, CASINO_MASCOT_ICON } from '../lib/icons'
 import { PixelIcon } from './icons/PixelIcon'
 import { PokedollarIcon } from './PokedollarIcon'
 import { logHistoryEvent } from '../lib/historyLog'
+import { useActivityLock } from '@/app/activityLock'
 
 type View = 'list' | 'slots' | 'dice'
 
@@ -27,6 +28,8 @@ export function CasinoPopup({ player, playerItems, pokedollarImageUrl }: Props) 
   const { config } = useCasinoConfig()
   const { state, updateState } = useCasinoPlayerState(player.id)
   const [view, setView] = useState<View>('list')
+  // Une partie lancée se joue jusqu'au bout (l'ancien popup cachait sa croix hors de la liste)
+  useActivityLock(view !== 'list')
   const [now, setNow] = useState(() => Date.now())
 
   const ticketRow = playerItems.inventory.find((r) => r.item_nom === TICKET_CASINO_ITEM_NAME)

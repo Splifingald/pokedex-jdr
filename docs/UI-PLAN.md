@@ -62,5 +62,24 @@ dans [`UI-GUIDELINES.md`](UI-GUIDELINES.md).
 - 48 couleurs écrites en dur restent (teintes ponctuelles : fonds pâles de succès / erreur, dégradés de bannières).
 - Des emojis servent encore d'icônes dans certains écrans d'activité et de l'espace MJ.
 - Les anciens popups gardent leur allure (`Overlay`) ; seuls leur comportement et leur accessibilité ont changé.
-- En plein combat (Combat auto, Défi PvP), la flèche retour reste disponible ; l'ancien popup cachait sa croix.
+- ~~En plein combat, la flèche retour reste disponible~~ : corrigé à la revue du 21/12 (voir plus bas).
 - `npx eslint .` : 144 problèmes, tous antérieurs à la refonte (146 au départ, surtout `set-state-in-effect`).
+
+## Revue du 21/12 (après retour du MJ : « l'interface est très cassée »)
+
+Chaque page comparée à son état d'avant la refonte (`5d79728`), au téléphone (360 / 412 px), sur tablette et sur PC.
+Corrigé :
+
+| Constat | Correction |
+|---|---|
+| Mes Pokémon : cartes de tailles différentes, la grille ne remplit pas la largeur | La carte prend toute sa case ; le sprite ne dicte plus sa taille (`e2e/review.spec.ts`) |
+| Pokédex : icônes de 40 px perdues dans des cases de 100 px | Retour aux images du Pokédex, l'icône en repli |
+| Accueil : les Pokémon de l'équipe (304 px) couvrent toute la scène, devenue plus basse | Leur taille suit la scène (unités `cq`), comme avant quand la scène faisait tout l'écran |
+| Casino, Mini-jeux, Combat auto, Défi PvP : on pouvait quitter en pleine partie (ticket perdu, combat abandonné) | Verrou de partie : ni flèche retour, ni onglets, ni bouton Retour, comme l'ancien popup sans croix |
+| Pension : les sprites animés agrandis ×1,6 débordent sur le nom | L'agrandissement ne s'applique plus qu'à l'image du Pokédex |
+| Titres coupés au téléphone (« Mes Poké… », « Pensi… ») | Le voyant décoratif disparaît au téléphone, le titre passe sur deux lignes |
+| Sac : noms d'objets coupés sur PC (« Pierre Fou… ») | Nom sur deux lignes, boutons ± plus petits à la souris |
+| Fiche Pokémon : 3 stats sur une grille de 2 (une carte orpheline) | 3 colonnes quand il y a 3 stats |
+| Menu du dresseur : « Changer de dresse… » | Les deux boutons s'empilent sur un petit écran |
+| Boutons désactivés (ex. « Jouer » sans ticket) presque aussi vifs qu'actifs | Grisés en plus d'être estompés |
+| Espace MJ → Paramètres : « MJ s… » coupé dans les interrupteurs | 2 colonnes au lieu de 3 jusqu'à 1536 px |

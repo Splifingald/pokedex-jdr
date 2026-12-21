@@ -46,7 +46,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         'inline-flex items-center justify-center rounded-[var(--radius-pixel)] border-2 font-bold leading-tight select-none',
         'shadow-[var(--shadow-pixel-sm)] transition-[transform,box-shadow,filter] duration-75',
         'enabled:hover:brightness-105 enabled:active:translate-x-[2px] enabled:active:translate-y-[2px] enabled:active:shadow-none',
-        'disabled:opacity-55 disabled:cursor-not-allowed disabled:shadow-none',
+        'disabled:opacity-50 disabled:grayscale disabled:cursor-not-allowed disabled:shadow-none',
         'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-select',
         VARIANT[variant],
         SIZE[size],

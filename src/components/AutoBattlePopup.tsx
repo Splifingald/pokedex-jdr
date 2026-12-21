@@ -30,6 +30,7 @@ import { AUTOBATTLE_ICON, AUTOBATTLE_TICKET_ICON, AUTOBATTLE_MODE_ICON } from '.
 import { PixelIcon } from './icons/PixelIcon'
 import { PokedollarIcon } from './PokedollarIcon'
 import { logHistoryEvent } from '../lib/historyLog'
+import { useActivityLock } from '@/app/activityLock'
 
 type View = 'list' | 'pick-pokemon' | 'pick-ability' | 'coin-toss' | 'battle' | 'manual-coin-toss' | 'manual-battle' | 'reward' | 'lose'
 
@@ -93,6 +94,8 @@ export function AutoBattlePopup({
   }, [abilityRules])
 
   const [view, setView] = useState<View>('list')
+  // Un combat lancé (pile ou face compris) se joue jusqu'au bout, comme quand le popup cachait sa croix
+  useActivityLock(view === 'coin-toss' || view === 'battle' || view === 'manual-coin-toss' || view === 'manual-battle')
   // Bannière du combat (GameBanner, voir plus bas) : reste toujours visible en
   // haut (hors de la zone défilante), mais se réduit progressivement jusqu'à
   // la moitié de sa hauteur de base pendant qu'on scrolle dans le contenu en

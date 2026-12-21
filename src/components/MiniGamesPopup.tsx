@@ -14,6 +14,7 @@ import { MINIGAMES_ICON, MINIGAMES_TICKET_ICON } from '../lib/icons'
 import { PixelIcon } from './icons/PixelIcon'
 import { PokedollarIcon } from './PokedollarIcon'
 import { logHistoryEvent } from '../lib/historyLog'
+import { useActivityLock } from '@/app/activityLock'
 
 type View = 'list' | 'magikarp'
 
@@ -36,6 +37,8 @@ export function MiniGamesPopup({
   const { config } = useMinigamesConfig()
   const { state, updateState } = useMinigamesPlayerState(player.id)
   const [view, setView] = useState<View>('list')
+  // Une partie lancée se joue jusqu'au bout (l'ancien popup cachait sa croix hors de la liste)
+  useActivityLock(view !== 'list')
   const [now, setNow] = useState(() => Date.now())
 
   const ticketRow = playerItems.inventory.find((r) => r.item_nom === TICKET_TREMPETTE_ITEM_NAME)

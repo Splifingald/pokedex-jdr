@@ -49,7 +49,7 @@ function PokedollarRow({ player, itemsByName, playerItems }: Pick<Props, 'player
         <button
           onClick={() => changePokedollars(pokedollars - 1)}
           aria-label="Retirer 1 Pokédollar"
-          className={`w-11 h-11 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
+          className={`w-11 h-11 md:w-9 md:h-9 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
         >
           −
         </button>
@@ -63,7 +63,7 @@ function PokedollarRow({ player, itemsByName, playerItems }: Pick<Props, 'player
         <button
           onClick={() => changePokedollars(pokedollars + 1)}
           aria-label="Ajouter 1 Pokédollar"
-          className={`w-11 h-11 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
+          className={`w-11 h-11 md:w-9 md:h-9 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
         >
           +
         </button>
@@ -187,7 +187,7 @@ export function SacTab({ player, items, itemsByName, playerItems }: Props) {
                       <span className="text-xl">{item ? '🎒' : '❓'}</span>
                     )}
                   </div>
-                  <span className="text-ink text-base flex-1 truncate">{row.item_nom}</span>
+                  <span className="text-ink text-base leading-tight flex-1 min-w-0 line-clamp-2">{row.item_nom}</span>
                 </button>
                 <button
                   onClick={() => {
@@ -196,7 +196,7 @@ export function SacTab({ player, items, itemsByName, playerItems }: Props) {
                     logInventoryChange(row.item_nom, total - row.quantity, total, 'le Sac')
                   }}
                   aria-label={`Retirer 1 ${row.item_nom}`}
-                  className={`w-11 h-11 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
+                  className={`w-11 h-11 md:w-9 md:h-9 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
                 >
                   −
                 </button>
@@ -210,7 +210,7 @@ export function SacTab({ player, items, itemsByName, playerItems }: Props) {
                     logInventoryChange(row.item_nom, total - row.quantity, total, 'le Sac')
                   }}
                   aria-label={`Ajouter 1 ${row.item_nom}`}
-                  className={`w-11 h-11 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
+                  className={`w-11 h-11 md:w-9 md:h-9 rounded-[var(--radius-pixel)] font-bold text-lg shrink-0 ${BUTTON_STYLE.gray}`}
                 >
                   +
                 </button>

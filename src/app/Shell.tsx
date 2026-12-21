@@ -30,6 +30,7 @@ export function TopBar({
   gm,
   onOpenMenu,
   onLogin,
+  locked = false,
 }: {
   title: string
   /** Une sous-page : la flèche ramène ici. */
@@ -42,6 +43,8 @@ export function TopBar({
   gm: boolean
   onOpenMenu: () => void
   onLogin: () => void
+  /** Une partie en cours (app/activityLock.ts) : rien dans la barre ne doit la faire quitter. */
+  locked?: boolean
 }) {
   const h1 = useRef<HTMLHeadingElement>(null)
   // Après une navigation, le focus va au titre de la nouvelle page (pas au premier chargement). Comparé au titre
@@ -57,10 +60,10 @@ export function TopBar({
 
   return (
     <header
-      className="shrink-0 relative z-[var(--z-dock)] flex items-center gap-2 pl-2 pr-2 pb-2 bg-shell border-b-4 border-ink shadow-[0_4px_0_rgba(0,0,0,0.35)]"
+      className="shrink-0 relative z-[var(--z-dock)] flex items-center gap-1.5 sm:gap-2 pl-3 sm:pl-2 pr-2 pb-2 bg-shell border-b-4 border-ink shadow-[0_4px_0_rgba(0,0,0,0.35)]"
       style={{ paddingTop: 'calc(0.5rem + var(--safe-top))' }}
     >
-      {back ? (
+      {back && !locked ? (
         <a
           href={back}
           onClick={linkClick(back)}
@@ -72,16 +75,18 @@ export function TopBar({
           </svg>
         </a>
       ) : (
-        <span aria-hidden className="ml-2 mr-1 w-5 h-5 rounded-full bg-[#7fd6ff] border-[3px] border-cream shadow-[0_0_6px_#7fd6ff] shrink-0" />
+        // Le voyant est décoratif : au téléphone, sa place revient au titre (« Mes Pokémon » ne doit pas être coupé)
+        <span aria-hidden className="hidden sm:block ml-2 mr-1 w-5 h-5 rounded-full bg-[#7fd6ff] border-[3px] border-cream shadow-[0_0_6px_#7fd6ff] shrink-0" />
       )}
       <h1
         ref={h1}
         tabIndex={-1}
-        className="flex-1 min-w-0 text-lg sm:text-xl text-cream tracking-wide [text-shadow:2px_2px_0_rgba(0,0,0,0.35)] truncate outline-none"
+        // Sur deux lignes au besoin plutôt que coupé : « Pension Pokémon » doit se lire en entier sur un petit téléphone
+        className="flex-1 min-w-0 text-base min-[400px]:text-lg sm:text-xl leading-[1.1] text-cream tracking-wide [text-shadow:2px_2px_0_rgba(0,0,0,0.35)] line-clamp-2 outline-none"
       >
         {title}
       </h1>
-      {gm && (
+      {gm && !locked && (
         <a
           href="/mj"
           onClick={linkClick('/mj')}
@@ -90,18 +95,25 @@ export function TopBar({
           Espace MJ
         </a>
       )}
-      {showWallet && (
+      {showWallet && locked && (
+        <span className="inline-flex items-center gap-1 sm:gap-1.5 min-h-[44px] px-2 sm:px-2.5 rounded-full bg-black/25 border-2 border-ink text-gold text-sm font-bold tabular-nums">
+          <PokedollarIcon imageUrl={pokedollarImageUrl} size={18} />
+          {pokedollars.toLocaleString('fr-FR')}
+          <span className="sr-only"> Pokédollars</span>
+        </span>
+      )}
+      {showWallet && !locked && (
         <a
           href="/sac"
           onClick={linkClick('/sac')}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded-full bg-black/25 border-2 border-ink text-gold text-sm font-bold tabular-nums"
+          className="inline-flex items-center gap-1 sm:gap-1.5 min-h-[44px] px-2 sm:px-2.5 rounded-full bg-black/25 border-2 border-ink text-gold text-sm font-bold tabular-nums"
         >
           <PokedollarIcon imageUrl={pokedollarImageUrl} size={18} />
           {pokedollars.toLocaleString('fr-FR')}
           <span className="sr-only"> Pokédollars, ouvrir le sac</span>
         </a>
       )}
-      {chat && (
+      {chat && !locked && (
         <a
           href="/chat"
           onClick={linkClick('/chat')}
@@ -116,7 +128,7 @@ export function TopBar({
           )}
         </a>
       )}
-      {player ? (
+      {locked ? null : player ? (
         <button
           type="button"
           onClick={onOpenMenu}
@@ -139,7 +151,7 @@ export function TopBar({
           Se connecter
         </button>
       )}
-      {!player && (
+      {!player && !locked && (
         <button
           type="button"
           onClick={onOpenMenu}

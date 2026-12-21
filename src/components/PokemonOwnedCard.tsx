@@ -88,7 +88,7 @@ export function PokemonOwnedCard({ playerPokemon, pokemon, variant, showPcBadge 
     <button
       onClick={onClick}
       style={statusOutlineStyle}
-      className={`${PANEL} relative flex flex-col gap-1.5 p-2 text-left`}
+      className={`${PANEL} relative w-full h-full min-w-0 flex flex-col gap-1.5 p-2 text-left`}
     >
       {showBadge && badgeSrc && (
         <span
@@ -117,11 +117,13 @@ export function PokemonOwnedCard({ playerPokemon, pokemon, variant, showPcBadge 
         )
       )}
 
-      <div className="w-full aspect-square rounded-md border-2 border-ink bg-cream-secondary flex items-center justify-center overflow-hidden">
-        {sprite}
+      <div className="relative w-full min-w-0 aspect-square rounded-md border-2 border-ink bg-cream-secondary overflow-hidden">
+        <div className="absolute inset-0 flex items-center justify-center p-1">
+          {sprite}
+        </div>
       </div>
 
-      <div className="flex items-center justify-between gap-1.5 min-w-0">
+      <div className="mt-auto flex items-center justify-between gap-1.5 min-w-0">
         <span className="text-ink text-sm font-bold truncate">{displayName}</span>
         {pokemon && <TypeBadge type={pokemon.type} small />}
       </div>

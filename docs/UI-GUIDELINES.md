@@ -82,7 +82,7 @@ Tout composant du kit est sur `/kitchen-sink` (dev seulement), dans tous ses ét
 | `EmptyState` | Une liste vide | Une icône, une phrase, une action éventuelle |
 | `Skeleton` | Un contenu qui charge | Remplace « Chargement… » |
 | `PokemonSprite` | Un Pokémon sujet de l'écran (fiche, équipe, scène) | Sprite **animé** (gen5ani) de la copie de Pokédice, puis Showdown, puis `image_miniature` ; silhouette |
-| `PokemonIcon` | Un Pokémon dans une grille ou une liste | Icône de menu tirée d'un atlas unique (une requête pour tout le Pokédex) |
+| `PokemonIcon` | Un Pokémon dans une petite liste (recherche, rencontres) ; repli du Pokédex sans image | Icône de menu tirée d'un atlas unique (une requête pour tout le Pokédex) |
 | `Overlay` | Le fond d'un ancien popup qu'on garde tel quel | Même comportement de dialogue que `Sheet` ; sans `onClose`, il attend une réponse (Échap et Retour ne le ferment pas). Pour un nouvel écran, prendre `Sheet` ou `Modal` |
 | `useSpriteSource` | Un écran qui dessine lui-même le sprite (la scène de l'accueil) | Même ordre de sources que `PokemonSprite` |
 | `FeatureSwitch` (`components/admin/`) | L'interrupteur d'une fonctionnalité dans l'espace MJ | Off / MJ seul / Tous ; prévient si la migration manque |
@@ -146,9 +146,18 @@ Un seul endroit décide de la quantité d'animation : `src/lib/motion.ts`.
   défaut `https://pokedice-sprites.pages.dev`), à partir du numéro national du Pokémon. Si la copie échoue (ou tarde
   plus de 4 s), Showdown lui-même pendant 10 minutes, puis l'image du Pokédex (`image_miniature`). Un Pokémon sans
   numéro national (création du MJ) garde son image.
-- **Les grilles utilisent des icônes, pas des sprites** : l'atlas `src/assets/pokemon-icons.png` (une requête,
-  cachée un an). Les sprites animés sont pour les endroits où un Pokémon est le sujet.
+- **Le Pokédex montre ses propres images** (`image_miniature`), qui remplissent leur case comme avant la refonte ;
+  l'icône de l'atlas `src/assets/pokemon-icons.png` ne sert que de repli (40 × 30 px : perdue au milieu d'une case
+  de 100 px, elle laissait la grille vide). Les sprites animés sont pour les endroits où un Pokémon est le sujet.
+- **Une grille a des cases égales** : la taille d'une carte ne dépend jamais de son image (le sprite est posé en
+  `absolute inset-0` dans une case carrée). Un sprite animé est détouré au plus près : pas de `scale-…` dessus
+  (`PokemonSprite paddedClassName` pour grossir seulement l'image du Pokédex).
 - Dessiner en code ce qui peut l'être (cadres, pastilles, jauges) plutôt qu'ajouter une image.
+
+- **Une partie lancée ne se quitte pas** (machine à sous, dés, Magikarp, combat, attaque PvP) : l'activité appelle
+  `useActivityLock(true)` (`app/activityLock.ts`), la coquille cache alors la flèche retour, les liens de la barre du
+  haut et les onglets, et le bouton Retour du téléphone reste sur la page.
+- **Un titre ne se coupe pas** : celui de la barre du haut passe sur deux lignes au téléphone plutôt que « Mes Poké… ».
 
 ## 10. Chaque nouvelle fonctionnalité
 

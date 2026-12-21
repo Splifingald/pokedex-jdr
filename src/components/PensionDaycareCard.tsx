@@ -112,7 +112,8 @@ export function PensionDaycareCard({
               <PokemonSprite
                 pokemon={pokemon}
                 fill
-                className="scale-[1.6] [filter:drop-shadow(1px_2px_1px_rgba(0,0,0,0.3))]"
+                paddedClassName="scale-[1.6]"
+                className="[filter:drop-shadow(1px_2px_1px_rgba(0,0,0,0.3))]"
                 fallback={<span className="text-ink-muted-2 text-6xl">?</span>}
               />
             </div>

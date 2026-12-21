@@ -18,6 +18,7 @@ export function PokemonSprite({
   animated = true,
   fill,
   fallback,
+  paddedClassName,
 }: {
   pokemon: SpriteSubject | null | undefined
   size?: number
@@ -32,6 +33,11 @@ export function PokemonSprite({
   fill?: boolean
   /** Ce qui s'affiche quand aucune image n'existe (sinon « ? »). */
   fallback?: ReactNode
+  /**
+   * Classes appliquées seulement à l'image du Pokédex (repli), dont le Pokémon est petit au milieu d'une toile de
+   * 96 px : un `scale-…` qui la grossit rognerait un sprite animé, lui détouré au plus près.
+   */
+  paddedClassName?: string
 }) {
   const { url, remote, onLoad, onError } = useSpriteSource(pokemon, { animated, shiny })
 
@@ -62,7 +68,7 @@ export function PokemonSprite({
       onLoad={onLoad}
       onError={onError}
       style={{ ...box, filter: silhouette ? 'brightness(0) opacity(0.55)' : undefined }}
-      className={cx('object-contain shrink-0 select-none', remote && 'pixelated', className)}
+      className={cx('object-contain shrink-0 select-none', remote && 'pixelated', !remote && paddedClassName, className)}
     />
   )
 }
